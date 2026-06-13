@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IHC Development Limited — Senegal Drone Agricultural Services Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B12; --paper:#FAF7F0; --paper2:#F2EDE1;
+  --green:#1B4D2E; --green2:#2C6E3F; --leaf:#5C9A4F;
+  --gold:#C8841E; --gold2:#E0A33A; --clay:#A8421F;
+  --teranga:#1E6FA8; --teranga2:#2E8BC9;
+  --line:#D8D0BE; --muted:#5C6B5A; --soft:#7A8676;
+  --shadow:0 1px 3px rgba(14,27,18,.06),0 8px 28px rgba(14,27,18,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',sans-serif;color:var(--ink);background:var(--paper);
+  line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:'Fraunces';font-weight:700;font-size:1.18rem;letter-spacing:-.01em;color:var(--green)}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:22px;font-family:'Archivo Narrow';font-weight:600;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.07em}
+.navlinks a{color:var(--muted);text-decoration:none;transition:color .2s}
+.navlinks a:hover{color:var(--green)}
+@media(max-width:920px){.navlinks{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1200px 600px at 75% -10%, rgba(92,154,79,.22), transparent 60%),
+  radial-gradient(900px 500px at 10% 110%, rgba(200,132,30,.16), transparent 55%),
+  linear-gradient(160deg,#0E1B12 0%,#16321F 55%,#1B4D2E 100%);
+  color:var(--paper);padding:96px 0 84px}
+.hero::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(255,255,255,.04) 39px,transparent 40px),
+  repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(255,255,255,.04) 39px,transparent 40px)}
+.hero .wrap{position:relative;z-index:2}
+.kicker{display:inline-block;font-family:'IBM Plex Mono';font-size:.72rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);
+  border:1px solid rgba(224,163,58,.45);padding:7px 14px;border-radius:100px;margin-bottom:26px}
+.hero h1{font-family:'Fraunces';font-weight:900;font-size:clamp(2.5rem,6vw,4.4rem);
+  line-height:1.02;letter-spacing:-.02em;max-width:17ch}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero .lede{margin-top:24px;max-width:62ch;font-size:1.18rem;color:#D7E2D2;font-weight:400}
+.hero .conf{margin-top:30px;font-family:'IBM Plex Mono';font-size:.74rem;letter-spacing:.04em;
+  color:#9DB39A}
+.herometa{margin-top:46px;display:flex;flex-wrap:wrap;gap:42px}
+.herometa div{border-left:2px solid var(--gold);padding-left:16px}
+.herometa .n{font-family:'Fraunces';font-weight:700;font-size:2rem;line-height:1;color:#fff}
+.herometa .l{font-family:'Archivo Narrow';text-transform:uppercase;letter-spacing:.1em;
+  font-size:.72rem;color:#9DB39A;margin-top:7px}
+
+/* ---------- SECTIONS ---------- */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.sec-num{font-family:'IBM Plex Mono';font-size:.8rem;font-weight:600;color:var(--gold);
+  letter-spacing:.1em}
+.sec-head h2{font-family:'Fraunces';font-weight:700;font-size:clamp(1.8rem,3.6vw,2.6rem);
+  letter-spacing:-.015em;color:var(--green);line-height:1.08}
+.sec-intro{max-width:74ch;color:var(--muted);font-size:1.06rem;margin-bottom:38px}
+p{margin-bottom:16px}
+h3{font-family:'Fraunces';font-weight:600;font-size:1.32rem;color:var(--ink);margin:30px 0 12px;letter-spacing:-.01em}
+h4{font-family:'Archivo';font-weight:700;font-size:1.02rem;color:var(--green2);margin:20px 0 8px}
+strong{font-weight:700;color:var(--ink)}
+.lead-quote{font-family:'Fraunces';font-style:italic;font-size:1.4rem;line-height:1.4;
+  color:var(--green);border-left:3px solid var(--gold);padding:6px 0 6px 26px;margin:30px 0;max-width:66ch}
+
+/* ---------- STAT GRID ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}
+@media(max-width:860px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--green),var(--leaf))}
+.stat.gold::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.stat.clay::before{background:linear-gradient(90deg,var(--clay),#C8631E)}
+.stat.teranga::before{background:linear-gradient(90deg,var(--teranga),var(--teranga2))}
+.stat .n{font-family:'Fraunces';font-weight:900;font-size:2.1rem;line-height:1;color:var(--green)}
+.stat.gold .n{color:var(--gold)}.stat.clay .n{color:var(--clay)}.stat.teranga .n{color:var(--teranga)}
+.stat .l{font-size:.86rem;color:var(--muted);margin-top:9px;line-height:1.4}
+
+/* ---------- CARDS ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;
+  box-shadow:var(--shadow)}
+.card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--paper2);font-size:1.4rem;margin-bottom:14px}
+.card h4{margin-top:0}
+
+/* ---------- BEFORE/AFTER ---------- */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin:36px 0;align-items:stretch}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
+.ba-col{padding:30px;border-radius:16px}
+.ba-before{background:linear-gradient(165deg,#fbf0ec,#f6e3da);border:1px solid #e8cfc4}
+.ba-after{background:linear-gradient(165deg,#eaf3e6,#dcecd4);border:1px solid #c5dcb9}
+.ba-arrow{display:grid;place-items:center;font-family:'Fraunces';font-size:2rem;color:var(--gold);padding:0 18px}
+@media(max-width:760px){.ba-arrow{padding:10px 0;transform:rotate(90deg)}}
+.ba-col .tag{font-family:'IBM Plex Mono';font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.ba-before .tag{color:var(--clay)}.ba-after .tag{color:var(--green2)}
+.ba-col h3{margin-top:6px}
+.ba-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(0,0,0,.1);font-size:.94rem}
+.ba-row b{font-family:'IBM Plex Mono';font-weight:600}
+
+/* ---------- TABLE ---------- */
+.tbl{width:100%;border-collapse:collapse;margin:24px 0;background:#fff;border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);font-size:.94rem}
+.tbl th{background:var(--green);color:#fff;text-align:left;padding:14px 16px;
+  font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:#fcfaf5}
+.tbl .price{font-family:'IBM Plex Mono';font-weight:600;color:var(--green2);white-space:nowrap}
+.tbl .total-row td{background:var(--paper2)!important;font-weight:700;font-family:'Archivo'}
+
+/* ---------- PHASE TIMELINE ---------- */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:34px 0}
+@media(max-width:860px){.phases{grid-template-columns:1fr}}
+.phase{padding:26px 22px;border-right:1px solid var(--line);position:relative}
+.phase:last-child{border-right:none}
+@media(max-width:860px){.phase{border-right:none;border-bottom:1px solid var(--line)}}
+.phase .pnum{font-family:'IBM Plex Mono';font-size:.74rem;letter-spacing:.12em;color:var(--gold);font-weight:600}
+.phase .pyr{font-family:'Archivo Narrow';font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-top:2px}
+.phase h4{font-family:'Fraunces';font-size:1.15rem;color:var(--green);margin:10px 0 6px}
+.phase .pdrone{font-family:'Fraunces';font-weight:900;font-size:2.4rem;color:var(--ink);line-height:1}
+.phase .pdrone small{font-size:.8rem;font-family:'Archivo';font-weight:600;color:var(--soft)}
+.phase .pdesc{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.5}
+.phase .pha{margin-top:12px;font-family:'IBM Plex Mono';font-size:.78rem;color:var(--green2)}
+
+/* ---------- CHART ---------- */
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;
+  box-shadow:var(--shadow);margin:30px 0}
+.chartbox h4{margin-top:0;text-align:center;font-family:'Fraunces';font-size:1.2rem;color:var(--green)}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;gap:18px;height:300px;
+  margin-top:28px;padding:0 10px;border-bottom:2px solid var(--line)}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bar{width:100%;border-radius:6px 6px 0 0;position:relative;transition:height 1s ease}
+.bar.rev{background:linear-gradient(180deg,var(--leaf),var(--green))}
+.bar-val{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono';
+  font-size:.74rem;font-weight:600;color:var(--green);white-space:nowrap}
+.bar-x{font-family:'Archivo Narrow';font-weight:600;font-size:.82rem;color:var(--muted);margin-top:10px}
+.legend{display:flex;gap:24px;justify-content:center;margin-top:22px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:middle}
+
+/* ---------- CALLOUT ---------- */
+.callout{background:linear-gradient(135deg,#16321F,#1B4D2E);color:var(--paper);
+  border-radius:18px;padding:40px 38px;margin:36px 0;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;
+  border-radius:50%;background:radial-gradient(circle,rgba(200,132,30,.3),transparent 70%)}
+.callout h3{color:#fff;margin-top:0}
+.callout p{color:#CFDDC9}
+.callout .big{font-family:'Fraunces';font-weight:900;font-size:2.6rem;color:var(--gold2);line-height:1;margin:6px 0}
+
+/* ---------- MAP / REGION ---------- */
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+@media(max-width:860px){.regions{grid-template-columns:1fr}}
+.region{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.region::before{content:"";position:absolute;top:0;left:0;width:6px;height:100%;background:linear-gradient(180deg,var(--teranga),var(--teranga2))}
+.region.g::before{background:linear-gradient(180deg,var(--gold),var(--gold2))}
+.region.l::before{background:linear-gradient(180deg,var(--leaf),var(--green))}
+.region h4{font-family:'Fraunces';font-size:1.18rem;color:var(--green);margin:0 0 4px}
+.region .rmeta{font-family:'IBM Plex Mono';font-size:.74rem;color:var(--soft);letter-spacing:.04em;margin-bottom:10px}
+.region p{font-size:.9rem;color:var(--muted);margin-bottom:0}
+
+/* ---------- LISTS ---------- */
+ul.clean{list-style:none;margin:16px 0}
+ul.clean li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.clean li::before{content:"▸";position:absolute;left:6px;color:var(--gold);font-weight:700}
+ul.clean li:last-child{border-bottom:none}
+
+/* ---------- VERDICT BANNER ---------- */
+.verdict{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#eaf3e6,#dcecd4);
+  border:1px solid #c5dcb9;border-radius:16px;padding:26px 30px;margin:30px 0}
+.verdict .vmark{font-family:'Fraunces';font-weight:900;font-size:2.6rem;color:var(--green);line-height:1;flex-shrink:0}
+.verdict p{margin:0;color:var(--green);font-size:1.02rem}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:#9DB39A;padding:48px 0;font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+footer .brand{color:#fff}
+.disc{font-family:'IBM Plex Mono';font-size:.72rem;color:#5C6B5A;max-width:58ch;line-height:1.6}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:10px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.note{font-size:.82rem;color:var(--soft);font-style:italic;margin-top:8px}
+.fx{font-family:'IBM Plex Mono';font-size:.78rem;color:var(--soft)}
+
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  nav{display:none!important}
+  body{font-size:11pt;background:#fff}
+  .hero{padding:40px 0 34px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero h1{font-size:2.5rem}
+  section{padding:26px 0;page-break-inside:avoid}
+  .stat,.card,.phase,.callout,.ba,.tbl,.chartbox,.lead-quote,.region,.verdict{page-break-inside:avoid}
+  .sec-head h2{font-size:1.7rem}
+  .hero,.callout,.stat::before,.stat,.card,.tbl th,.ba-col,.phase,.chartbox,.bar,footer,.region,.verdict{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .herometa{gap:26px}
+  .cards{gap:12px}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">IHC<span>·</span>AgriDrone Sénégal</div>
+    <div class="navlinks">
+      <a href="#summary">Summary</a>
+      <a href="#why">Why Senegal</a>
+      <a href="#problem">The Problem</a>
+      <a href="#landscape">Landscape</a>
+      <a href="#solution">Solution</a>
+      <a href="#impact">Impact</a>
+      <a href="#services">Services</a>
+      <a href="#fleet">Rollout</a>
+      <a href="#financials">Financials</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Confidential Business Plan · Republic of Senegal · Investor &amp; Government Brief</span>
+    <h1>Feeding Senegal from <em>above.</em></h1>
+    <p class="lede">IHC Development Limited proposes a precision-agriculture drone service for Senegal — delivered as a long-term extension-services contract to government, aligned to the new Food Sovereignty Strategy (SSA 2025–2034) and the AgriConnect Compact, not as equipment small farmers can never afford.</p>
+    <p class="conf">Prepared for IHC leadership, prospective investors &amp; Senegalese government partners · Agricultural use case (Phase 1 focus)</p>
+    <div class="herometa">
+      <div><div class="n">$565M</div><div class="l">Annual rice import bill (2024)</div></div>
+      <div><div class="n">30%</div><div class="l">Horticulture lost on-farm each year</div></div>
+      <div><div class="n">1 : ~10,000</div><div class="l">Extension agent to farmer reach</div></div>
+      <div><div class="n">CFA peg</div><div class="l">Euro-pegged currency · no FX collapse</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Executive Summary</h2></div>
+    <p class="sec-intro">IHC Development Limited proposes to establish a drone agricultural services company for Senegal. While mapping, logistics and surveillance are all viable, the <strong>agricultural extension use case is the most urgent, the most fundable, and the best-timed</strong> — and is the focus of this plan. We have assessed the Senegalese market on its own terms and conclude the model is not only transferable from Nigeria but, in several respects, <strong>structurally stronger in Senegal</strong>.</p>
+
+    <p>Senegal imports <strong>roughly 1.4 million tonnes of rice a year — about $565 million (315 billion FCFA) in 2024 alone</strong> — to cover a deficit it has the land, water and labour to close. Domestic paddy meets only a minority of national demand. On the horticulture side, <strong>around 30% of vegetable output is lost on-farm</strong> before it ever reaches market, and post-harvest and in-field losses across crops cost the economy well over $160 million annually. The public extension system — anchored by <strong>ANCAR</strong>, with roughly 190 field agents and ~550 farmer "relais" — can reach only about 60% of identified advisory needs.</p>
+
+    <p>No Senegalese smallholder, cultivating 1.5–2.4 hectares, can afford a €65,000–€100,000 drone or the per-hectare cost of buying these services privately. IHC's model resolves this directly: rather than selling to farmers, <strong>IHC contracts with the government agencies mandated to deliver extension and plant protection</strong> — ANCAR, the Direction de la Protection des Végétaux (DPV), SAED and SODAGRI — operating as a retained service provider on a multi-year contract. The agency funds drone-enabled extension; farmers receive the service free or heavily subsidised; IHC earns predictable, contracted, recurring revenue in a euro-pegged currency.</p>
+
+    <div class="lead-quote">"The pertinent question is not whether drones help farms — it is who pays. In Senegal, the answer is already written into national policy: a $1.7 billion Food Sovereignty Strategy and an AgriConnect Compact targeting 90% food security by 2029. IHC turns a public-good problem into a bankable, long-term government contract."</div>
+
+    <p>The platform is a <strong>European-manufactured single-rotor VTOL UAV</strong> — IP65 weather-resistant, ~90-minute endurance, 12 kg payload, 50 km operational range, twin-engine full redundancy — chosen for reliability and multi-mission capability that competing drones cannot match. <em>(Manufacturer identity is withheld in this document to protect IHC's commercial position.)</em></p>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="n">$26.9M</div><div class="l">5-year cumulative contracted revenue</div></div>
+      <div class="stat gold"><div class="n">$12.6M</div><div class="l">5-year cumulative EBITDA</div></div>
+      <div class="stat"><div class="n">Year 2</div><div class="l">Operating breakeven</div></div>
+      <div class="stat clay"><div class="n">4 → 45</div><div class="l">Drone fleet, pilot to national</div></div>
+    </div>
+    <p class="fx">All USD figures converted at ~570 XOF / $1 (June 2026). The CFA franc (XOF) is pegged to the euro at a fixed 655.957 XOF/€, giving Senegal exceptional currency stability versus the Nigerian naira.</p>
+  </div>
+</section>
+
+<!-- WHY SENEGAL -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Why Senegal — and Why Now</h2></div>
+    <p class="sec-intro">IHC's leadership asked a direct question: does this model work in Senegal, or not? Our answer is an evidenced yes. Senegal is a smaller market than Nigeria, but it is more concentrated, more stable, and far more politically primed for exactly this service.</p>
+
+    <div class="verdict">
+      <div class="vmark">✓</div>
+      <p><strong>Verdict: the model works in Senegal — and is de-risked relative to Nigeria.</strong> The same government-contract logic applies, but Senegal adds a euro-pegged currency, an unusually favourable policy moment, concentrated irrigated perimeters ideal for drone economics, and a sitting government that has already deployed agricultural drones through the Air Force. The principal adjustment is scale: a tighter, higher-value footprint rather than a vast rainfed one.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="ico">🏛️</div><h4>A government that wants this</h4><p>The Food Sovereignty Strategy (SSA 2025–2034) commits ~1.105 trillion FCFA (~$1.7bn). The World Bank–backed AgriConnect Compact (Feb 2026) targets 90% food security and 800,000 jobs by 2029 across grains, horticulture and livestock — IHC's exact service domains.</p></div>
+      <div class="card"><div class="ico">💶</div><h4>Currency stability</h4><p>The CFA franc is pegged to the euro at 655.957 XOF/€. Euro-denominated drone CAPEX is naturally matched to a euro-linked revenue currency — eliminating the FX-collapse risk that complicates the Nigerian case.</p></div>
+      <div class="card"><div class="ico">🚁</div><h4>Proven appetite for drones</h4><p>In 2025 Senegal's DPV took delivery of six new-generation agricultural drones, with pilots trained by the Air Force, already treating 25 ha/hour. The state has crossed the psychological and regulatory threshold — IHC scales what government has already endorsed.</p></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h4>Structural advantages over Nigeria</h4>
+        <ul class="clean">
+          <li><strong>Concentrated demand</strong> — the Senegal River Valley packs ~240,000 ha of contiguous irrigated perimeters; drones fly dense, efficient routes instead of chasing scattered plots.</li>
+          <li><strong>Double cropping</strong> — irrigated rice runs two seasons a year, doubling billable service cycles per hectare.</li>
+          <li><strong>High-value horticulture</strong> — the Niayes produces 80% of national vegetables; willingness and ability to pay per hectare is high.</li>
+          <li><strong>Stable, single-jurisdiction policy</strong> — one national government, not 36 states; clearer contracting counterparties.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Honest constraints we have priced in</h4>
+        <ul class="clean">
+          <li><strong>Smaller absolute market</strong> — ~3.2M ha farmed vs Nigeria's 34M; the plan scales the ambition accordingly.</li>
+          <li><strong>Tightening drone rules</strong> — ANACIM has restricted recreational flight ahead of the 2026 Dakar Youth Olympic Games; commercial operators need prior authorisation (which IHC will secure).</li>
+          <li><strong>Security in Casamance</strong> — phased entry avoids sensitive southern zones early.</li>
+          <li><strong>Rainfed dispersion</strong> — the Groundnut Basin is fragmented; we lead with irrigated and horticultural perimeters where drone economics are strongest.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The Problem — A Quantified Crisis</h2></div>
+    <p class="sec-intro">The business case rests on measurable national deficiencies. Each figure below is drawn from Senegalese and international sources, establishing the "before" baseline against which IHC's impact is measured.</p>
+
+    <div class="stat-grid">
+      <div class="stat clay"><div class="n">~1.4M MT</div><div class="l">Rice imported in 2024 — ~$565M / 315bn FCFA, up 4.3% YoY</div></div>
+      <div class="stat clay"><div class="n">30%</div><div class="l">Of vegetables lost on-farm before sale (onions, tomatoes, peppers: 28–32%)</div></div>
+      <div class="stat clay"><div class="n">15–20%</div><div class="l">Cereal losses to Quelea birds; armyworm cuts maize 21–53%</div></div>
+      <div class="stat clay"><div class="n">10–20%</div><div class="l">Annual post-harvest cereal losses nationwide</div></div>
+    </div>
+
+    <h3>Why yields and value keep leaking away</h3>
+    <p>The thinning of farm extension services sits at the centre of the problem. ANCAR's field force can reach only a fraction of farmers in time, leaving most smallholders — who cultivate 1.5–2.4 hectares each and make up the backbone of national food production — without timely advice on disease detection, input use, irrigation timing or pest control. The consequences compound:</p>
+
+    <div class="cards">
+      <div class="card"><div class="ico">🐛</div><h4>Undetected disease &amp; pests</h4><p>Fall armyworm (in Senegal since 2018), millet head miner and rice blast spread unchecked because farmers cannot detect infestation before visible symptoms — by which point yield is already lost.</p></div>
+      <div class="card"><div class="ico">🐦</div><h4>Quelea bird devastation</h4><p>Granivorous Quelea swarms strip 15–20% of cereal harvests in the Senegal River Valley and Groundnut Basin. Early aerial detection and deterrence is the single most requested intervention by rice perimeters.</p></div>
+      <div class="card"><div class="ico">💧</div><h4>Blanket inputs, mistimed water</h4><p>Pesticide and fertiliser are applied uniformly and often too late; irrigation is scheduled by habit, not by crop moisture stress — wasting scarce, costly imported inputs and water.</p></div>
+    </div>
+
+    <p>Senegal cultivates roughly <strong>3.2 million hectares</strong> of an available 3.8 million, yet imports the majority of the rice it eats and loses a third of its vegetables before market. The gap is not land or labour; it is the <strong>advisory, detection and precision-application layer</strong> that modern agriculture depends on. That is precisely the layer drones deliver — and precisely what the public extension system can no longer provide at scale.</p>
+  </div>
+</section>
+
+<!-- LANDSCAPE -->
+<section id="landscape">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>The Senegalese Landscape — Crops, Regions &amp; Government</h2></div>
+    <p class="sec-intro">IHC leadership should understand four things about Senegal: where the crops are, who the government counterparties are, how policy is moving, and why the timing is exceptional. This section is a primer for decision-makers new to the market.</p>
+
+    <h3>The agricultural economy at a glance</h3>
+    <p>Agriculture contributes roughly <strong>15–17% of GDP</strong>, employs about <strong>22% of the workforce</strong>, and underpins the livelihoods of the <strong>~50% of Senegalese who live rurally</strong>. Some 95% of farmland is rainfed and farmed by smallholders. Groundnut is the historic cash crop — Senegal is Africa's third-largest producer, harvesting <strong>~1.67 million tonnes</strong> in 2023/24 — while rice, millet, maize, sorghum, onion and tomato anchor the food economy.</p>
+
+    <h3>Three high-value beachheads</h3>
+    <div class="regions">
+      <div class="region"><h4>Senegal River Valley</h4><div class="rmeta">SAED · ~240,000 ha irrigated · rice</div><p>The irrigated north produces ~70% of national rice across contiguous perimeters that double-crop. Average paddy yields ~5 t/ha (demonstration sites reach 7+). Dense, repeatable, high-value drone routes — <strong>IHC's Phase 1 beachhead.</strong></p></div>
+      <div class="region g"><h4>The Niayes</h4><div class="rmeta">Coastal strip · ~80% of horticulture</div><p>Onions, tomatoes, peppers and market vegetables. High per-hectare value but 28–32% lost on-farm. Multispectral scouting and precision spraying directly attack that loss — strong willingness to pay.</p></div>
+      <div class="region l"><h4>Groundnut Basin</h4><div class="rmeta">Kaolack · Kaffrine · Fatick · ~1.7M MT</div><p>The historic heartland for groundnut and rainfed cereals. More fragmented, so entered later — but vast scale and a clear national-champion crop make it the long-term volume engine.</p></div>
+    </div>
+
+    <h3>Who IHC contracts with — the government counterparties</h3>
+    <table class="tbl">
+      <thead>
+        <tr><th>Body</th><th>Mandate</th><th>Relevance to IHC</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ANCAR</strong></td><td>National Agency for Agricultural &amp; Rural Advisory (extension)</td><td>Primary contracting counterparty for nationwide drone-enabled extension</td></tr>
+        <tr><td><strong>DPV</strong></td><td>Direction de la Protection des Végétaux (plant protection)</td><td>Already operates agricultural drones; natural partner for pest &amp; Quelea surveillance and spraying</td></tr>
+        <tr><td><strong>SAED</strong></td><td>Development authority, Senegal River Valley irrigated perimeters</td><td>Counterparty for the Phase 1 irrigated-rice pilot</td></tr>
+        <tr><td><strong>SODAGRI</strong></td><td>Development authority, Anambé Basin / southern irrigation</td><td>Phase 2–3 regional expansion partner</td></tr>
+        <tr><td><strong>ISRA / ITA</strong></td><td>Agricultural research &amp; food technology institutes</td><td>Validation partners for yield-uplift evidence and data analytics</td></tr>
+        <tr><td><strong>ANACIM</strong></td><td>Civil aviation &amp; meteorology — drone regulator</td><td>Issues commercial drone operator authorisations and airspace approvals</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Government approach, activity and attitude</h3>
+    <p>Senegal's government is, today, an unusually willing partner for precision agriculture. Under President Bassirou Diomaye Faye, food sovereignty is a flagship priority. The headline commitments:</p>
+    <ul class="clean">
+      <li><strong>Food Sovereignty Strategy (SSA 2025–2034)</strong> — ~1.105 trillion FCFA (~$1.7bn) committed, with 950bn already in the national budget; targets irrigation expansion, mechanisation, and input access.</li>
+      <li><strong>AgriConnect Compact (Feb 2026, with the World Bank)</strong> — targets 90%+ national food security and 800,000 formal jobs by 2029, structured around grains, horticulture and livestock and explicitly seeking private investment and modern agricultural services.</li>
+      <li><strong>Climate-Smart Agriculture Investment Plan (CSAIP)</strong> — ~114bn FCFA, politically validated; precision tools that cut chemical use and water waste map directly onto its goals.</li>
+      <li><strong>Active drone adoption</strong> — DPV's six-drone plant-protection fleet, flown by Air-Force-trained pilots, signals state comfort with UAV operations and a procurement precedent IHC can build on.</li>
+      <li><strong>Digital agriculture push</strong> — FAO's ASDIA programme has trained 1,000+ ANCAR agents on digital tools; the government's broader technology agenda welcomes data-driven extension.</li>
+    </ul>
+    <p>In short: the policy, the budget, the counterparties and the regulatory precedent all already exist. IHC is not asking Senegal to believe in drones — it is offering to scale a service the state has already started.</p>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>The IHC Solution</h2></div>
+    <p class="sec-intro">A drone-enabled agricultural extension service, sold to government as a managed, long-term contract — not equipment sold to farmers who cannot afford it.</p>
+
+    <h3>The contracting model</h3>
+    <p>IHC operates as a <strong>retained contractor to the Senegalese agencies mandated to deliver extension and plant protection</strong> — beginning with SAED and DPV in the irrigated north and ANCAR nationally. The agency pays IHC on a multi-year contract — per hectare serviced or on a fixed annual retainer — to deliver a full slate of drone services the public system cannot provide at scale. Farmers access the service through the agency at little or no direct cost, while IHC carries the capital and operating burden of the fleet. Revenue is contracted, recurring, and denominated in a euro-pegged currency.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Why this model wins in Senegal</h4>
+        <ul class="clean">
+          <li><strong>Solves affordability</strong> — the agency, not the smallholder, funds the service.</li>
+          <li><strong>Recurring, contracted revenue</strong> — multi-year retainers, doubled by two irrigated seasons a year.</li>
+          <li><strong>Policy-aligned</strong> — directly serves SSA 2025–2034 and AgriConnect food-security and import-substitution goals.</li>
+          <li><strong>De-risked currency</strong> — euro-pegged XOF removes the FX volatility that burdens naira contracts.</li>
+          <li><strong>Defensible</strong> — high-capability platform plus accumulating operating data create a moat.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>The platform edge</h4>
+        <p>IHC's chosen aircraft is a European-built single-rotor VTOL UAV with capabilities that exceed mainstream alternatives:</p>
+        <ul class="clean">
+          <li><strong>~90-minute endurance</strong> — covers far more ground per sortie than the ~25 ha/hour benchmark of current state drones.</li>
+          <li><strong>12 kg payload</strong> — swappable multispectral, thermal &amp; spray modules.</li>
+          <li><strong>IP65, twin-engine redundancy</strong> — flies in Harmattan dust, coastal humidity &amp; wind; survives component failure.</li>
+          <li><strong>50 km range, VTOL</strong> — deploys across dispersed perimeters, no runway needed.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Aircraft manufacturer deliberately unnamed in this plan to protect IHC's supplier relationship and prevent the agency from circumventing IHC.</p>
+  </div>
+</section>
+
+<!-- IMPACT: BEFORE / AFTER -->
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Before &amp; After — The Yield &amp; Food-Security Case</h2></div>
+    <p class="sec-intro">The strongest argument to a government partner is measurable national improvement. Below is a per-hectare model for the Phase 1 beachhead — irrigated rice in the Senegal River Valley — scaling to program level. Figures are deliberately conservative against published precision-agriculture results.</p>
+
+    <div class="ba">
+      <div class="ba-col ba-before">
+        <span class="tag">Before · status quo</span>
+        <h3>Unserved perimeter</h3>
+        <div class="ba-row"><span>Baseline paddy yield</span><b>5.0 t/ha</b></div>
+        <div class="ba-row"><span>Lost to Quelea &amp; pests</span><b>up to 30%</b></div>
+        <div class="ba-row"><span>Pesticide use</span><b>Blanket, wasteful</b></div>
+        <div class="ba-row"><span>Disease detection</span><b>After symptoms</b></div>
+        <div class="ba-row"><span>Farmgate value</span><b>≈ $1,300/ha</b></div>
+      </div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-col ba-after">
+        <span class="tag">After · IHC service</span>
+        <h3>Drone-serviced perimeter</h3>
+        <div class="ba-row"><span>Yield (+15%)</span><b>5.75 t/ha</b></div>
+        <div class="ba-row"><span>Preventable loss recovered</span><b>~20%</b></div>
+        <div class="ba-row"><span>Pesticide use</span><b>−35% targeted</b></div>
+        <div class="ba-row"><span>Disease detection</span><b>Pre-symptom (multispectral)</b></div>
+        <div class="ba-row"><span>Farmgate value</span><b>≈ $1,500/ha</b></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>The national prize</h3>
+      <p>Applied across a <strong>200,000-hectare</strong> government extension program (a fraction of Senegal's cultivated area), a ~$200/ha net gain translates to:</p>
+      <div class="big">≈ $40 million</div>
+      <p>in additional annual farmgate output — alongside a 35% cut in scarce, largely-imported agrochemical spend, a 90%+ reduction in farmer chemical exposure, and direct progress against the $565M rice-import bill and the 30% horticulture loss.</p>
+    </div>
+
+    <p>These results are grounded in the global precision-agriculture evidence base: early multispectral disease detection can lift yields by around 25% (we model 15%); targeted drone spraying cuts chemical use by 30–50% while covering 40–60 hectares per hour versus 2–3 by hand. With irrigated rice double-cropping, every serviced hectare is billed across two seasons — a structural multiplier unique to Senegal's perimeters. For a government measured on food sovereignty, the return on an IHC contract is both economic and political.</p>
+  </div>
+</section>
+
+<!-- SERVICES & PRICING -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Service Catalogue &amp; Pricing</h2></div>
+    <p class="sec-intro">IHC delivers a complete extension package. Each service is priced per hectare per season; the bundled full-extension price is what the government agency contracts under the retainer. Pricing is set to deliver farmers a ~3× return on the cost of service. Prices shown in USD and CFA francs (XOF).</p>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Service</th><th>What it delivers</th><th>Price / ha (USD)</th><th>Price / ha (XOF)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Aerial Survey &amp; Field Mapping</strong></td><td>High-resolution orthomosaic, boundary &amp; topography mapping with RTK GPS</td><td class="price">$6</td><td class="price">3,500 F</td></tr>
+        <tr><td><strong>Multispectral Crop Health Scouting</strong></td><td>NDVI / multispectral imaging for early disease &amp; stress detection before visible symptoms</td><td class="price">$9</td><td class="price">5,200 F</td></tr>
+        <tr><td><strong>Precision Pesticide &amp; Herbicide Spraying</strong></td><td>Targeted ultra-low-volume application; 35% chemical savings, 90%+ less operator exposure</td><td class="price">$14</td><td class="price">8,000 F</td></tr>
+        <tr><td><strong>Variable-Rate Fertilizer Application</strong></td><td>Prescription-map nutrient dosing to correct deficiencies site-by-site</td><td class="price">$11</td><td class="price">6,300 F</td></tr>
+        <tr><td><strong>Irrigation &amp; Moisture Monitoring</strong></td><td>Thermal moisture mapping for targeted, water-saving irrigation scheduling in SAED perimeters</td><td class="price">$8</td><td class="price">4,600 F</td></tr>
+        <tr><td><strong>Quelea &amp; Pest Surveillance</strong></td><td>Day/night aerial bird-swarm &amp; infestation early warning with deterrence coordination</td><td class="price">$5</td><td class="price">2,900 F</td></tr>
+        <tr class="total-row"><td>FULL EXTENSION BUNDLE</td><td>Complete season-long managed service per hectare</td><td class="price">$53</td><td class="price">30,500 F</td></tr>
+      </tbody>
+    </table>
+
+    <p>Against the modelled <strong>~$200/ha net gain</strong> on irrigated rice, the full $53/ha bundle leaves a roughly 3× value surplus shared between higher farmer income, agency savings, and import substitution — making the contract straightforward for a government partner to justify. In the Niayes, where per-hectare crop value is far higher, the same bundle represents an even smaller share of protected value. A data-analytics subscription layer (yield prediction, season reports for ISRA/AgriConnect) is introduced from Phase 3 as additional margin.</p>
+  </div>
+</section>
+
+<!-- FLEET / PHASES -->
+<section id="fleet">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Fleet Sizing &amp; Phased Rollout</h2></div>
+    <p class="sec-intro">The fleet scales with contracted hectares. Each platform services roughly 5,000 hectares of recurring multi-service extension per season cycle, allowing for weather, maintenance and rotation across mission types. The phasing deliberately leads with concentrated, high-value perimeters and enters fragmented rainfed zones only once unit economics are proven.</p>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="pnum">PHASE 1</div><div class="pyr">Year 1 · Pilot</div>
+        <h4>River Valley Proof</h4>
+        <div class="pdrone">4<small> drones</small></div>
+        <div class="pha">8,000 ha · SAED</div>
+        <div class="pdesc">Proof of concept on irrigated rice with SAED &amp; DPV. Validate yield uplift &amp; Quelea control, refine pricing, build the data baseline.</div>
+      </div>
+      <div class="phase">
+        <div class="pnum">PHASE 2</div><div class="pyr">Years 2–3 · Regional</div>
+        <h4>North + Niayes</h4>
+        <div class="pdrone">10<small> drones</small></div>
+        <div class="pha">35,000 ha · 2 regions</div>
+        <div class="pdesc">Scale across the River Valley and into Niayes horticulture. Regional base, local pilot training, maintenance hub.</div>
+      </div>
+      <div class="phase">
+        <div class="pnum">PHASE 3</div><div class="pyr">Years 3–4 · Multi-Zone</div>
+        <h4>Basin Entry</h4>
+        <div class="pdrone">22<small> drones</small></div>
+        <div class="pha">85,000 ha · 4 regions</div>
+        <div class="pdesc">Enter the Groundnut Basin &amp; Anambé (SODAGRI). Add analytics subscriptions &amp; crop-insurance partnerships.</div>
+      </div>
+      <div class="phase">
+        <div class="pnum">PHASE 4</div><div class="pyr">Year 5+ · National</div>
+        <h4>National Coverage</h4>
+        <div class="pdrone">45<small> drones</small></div>
+        <div class="pha">220,000 ha · national</div>
+        <div class="pdesc">Multi-year national retainer under AgriConnect. Platform set for WAEMU/West Africa expansion.</div>
+      </div>
+    </div>
+
+    <p>Fleet capital expenditure is staged to match contracted revenue, never built ahead of demand. At roughly $92,000 per platform, cumulative fleet CAPEX reaches about $4.1 million only at full national scale — a fraction of the ~$40M annual farmgate value the program creates, and a rounding error against the $1.7bn Food Sovereignty budget.</p>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Financial Projections</h2></div>
+    <p class="sec-intro">A five-year projection on the government-retainer model, ramping contracted hectares in line with fleet growth. Revenue is the full-bundle price applied to serviced hectare-seasons; opex assumes ~45% of revenue plus fixed overhead; CAPEX is staged drone acquisition. Figures rebuilt for Senegalese crop mix, farm structure and CFA economics.</p>
+
+    <div class="chartbox">
+      <h4>Revenue &amp; EBITDA Trajectory (USD millions)</h4>
+      <div class="bars" id="bars"></div>
+      <div class="legend">
+        <span><i style="background:linear-gradient(180deg,var(--leaf),var(--green))"></i>Revenue</span>
+        <span><i style="background:var(--gold)"></i>EBITDA</span>
+      </div>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Year</th><th>Hectare-seasons</th><th>Fleet</th><th>Revenue</th><th>EBITDA</th><th>Net (post-CAPEX)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Year 1</td><td>8,000</td><td>4</td><td class="price">$0.42M</td><td class="price">−$0.05M</td><td class="price">−$0.25M</td></tr>
+        <tr><td>Year 2</td><td>35,000</td><td>10</td><td class="price">$1.8M</td><td class="price">$0.55M</td><td class="price">$0.15M</td></tr>
+        <tr><td>Year 3</td><td>85,000</td><td>22</td><td class="price">$4.5M</td><td class="price">$2.0M</td><td class="price">$1.1M</td></tr>
+        <tr><td>Year 4</td><td>150,000</td><td>32</td><td class="price">$8.1M</td><td class="price">$3.9M</td><td class="price">$2.9M</td></tr>
+        <tr><td>Year 5</td><td>220,000</td><td>45</td><td class="price">$12.1M</td><td class="price">$6.2M</td><td class="price">$4.9M</td></tr>
+        <tr class="total-row"><td>5-Yr Total</td><td>—</td><td>45</td><td class="price">$26.9M</td><td class="price">$12.6M</td><td class="price">$8.8M</td></tr>
+      </tbody>
+    </table>
+    <p class="fx">≈ 15.3 billion FCFA cumulative revenue · ≈ 7.2 billion FCFA cumulative EBITDA over five years (at 570 XOF/$).</p>
+
+    <h3>Investment ask &amp; use of funds</h3>
+    <p>IHC seeks growth capital to fund Phase 1–2 fleet acquisition, the River Valley operating base, pilot training and ANACIM certification, and working capital through to contracted-revenue breakeven in Year 2. The asset-light scaling thereafter — where each new tranche of drones is deployed only against signed hectares — produces an EBITDA margin expanding toward 51% by Year 5. Blended public-private structuring is realistic here: AgriConnect explicitly seeks private investment, opening the door to concessional co-financing and World Bank-adjacent guarantees.</p>
+
+    <h3>Key risks &amp; mitigations</h3>
+    <ul class="clean">
+      <li><strong>Contract dependency</strong> — diversify across SAED, DPV, ANCAR, SODAGRI and, from Phase 3, private agribusiness and horticulture exporters.</li>
+      <li><strong>Regulatory / airspace</strong> — secure ANACIM commercial authorisations and BVLOS waivers early; build on the DPV/Air-Force precedent; anticipate tightened rules around the 2026 Dakar Youth Olympic Games.</li>
+      <li><strong>Security in operating regions</strong> — phase entry to avoid the Casamance early; surveillance capability doubles as operational risk mitigation.</li>
+      <li><strong>Currency &amp; capital cost</strong> — the euro-pegged XOF naturally matches euro-denominated CAPEX, materially reducing the FX risk that burdens comparable naira contracts.</li>
+      <li><strong>Seasonality</strong> — balance the fleet across irrigated double-cropping (year-round) and rainfed single seasons to smooth utilisation.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="font-family:'Fraunces';font-size:1.2rem;font-weight:700;margin-bottom:8px">IHC Development Limited</div>
+      <div>Drone Agricultural Services · Republic of Senegal &amp; West Africa</div>
+    </div>
+    <div class="disc">Confidential. Figures are projections based on published Senegalese and international sources (USDA FAS, FAO, World Bank, ANCAR, SAED, Ecofin Agency, BCEAO) and global precision-agriculture studies; they are illustrative and not a guarantee of results. USD converted at ~570 XOF/$ (June 2026). Aircraft manufacturer withheld intentionally. Not financial or investment advice.</div>
+  </div>
+</footer>
+
+<script>
+const pnl=[{yr:'Y1',rev:0.42,eb:-0.05},{yr:'Y2',rev:1.8,eb:0.55},{yr:'Y3',rev:4.5,eb:2.0},{yr:'Y4',rev:8.1,eb:3.9},{yr:'Y5',rev:12.1,eb:6.2}];
+const max=12.5;
+const bars=document.getElementById('bars');
+pnl.forEach(p=>{
+  const col=document.createElement('div');col.className='bar-col';
+  const ebH=Math.max(p.eb,0.02)/max*100;
+  col.innerHTML=`
+    <div style="display:flex;gap:5px;align-items:flex-end;width:100%;max-width:88px;height:100%;justify-content:center">
+      <div class="bar rev" style="height:${p.rev/max*100}%;width:46%"><span class="bar-val">$${p.rev}M</span></div>
+      <div class="bar" style="height:${ebH}%;width:46%;background:var(--gold)"><span class="bar-val" style="color:var(--gold)">$${p.eb}M</span></div>
+    </div>
+    <div class="bar-x">${p.yr}</div>`;
+  bars.appendChild(col);
+});
+</script>
+</body>
+</html>

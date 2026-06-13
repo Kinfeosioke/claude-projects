@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IHC Senegal · Business Model Breakdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B12; --paper:#FAF7F0; --paper2:#F2EDE1; --green:#1B4D2E; --green2:#2C6E3F;
+  --leaf:#5C9A4F; --gold:#C8841E; --gold2:#E0A33A; --clay:#A8421F; --ter:#1E6FA8;
+  --line:#D8D0BE; --muted:#5C6B5A;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif; font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif; font-weight:600; line-height:1.08; color:var(--green); margin:0;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:600;}
+a{color:var(--green2);}
+
+/* ---- top bar ---- */
+.topbar{position:sticky; top:0; z-index:50; background:rgba(250,247,240,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+.topbar .inner{display:flex; align-items:center; justify-content:space-between; height:58px;}
+.brand{font-family:'IBM Plex Mono',monospace; font-weight:600; letter-spacing:.04em; color:var(--green); font-size:14px;}
+.brand b{color:var(--gold);}
+.navlinks{display:flex; gap:22px;}
+.navlinks a{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-decoration:none;}
+.navlinks a:hover{color:var(--green);}
+@media(max-width:760px){ .navlinks{display:none;} }
+
+/* ---- hero ---- */
+.hero{position:relative; overflow:hidden; background:var(--green); color:var(--paper); padding:84px 0 0;}
+.hero .wrap{position:relative; z-index:2;}
+.field-rows{position:absolute; inset:0; z-index:1; opacity:.5;
+  background-image:repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.045) 38px 39px);}
+.hero-eyebrow{color:var(--gold2);}
+.hero h1{color:var(--paper); font-size:clamp(38px,6.4vw,76px); font-weight:600; letter-spacing:-.015em; margin:18px 0 0; max-width:15ch;}
+.hero h1 .accent{color:var(--gold2); font-style:italic;}
+.hero .lede{font-size:clamp(17px,2.1vw,21px); color:#DCE8DD; max-width:62ch; margin:22px 0 0;}
+.fleet-line{font-family:'IBM Plex Mono',monospace; font-size:13px; color:#A9C3AD; margin:26px 0 0; letter-spacing:.02em;}
+.fleet-line b{color:var(--gold2);}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:54px 0 0; border-top:1px solid rgba(255,255,255,.18);}
+.stat{padding:26px 22px 40px; border-right:1px solid rgba(255,255,255,.12);}
+.stat:last-child{border-right:none;}
+.stat .v{font-family:'Fraunces',serif; font-size:clamp(30px,4vw,46px); font-weight:600; color:var(--gold2); line-height:1;}
+.stat .l{font-size:13px; color:#B9CCBB; margin-top:10px; line-height:1.4;}
+@media(max-width:760px){ .stats{grid-template-columns:repeat(2,1fr);} .stat:nth-child(2){border-right:none;} }
+
+/* ---- section scaffolding ---- */
+section{padding:74px 0;}
+.sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:8px;}
+.sec-num{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--gold); font-weight:600; border:1px solid var(--line); border-radius:2px; padding:3px 9px;}
+h2.sec-title{font-size:clamp(28px,4vw,40px); letter-spacing:-.01em;}
+.sec-intro{max-width:70ch; color:#33402F; font-size:18px; margin:14px 0 0;}
+.divider{height:1px; background:var(--line); border:none; margin:0;}
+.band{background:var(--paper2);}
+
+/* ---- fleet ---- */
+.fleet-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px;}
+.dcard{background:#fff; border:1px solid var(--line); border-top:4px solid var(--c); border-radius:6px; padding:22px;}
+.dcard .role{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--c); font-weight:600;}
+.dcard h3{font-size:23px; margin:8px 0 4px;}
+.dcard .price{font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--gold); font-weight:600;}
+.dcard .kit{font-size:12px; color:var(--muted); margin-bottom:14px;}
+.dcard .spec{font-size:14px; color:#33402F; line-height:1.55;}
+@media(max-width:760px){ .fleet-grid{grid-template-columns:1fr;} }
+
+.costbars{margin-top:44px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:30px;}
+.costbars h3{font-size:21px;}
+.cbar-row{display:grid; grid-template-columns:200px 1fr 92px; align-items:center; gap:16px; margin-top:20px;}
+.cbar-label{font-size:14px; color:#33402F;}
+.cbar-track{height:30px; background:var(--paper2); border-radius:3px; overflow:hidden;}
+.cbar-fill{height:100%; border-radius:3px; display:flex; align-items:center; justify-content:flex-end; padding-right:10px; color:#fff; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600;}
+.cbar-val{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--green); text-align:right;}
+.costbars .note{font-size:13px; color:var(--muted); margin-top:20px;}
+@media(max-width:620px){ .cbar-row{grid-template-columns:1fr; gap:6px;} .cbar-val{text-align:left;} }
+
+/* ---- model cards ---- */
+.models-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:36px;}
+.mcard{background:#fff; border:1px solid var(--line); border-left:4px solid var(--c); border-radius:6px; overflow:hidden;}
+.mcard-head{display:flex; align-items:center; gap:14px; padding:18px 20px; cursor:pointer; user-select:none;}
+.mcard-head:hover{background:var(--paper2);}
+.mcard-num{font-family:'Fraunces',serif; font-size:30px; color:var(--c); font-weight:600; min-width:34px; line-height:1;}
+.mcard-tt{flex:1;}
+.mcard-tt h3{font-size:19px; color:var(--green);}
+.mcard-tt .tag{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);}
+.mcard-idx{text-align:right;}
+.mcard-idx .v{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--green);}
+.mcard-idx .l{font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+.chev{color:var(--muted); transition:transform .25s; font-size:14px;}
+.mcard.open .chev{transform:rotate(90deg);}
+.role-strip{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--c); padding:0 20px 16px; margin-top:-4px;}
+.chips{display:flex; flex-wrap:wrap; gap:5px; padding:0 20px 18px;}
+.chip{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.03em; padding:3px 7px; border-radius:3px; color:#fff;}
+.mcard-body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+.mcard.open .mcard-body{max-height:1800px;}
+.mcard-inner{padding:4px 20px 22px; border-top:1px solid var(--line);}
+.mcard-inner p{margin:14px 0 0; font-size:14.5px; line-height:1.6;}
+.mcard-inner .lbl{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:600;}
+.proscons{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;}
+.proscons ul{margin:6px 0 0; padding-left:18px; font-size:13.5px; line-height:1.5;}
+.proscons .pc-h{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600;}
+.pc-pro .pc-h{color:var(--green2);} .pc-con .pc-h{color:var(--clay);}
+.best{margin-top:18px; background:var(--green); color:var(--paper); padding:12px 16px; border-radius:4px; font-size:13.5px;}
+.best b{color:var(--gold2); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; display:block; margin-bottom:3px;}
+@media(max-width:760px){ .models-grid{grid-template-columns:1fr;} .proscons{grid-template-columns:1fr;} }
+
+/* ---- tools ---- */
+.tooltabs{display:flex; gap:6px; margin-top:30px; flex-wrap:wrap;}
+.ttab{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#fff; border:1px solid var(--line); color:var(--muted); padding:9px 16px; border-radius:4px; cursor:pointer;}
+.ttab.active{background:var(--green); color:var(--paper); border-color:var(--green);}
+.panel{display:none; margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:26px;}
+.panel.active{display:block;}
+.panel h3{font-size:21px;}
+.panel .hint{font-size:13px; color:var(--muted); margin:6px 0 18px;}
+
+/* scorecard */
+.sc-table{width:100%; border-collapse:collapse; font-size:13px;}
+.sc-table th,.sc-table td{padding:0; text-align:center;}
+.sc-table thead th{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); font-weight:600; padding:8px 4px; cursor:pointer; border-bottom:2px solid var(--line); vertical-align:bottom; white-space:nowrap;}
+.sc-table thead th:hover{color:var(--green);}
+.sc-table thead th.sorted{color:var(--gold);}
+.sc-table thead th.namecol{text-align:left; padding-left:6px;}
+.sc-table tbody td.namecol{text-align:left; font-family:'Inter'; font-size:13px; font-weight:600; color:var(--ink); padding:6px 8px; white-space:nowrap;}
+.sc-cell{display:block; margin:3px 2px; height:34px; line-height:34px; border-radius:3px; font-family:'IBM Plex Mono',monospace; font-weight:600;}
+.sc-idx{font-family:'Fraunces',serif !important; font-size:16px; color:var(--green); font-weight:600;}
+.sc-scroll{overflow-x:auto;}
+
+/* positioning + radar svg */
+.chart-svg{width:100%; height:auto; display:block;}
+.legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:16px;}
+.legend .li{display:flex; align-items:center; gap:7px; font-size:12px; color:#33402F; cursor:pointer;}
+.legend .sw{width:13px; height:13px; border-radius:3px;}
+.legend .li.off{opacity:.35;}
+.quad-note{font-size:12.5px; color:var(--muted); margin-top:14px;}
+
+/* ranking */
+.rank-row{display:grid; grid-template-columns:210px 1fr 40px; align-items:center; gap:14px; margin:9px 0;}
+.rank-name{font-size:13.5px; font-weight:600;}
+.rank-track{height:24px; background:var(--paper2); border-radius:3px; overflow:hidden;}
+.rank-fill{height:100%; border-radius:3px;}
+.rank-val{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--green); font-size:14px;}
+@media(max-width:620px){ .rank-row{grid-template-columns:140px 1fr 34px;} }
+
+/* ---- roadmap ---- */
+.road{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:40px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff;}
+.hz{border-right:1px solid var(--line); position:relative;}
+.hz:last-child{border-right:none;}
+.hz-top{background:var(--c); color:#fff; padding:16px 18px;}
+.hz-top .h{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; opacity:.9;}
+.hz-top .yr{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:.8; float:right;}
+.hz-top h3{color:#fff; font-size:18px; margin-top:6px;}
+.hz-body{padding:18px;}
+.hz-models{list-style:none; margin:0 0 14px; padding:0;}
+.hz-models li{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--green); padding:5px 0; border-bottom:1px dashed var(--line);}
+.hz-models li::before{content:"▸ "; color:var(--gold);}
+.hz-body p{font-size:13px; color:#33402F; line-height:1.55; margin:0;}
+.growth{display:flex; align-items:flex-end; gap:5px; height:34px; margin-bottom:14px;}
+.growth span{flex:1; background:var(--c); border-radius:2px 2px 0 0; opacity:.85;}
+@media(max-width:860px){ .road{grid-template-columns:1fr 1fr;} .hz:nth-child(2){border-right:none;} .hz:nth-child(1),.hz:nth-child(2){border-bottom:1px solid var(--line);} }
+@media(max-width:520px){ .road{grid-template-columns:1fr;} .hz{border-right:none; border-bottom:1px solid var(--line);} }
+
+.thesis{background:var(--green); color:var(--paper); border-radius:8px; padding:34px 36px; margin-top:36px;}
+.thesis .eyebrow{color:var(--gold2);}
+.thesis p{font-size:19px; line-height:1.55; margin:12px 0 0; max-width:75ch; color:#E4EEE4;}
+.thesis b{color:var(--gold2);}
+
+footer{background:var(--ink); color:#9FB0A0; padding:40px 0; font-size:13px;}
+footer b{color:var(--paper);}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;}
+
+@media(prefers-reduced-motion:reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+</style></head>
+<body>
+
+<div class="topbar"><div class="wrap inner">
+  <div class="brand">IHC <b>·</b> Senegal Drone Strategy</div>
+  <nav class="navlinks">
+    <a href="#fleet">Fleet</a><a href="#models">Models</a><a href="#tools">Compare</a><a href="#plan">Recommendation</a>
+  </nav>
+</div></div>
+
+<header class="hero">
+  <div class="field-rows"></div>
+  <div class="wrap">
+    <div class="eyebrow hero-eyebrow">IHC Development Limited · Investor & Government Brief · June 2026</div>
+    <h1>Don't buy the build. <span class="accent">Sequence the route.</span></h1>
+    <p class="lede">Ten distinct business models for a DJI-powered precision-agriculture service in Senegal — compared on ease of entry, capital, obstacles, go-to-market and profitability, then ordered into a path that funds and de-risks itself.</p>
+    <div class="fleet-line">FLEET BASIS &nbsp;·&nbsp; <b>Agras T100</b> spraying &nbsp;·&nbsp; <b>Mavic 3M</b> multispectral scouting &nbsp;·&nbsp; <b>Mavic 3T</b> thermal &amp; surveillance</div>
+    <div class="stats">
+      <div class="stat"><div class="v">10</div><div class="l">business models compared, side by side</div></div>
+      <div class="stat"><div class="v">−49%</div><div class="l">cost per mission cell vs the bespoke VTOL</div></div>
+      <div class="stat"><div class="v">4</div><div class="l">horizons in the sequenced rollout</div></div>
+      <div class="stat"><div class="v">$565M</div><div class="l">rice-import bill the service attacks</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="fleet" class="band"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">The fleet swap that changes the strategy</h2></div>
+  <p class="sec-intro">Three off-the-shelf, globally-supported DJI platforms replace the single bespoke VTOL. Each is purpose-built for one mission — and together they deliver the same service catalogue at roughly half the capital cost. The trade-off: the aircraft is no longer a moat, so defensible value must move to service, data, training and government relationships.</p>
+  <div class="fleet-grid"><div class="dcard" style="--c:#1B4D2E">
+          <div class="role">Spraying &amp; spreading</div>
+          <h3>DJI Agras T100</h3>
+          <div class="price">from ~US$25k</div>
+          <div class="kit">~US$35k ready-to-fly</div>
+          <div class="spec">100 L spray tank / 150 L spreader · 100 kg payload · RTK + LiDAR + radar + 360° vision · 8–9 min battery recharge</div></div>
+<div class="dcard" style="--c:#5C9A4F">
+          <div class="role">Multispectral scouting &amp; mapping</div>
+          <h3>DJI Mavic 3M</h3>
+          <div class="price">~US$5k</div>
+          <div class="kit">RGB + 4 multispectral bands</div>
+          <div class="spec">20 MP RGB + 4×5 MP multispectral (green / red / red-edge / NIR) · RTK · ~43-min flight · up to ~200 ha/flight · DJI Terra + SmartFarm</div></div>
+<div class="dcard" style="--c:#1E6FA8">
+          <div class="role">Thermal irrigation &amp; surveillance</div>
+          <h3>DJI Mavic 3T</h3>
+          <div class="price">~US$6–7k</div>
+          <div class="kit">radiometric thermal</div>
+          <div class="spec">640×512 radiometric thermal + 48 MP wide + 56× zoom · ~45-min flight · point/area temperature · crop-water-stress &amp; Quelea night watch</div></div></div>
+  <div class="costbars">
+    <h3>Capital cost per multi-mission cell</h3>
+    <div class="cbar-row"><div class="cbar-label">Bespoke VTOL (original plan)</div>
+          <div class="cbar-track"><div class="cbar-fill" style="width:100%;background:#A8421F">€92k</div></div>
+          <div class="cbar-val">100%</div></div><div class="cbar-row"><div class="cbar-label">DJI multi-mission cell (T100 + 3M + 3T)</div>
+          <div class="cbar-track"><div class="cbar-fill" style="width:51%;background:#1B4D2E">~$47k</div></div>
+          <div class="cbar-val">51%</div></div>
+    <div class="note">Indicative kit pricing; varies by market, configuration and dealer. The collapse in CAPEX is the strategic unlock — and the reason the moat must migrate off the hardware.</div>
+  </div>
+</div></section>
+
+<hr class="divider">
+
+<section id="models"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">The ten business models</h2></div>
+  <p class="sec-intro">Each card is a distinct way to make money from the same underlying capability. They are not mutually exclusive — several combine — but each carries a different entry cost, risk profile and ceiling. Tap any card to open the full breakdown. The index (0–100) weights margin, recurring revenue, defensibility and Senegal fit most heavily; it is an illustrative analytical judgement, not a guarantee.</p>
+  <div class="models-grid"><article class="mcard" style="--c:#2C6E3F">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">1</div>
+            <div class="mcard-tt"><h3>Hardware-Only Supply</h3><div class="tag">Distribution / Reseller</div></div>
+            <div class="mcard-idx"><div class="v">57</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Cash &amp; relationships; a complementary line</div>
+          <div class="chips"><span class="chip" style="background:#2C6E3F">Ease 5</span><span class="chip" style="background:#2C6E3F">Cap 2</span><span class="chip" style="background:#2C6E3F">Speed 5</span><span class="chip" style="background:#2C6E3F">Margin 2</span><span class="chip" style="background:#2C6E3F">Recur 1</span><span class="chip" style="background:#2C6E3F">Scale 3</span><span class="chip" style="background:#2C6E3F">Moat 1</span><span class="chip" style="background:#2C6E3F">Risk 2</span><span class="chip" style="background:#2C6E3F">Fit 3</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>Become the authorised DJI Agriculture importer/dealer for Senegal and sell drones, spares and accessories outright.</p>
+            <p><span class="lbl">In Senegal</span><br>Supply Agras T100, Mavic 3M and Mavic 3T units — with batteries, RTK and SmartFarm licences — to DPV, SAED, large agribusiness, sugar and rice estates, and donor-procured projects. Demand is thin among smallholders but real among agencies and capital-equipment programmes.</p>
+            <p><span class="lbl">Who pays</span><br>Agencies, donors, estates and cooperatives buying capital equipment. Revenue is one-time unit margin plus spares and repairs.</p>
+            <p><span class="lbl">Ease of entry</span><br>Highest. A dealership agreement and import/logistics capability is enough — no field operations.</p>
+            <p><span class="lbl">Capital</span><br>Low–moderate. Inventory and working capital only; the asset turns over to the buyer.</p>
+            <p><span class="lbl">Obstacles</span><br>Thin reseller margins (DJI sets pricing); import duties and logistics; few cash buyers; geopolitical and data-sovereignty scrutiny of DJI by government buyers; no recurring revenue.</p>
+            <p><span class="lbl">Go-to-market</span><br>B2G/B2B direct sales to DPV, SAED and estates; bundle into AgriConnect/CSAIP equipment procurement lines.</p>
+            <p><span class="lbl">Profitability</span><br>Low-margin, lumpy and non-recurring — cash-generative but not a franchise.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Fast cash and minimal operational risk</li><li>Builds supplier and agency relationships</li><li>A natural foundation for the training and service lines</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Commodity margins, no moat</li><li>Hands the capability — and the customer — to others</li><li>Exposed to DJI policy and import risk</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>A complementary revenue line and relationship-builder — not the core business.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#1E6FA8">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">2</div>
+            <div class="mcard-tt"><h3>Equipment Leasing / DaaS</h3><div class="tag">Drone-as-a-Service rental</div></div>
+            <div class="mcard-idx"><div class="v">56</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Market-maker for operators</div>
+          <div class="chips"><span class="chip" style="background:#1E6FA8">Ease 3</span><span class="chip" style="background:#1E6FA8">Cap 4</span><span class="chip" style="background:#1E6FA8">Speed 3</span><span class="chip" style="background:#1E6FA8">Margin 3</span><span class="chip" style="background:#1E6FA8">Recur 4</span><span class="chip" style="background:#1E6FA8">Scale 3</span><span class="chip" style="background:#1E6FA8">Moat 2</span><span class="chip" style="background:#1E6FA8">Risk 4</span><span class="chip" style="background:#1E6FA8">Fit 3</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>Own the DJI fleet and lease or rent it — with maintenance, insurance and financing — to operators, cooperatives and young agripreneurs.</p>
+            <p><span class="lbl">In Senegal</span><br>Offer lease-to-own or seasonal rental packages backed by donor credit lines or agri-finance, so a youth cooperative can field a Mavic 3M scouting kit or share an Agras T100 sprayer without the upfront euros.</p>
+            <p><span class="lbl">Who pays</span><br>Cooperatives, SAED water-user groups and private operators. Revenue is lease/rental instalments plus maintenance fees.</p>
+            <p><span class="lbl">Ease of entry</span><br>Moderate. Requires asset financing, a maintenance network and credit-risk management.</p>
+            <p><span class="lbl">Capital</span><br>High. The fleet sits on IHC&#x27;s balance sheet until it is paid down.</p>
+            <p><span class="lbl">Obstacles</span><br>Cooperative and smallholder credit risk and default; asset damage and recovery; servicing logistics; needs cheap capital to make lease spreads work.</p>
+            <p><span class="lbl">Go-to-market</span><br>Channel through cooperatives, SAED perimeters and donor-backed credit schemes; tie leasing to training certification.</p>
+            <p><span class="lbl">Profitability</span><br>Moderate and recurring, but sensitive to the cost of capital and default rates.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Recurring revenue</li><li>Expands the market by solving affordability for operators</li><li>The euro-pegged CFA matches euro-denominated CAPEX</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Capital-hungry</li><li>Credit and asset risk</li><li>IHC bears utilisation risk if lessees underuse</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>Once a maintenance footprint and a financing partner exist; pairs naturally with the franchise model.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#5C9A4F">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">3</div>
+            <div class="mcard-tt"><h3>Supply + Training &amp; Capacity</h3><div class="tag">Hardware + accredited training</div></div>
+            <div class="mcard-idx"><div class="v">74</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Lead entry wedge — fundable</div>
+          <div class="chips"><span class="chip" style="background:#5C9A4F">Ease 4</span><span class="chip" style="background:#5C9A4F">Cap 2</span><span class="chip" style="background:#5C9A4F">Speed 3</span><span class="chip" style="background:#5C9A4F">Margin 4</span><span class="chip" style="background:#5C9A4F">Recur 3</span><span class="chip" style="background:#5C9A4F">Scale 3</span><span class="chip" style="background:#5C9A4F">Moat 3</span><span class="chip" style="background:#5C9A4F">Risk 2</span><span class="chip" style="background:#5C9A4F">Fit 5</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>Place hardware and wrap it in accredited pilot training, maintenance certification, ANACIM-compliance support and agronomy capacity-building.</p>
+            <p><span class="lbl">In Senegal</span><br>Stand up a DJI-Academy-aligned academy training ANCAR agents, DPV pilots, SAED technicians and young operators — building directly on FAO&#x27;s ASDIA programme (1,000+ agents trained) and AgriConnect&#x27;s 800,000-jobs target.</p>
+            <p><span class="lbl">Who pays</span><br>Government, donors (World Bank, FAO), NGOs and operators. Revenue is course fees, certification, curriculum and advisory contracts — often grant-funded.</p>
+            <p><span class="lbl">Ease of entry</span><br>Moderate–high. A curriculum, instructors and a DJI/ANACIM relationship; deliverable-based and fundable.</p>
+            <p><span class="lbl">Capital</span><br>Low. A few training aircraft and a facility; the business is mostly people.</p>
+            <p><span class="lbl">Obstacles</span><br>Reliance on donor procurement cycles; instructor pipeline; keeping pace with regulation; training alone does not capture downstream value unless paired with a service.</p>
+            <p><span class="lbl">Go-to-market</span><br>Bid into AgriConnect and CSAIP capacity lines; MoUs with ANCAR, DPV, ISRA/ITA and vocational institutes.</p>
+            <p><span class="lbl">Profitability</span><br>Healthy, grant-underwritten margins; semi-recurring through cohorts.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Low capital, fast to revenue</li><li>Politically beloved — jobs plus sovereignty</li><li>Seeds the operator base for every other model</li><li>Strong defensibility through accreditation</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Project-bound revenue</li><li>Does not, by itself, own the recurring service relationship</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>The lead entry wedge — fundable, relationship-rich and low-risk.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#1B4D2E">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">4</div>
+            <div class="mcard-tt"><h3>Managed Service</h3><div class="tag">Government retainer</div></div>
+            <div class="mcard-idx"><div class="v">76</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">The core revenue engine</div>
+          <div class="chips"><span class="chip" style="background:#1B4D2E">Ease 3</span><span class="chip" style="background:#1B4D2E">Cap 4</span><span class="chip" style="background:#1B4D2E">Speed 3</span><span class="chip" style="background:#1B4D2E">Margin 4</span><span class="chip" style="background:#1B4D2E">Recur 5</span><span class="chip" style="background:#1B4D2E">Scale 4</span><span class="chip" style="background:#1B4D2E">Moat 4</span><span class="chip" style="background:#1B4D2E">Risk 3</span><span class="chip" style="background:#1B4D2E">Fit 5</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>IHC owns and operates the fleet and delivers a full drone-extension service to government agencies under a multi-year retainer — the plan&#x27;s core delivery model.</p>
+            <p><span class="lbl">In Senegal</span><br>Begin with SAED and DPV on irrigated rice in the River Valley. The agency funds the service; farmers receive it free or subsidised. Bill per hectare-season or as a fixed annual retainer.</p>
+            <p><span class="lbl">Who pays</span><br>SAED, DPV and ANCAR (and later private estates). Revenue is contracted, recurring service fees.</p>
+            <p><span class="lbl">Ease of entry</span><br>Moderate. Requires operations, ANACIM authorisation, a fleet and a contract win.</p>
+            <p><span class="lbl">Capital</span><br>Moderate–high — but materially lower on a DJI fleet than under the bespoke-VTOL plan.</p>
+            <p><span class="lbl">Obstacles</span><br>Procurement timelines; contract concentration; political and budget cycles; execution and utilisation; DJI data-sovereignty questions for a government client.</p>
+            <p><span class="lbl">Go-to-market</span><br>Anchor contract with SAED/DPV, then expand to ANCAR nationally; reference the existing DPV drone precedent.</p>
+            <p><span class="lbl">Profitability</span><br>Strong and recurring; EBITDA expanding toward the high-40s/50% with utilisation and double-cropping.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Recurring multi-year revenue</li><li>Policy-aligned with SSA 2025–2034 and AgriConnect</li><li>Builds the proprietary data asset</li><li>Defensible through relationships and track record</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Capital- and execution-intensive</li><li>Exposed to a few large counterparties and budget politics</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>The core engine — once an anchor agency contract is within reach.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#2C6E3F">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">5</div>
+            <div class="mcard-tt"><h3>Pay-Per-Acre</h3><div class="tag">Open market</div></div>
+            <div class="mcard-idx"><div class="v">62</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Demand diversifier</div>
+          <div class="chips"><span class="chip" style="background:#2C6E3F">Ease 3</span><span class="chip" style="background:#2C6E3F">Cap 3</span><span class="chip" style="background:#2C6E3F">Speed 4</span><span class="chip" style="background:#2C6E3F">Margin 3</span><span class="chip" style="background:#2C6E3F">Recur 3</span><span class="chip" style="background:#2C6E3F">Scale 3</span><span class="chip" style="background:#2C6E3F">Moat 2</span><span class="chip" style="background:#2C6E3F">Risk 3</span><span class="chip" style="background:#2C6E3F">Fit 4</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>The same field delivery, sold transactionally per hectare on the open market rather than under a government retainer.</p>
+            <p><span class="lbl">In Senegal</span><br>Sell spraying and scouting by the hectare to Niayes horticulture exporters, sugar and rice estates, agribusiness and paying cooperatives — where willingness-to-pay per hectare is highest.</p>
+            <p><span class="lbl">Who pays</span><br>Private estates, exporters, agribusiness and paying cooperatives. Revenue is per-hectare job fees.</p>
+            <p><span class="lbl">Ease of entry</span><br>Moderate. The same operations as the managed service, but demand must be won field by field.</p>
+            <p><span class="lbl">Capital</span><br>Moderate. Start with a small fleet and grow with demand.</p>
+            <p><span class="lbl">Obstacles</span><br>Fragmented demand and a heavy sales effort; utilisation and seasonality risk; price competition as DJI sprayers proliferate; reaches only farmers who can pay.</p>
+            <p><span class="lbl">Go-to-market</span><br>Direct sales to estates and exporters; demonstration plots; agronomist referrals; bundling with input dealers.</p>
+            <p><span class="lbl">Profitability</span><br>Moderate, with a premium in high-value horticulture; utilisation-sensitive.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Fast to first revenue</li><li>Diversifies away from government dependency</li><li>Imposes commercial discipline</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>No contracted revenue floor</li><li>Churn and price pressure</li><li>Excludes subsistence smallholders</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>Run alongside the government retainer to smooth utilisation and prove commercial demand.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#1E6FA8">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">6</div>
+            <div class="mcard-tt"><h3>Data-as-a-Service</h3><div class="tag">Analytics subscription</div></div>
+            <div class="mcard-idx"><div class="v">76</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Margin &amp; moat layer</div>
+          <div class="chips"><span class="chip" style="background:#1E6FA8">Ease 2</span><span class="chip" style="background:#1E6FA8">Cap 2</span><span class="chip" style="background:#1E6FA8">Speed 2</span><span class="chip" style="background:#1E6FA8">Margin 5</span><span class="chip" style="background:#1E6FA8">Recur 5</span><span class="chip" style="background:#1E6FA8">Scale 5</span><span class="chip" style="background:#1E6FA8">Moat 5</span><span class="chip" style="background:#1E6FA8">Risk 4</span><span class="chip" style="background:#1E6FA8">Fit 3</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>Monetise the analytics layer — NDVI and health maps, prescription maps, irrigation scheduling, Quelea early-warning, yield forecasts and season reports — as a subscription.</p>
+            <p><span class="lbl">In Senegal</span><br>Sell dashboards and reports to ISRA/ITA, AgriConnect monitoring, agribusiness, banks and crop insurers; package the DJI SmartFarm and Terra outputs into Senegal-specific advisory products.</p>
+            <p><span class="lbl">Who pays</span><br>Government M&amp;E, research institutes, insurers, lenders and agribusiness. Revenue is SaaS subscriptions and data licences.</p>
+            <p><span class="lbl">Ease of entry</span><br>Low–moderate. Needs a data pipeline, agronomy models and, critically, a flow of field data to begin with.</p>
+            <p><span class="lbl">Capital</span><br>Low on hardware, but it requires sustained product build and an upstream data source.</p>
+            <p><span class="lbl">Obstacles</span><br>A cold-start problem (no data without flights); customer education; willingness to pay for data alone; data-governance and sovereignty rules.</p>
+            <p><span class="lbl">Go-to-market</span><br>Layer onto the service business; sell monitoring and insurance products to institutions, not to farmers.</p>
+            <p><span class="lbl">Profitability</span><br>The highest gross margin available, near-zero marginal cost, and very sticky.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Best margins, scalability and moat of any model</li><li>The data flywheel compounds with every flight</li><li>Sells to institutions that can pay</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Premature as a standalone entry</li><li>Depends on an upstream service generating the data</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>Layered on top once the service fleet is generating proprietary, longitudinal data.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#A8421F">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">7</div>
+            <div class="mcard-tt"><h3>Cooperative / Franchise</h3><div class="tag">Licensed playbook</div></div>
+            <div class="mcard-idx"><div class="v">72</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Asset-light scale-out</div>
+          <div class="chips"><span class="chip" style="background:#A8421F">Ease 3</span><span class="chip" style="background:#A8421F">Cap 2</span><span class="chip" style="background:#A8421F">Speed 3</span><span class="chip" style="background:#A8421F">Margin 4</span><span class="chip" style="background:#A8421F">Recur 4</span><span class="chip" style="background:#A8421F">Scale 5</span><span class="chip" style="background:#A8421F">Moat 3</span><span class="chip" style="background:#A8421F">Risk 4</span><span class="chip" style="background:#A8421F">Fit 4</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>License a proven operating playbook — brand, SOPs, training, software, supply and maintenance — to local franchisee operators or cooperatives who own and run drones in their zone.</p>
+            <p><span class="lbl">In Senegal</span><br>Turn trained graduates and cooperatives into IHC-branded operators across regions. IHC supplies hardware, software, standards and demand aggregation, taking fees and royalties — and deepening the youth-jobs and sovereignty story.</p>
+            <p><span class="lbl">Who pays</span><br>Franchisees and cooperatives (fees and royalties) and, through them, farmers. Revenue is franchise fees, royalties and supply/maintenance margins.</p>
+            <p><span class="lbl">Ease of entry</span><br>Moderate. Requires a proven, documented model first.</p>
+            <p><span class="lbl">Capital</span><br>Low. Franchisees fund their own assets; IHC stays asset-light.</p>
+            <p><span class="lbl">Obstacles</span><br>Quality control and brand risk; franchisee viability and financing; only works once the model is proven and standardised.</p>
+            <p><span class="lbl">Go-to-market</span><br>Recruit from the training academy; partner with cooperative federations and SAED water-user groups.</p>
+            <p><span class="lbl">Profitability</span><br>Healthy, asset-light and recurring through royalties; scales quickly.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Capital-light national and regional scale-out</li><li>Deepens the jobs and sovereignty narrative</li><li>Supply and data still flow through IHC</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Less operational control</li><li>Brand exposure</li><li>Depends on a proven playbook and operator financing</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>Phase 3 onward, to scale reach without scaling IHC&#x27;s balance sheet.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#C8841E">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">8</div>
+            <div class="mcard-tt"><h3>Government PPP / Blended</h3><div class="tag">Co-invested vehicle</div></div>
+            <div class="mcard-idx"><div class="v">75</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Vehicle for national scale</div>
+          <div class="chips"><span class="chip" style="background:#C8841E">Ease 2</span><span class="chip" style="background:#C8841E">Cap 3</span><span class="chip" style="background:#C8841E">Speed 2</span><span class="chip" style="background:#C8841E">Margin 3</span><span class="chip" style="background:#C8841E">Recur 5</span><span class="chip" style="background:#C8841E">Scale 4</span><span class="chip" style="background:#C8841E">Moat 5</span><span class="chip" style="background:#C8841E">Risk 3</span><span class="chip" style="background:#C8841E">Fit 5</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>Structure a co-invested public-private vehicle anchored in national strategy, drawing concessional capital and guarantees, with government co-funding the service.</p>
+            <p><span class="lbl">In Senegal</span><br>Embed IHC in SSA 2025–2034, AgriConnect and CSAIP; blend IHC equity with World-Bank-adjacent concessional finance and sovereign commitment to fund a national drone-extension programme.</p>
+            <p><span class="lbl">Who pays</span><br>Government and DFIs/donors co-fund; IHC operates. Revenue is long-term, partly sovereign-backed service and management fees.</p>
+            <p><span class="lbl">Ease of entry</span><br>Low. Long, complex, political negotiation and procurement.</p>
+            <p><span class="lbl">Capital</span><br>Moderate IHC equity, heavily de-risked by concessional and public capital.</p>
+            <p><span class="lbl">Obstacles</span><br>Long deal cycles; political and election risk; governance and procurement complexity; the return caps typical of PPPs.</p>
+            <p><span class="lbl">Go-to-market</span><br>Government relations and DFI engagement, aligned to AgriConnect&#x27;s explicit call for private investment.</p>
+            <p><span class="lbl">Profitability</span><br>Moderate but stable, sovereign-anchored and very long-duration.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>National scale</li><li>Strong embeddedness and the deepest moat</li><li>Financially de-risked</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Slow, complex and politically exposed</li><li>Returns may be capped</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>Once a proof point exists, as the vehicle for national scale.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#2C6E3F">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">9</div>
+            <div class="mcard-tt"><h3>Build-Operate-Transfer</h3><div class="tag">Sovereignty-friendly term deal</div></div>
+            <div class="mcard-idx"><div class="v">62</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">Sovereignty-friendly variant</div>
+          <div class="chips"><span class="chip" style="background:#2C6E3F">Ease 2</span><span class="chip" style="background:#2C6E3F">Cap 4</span><span class="chip" style="background:#2C6E3F">Speed 3</span><span class="chip" style="background:#2C6E3F">Margin 3</span><span class="chip" style="background:#2C6E3F">Recur 4</span><span class="chip" style="background:#2C6E3F">Scale 3</span><span class="chip" style="background:#2C6E3F">Moat 3</span><span class="chip" style="background:#2C6E3F">Risk 3</span><span class="chip" style="background:#2C6E3F">Fit 4</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>IHC builds and operates the capability for a fixed term, then transfers the fleet, skills and (optionally) data to government or a cooperative federation.</p>
+            <p><span class="lbl">In Senegal</span><br>A sovereignty-friendly structure: IHC runs the programme for, say, five to seven years, trains the eventual operators, then hands over — answering the state&#x27;s instinct to own a strategic capability.</p>
+            <p><span class="lbl">Who pays</span><br>Government over the term, with transfer at the end. Revenue is operating and management fees over the term plus a transfer payment.</p>
+            <p><span class="lbl">Ease of entry</span><br>Low–moderate. Bespoke contracting and government buy-in.</p>
+            <p><span class="lbl">Capital</span><br>Moderate–high upfront, recovered over the term.</p>
+            <p><span class="lbl">Obstacles</span><br>You train your own replacement; terminal value erodes at transfer; execution and transfer-term risk.</p>
+            <p><span class="lbl">Go-to-market</span><br>Pitch the sovereignty narrative directly to government; pair with the training model.</p>
+            <p><span class="lbl">Profitability</span><br>Moderate over a defined term; value must be re-won through data, services or the next contract.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Politically compelling</li><li>Reduces cancellation risk</li><li>Differentiates IHC from a pure foreign operator</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Finite by design</li><li>Hands over the asset</li><li>Ongoing value must be protected via DaaS and supply</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>When a government insists on eventual ownership — a politically astute variant of the retainer.</div>
+          </div></div>
+        </article>
+<article class="mcard" style="--c:#1B4D2E">
+          <div class="mcard-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="mcard-num">10</div>
+            <div class="mcard-tt"><h3>Full End-to-End</h3><div class="tag">Integrated stack</div></div>
+            <div class="mcard-idx"><div class="v">75</div><div class="l">Index</div></div>
+            <div class="chev">▶</div>
+          </div>
+          <div class="role-strip">The destination, not the start</div>
+          <div class="chips"><span class="chip" style="background:#1B4D2E">Ease 1</span><span class="chip" style="background:#1B4D2E">Cap 5</span><span class="chip" style="background:#1B4D2E">Speed 3</span><span class="chip" style="background:#1B4D2E">Margin 5</span><span class="chip" style="background:#1B4D2E">Recur 5</span><span class="chip" style="background:#1B4D2E">Scale 4</span><span class="chip" style="background:#1B4D2E">Moat 5</span><span class="chip" style="background:#1B4D2E">Risk 4</span><span class="chip" style="background:#1B4D2E">Fit 5</span></div>
+          <div class="mcard-body"><div class="mcard-inner">
+            <p>Own the whole stack — fleet, operations, training, data and the government anchor — capturing value across the chain. The plan&#x27;s thesis, refreshed onto a DJI fleet.</p>
+            <p><span class="lbl">In Senegal</span><br>Operate the service, train the operators, sell the data, hold the government retainer and franchise the edges — the cumulative destination of the other models, not a standing start.</p>
+            <p><span class="lbl">Who pays</span><br>Agencies, donors, estates, institutions and franchisees across all of the revenue lines above.</p>
+            <p><span class="lbl">Ease of entry</span><br>Lowest. Requires every capability at once if attempted cold.</p>
+            <p><span class="lbl">Capital</span><br>Highest. The full stack.</p>
+            <p><span class="lbl">Obstacles</span><br>Execution complexity; capital intensity; concentration risk if built before demand is proven.</p>
+            <p><span class="lbl">Go-to-market</span><br>All of the above, sequenced.</p>
+            <p><span class="lbl">Profitability</span><br>The highest total value capture, with an expanding EBITDA margin.</p>
+            <div class="proscons">
+              <div class="pc-pro"><div class="pc-h">Pros</div><ul><li>Maximum value capture</li><li>The strongest combined moat</li><li>Full control of the data flywheel</li></ul></div>
+              <div class="pc-con"><div class="pc-h">Cons</div><ul><li>Hardest and most capital-intensive to build directly</li><li>High execution risk if rushed</li></ul></div>
+            </div>
+            <div class="best"><b>Best when</b>The destination reached by sequencing the lighter models — not the entry point.</div>
+          </div></div>
+        </article></div>
+</div></section>
+
+<section id="tools" class="band"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Compare — the decision tools</h2></div>
+  <p class="sec-intro">Four views of the same ten models. Sort the scorecard by any dimension, see where each model sits on capital versus margin, rank them by overall attractiveness, and trace the profile of the five models that form the recommended path.</p>
+  <div class="tooltabs">
+    <button class="ttab active" data-panel="scorecard">Scorecard</button>
+    <button class="ttab" data-panel="position">Capital vs Margin</button>
+    <button class="ttab" data-panel="ranking">Overall ranking</button>
+    <button class="ttab" data-panel="radar">Pillar radar</button>
+  </div>
+
+  <div class="panel active" id="scorecard">
+    <h3>Master scorecard</h3>
+    <p class="hint">Every axis is oriented so a higher score (darker green) is more attractive — capital and risk are shown as efficiency and safety. Click a column heading to sort.</p>
+    <div class="sc-scroll"><table class="sc-table" id="scTable"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="panel" id="position">
+    <h3>Where the models sit</h3>
+    <p class="hint">Horizontal: capital intensity (light → heavy). Vertical: margin potential (low → high). Bubble size scales with overall index. Tap a legend item to mute it.</p>
+    <svg class="chart-svg" id="scatter" viewBox="0 0 760 540" role="img" aria-label="Capital versus margin positioning map"></svg>
+    <div class="legend" id="scatterLegend"></div>
+    <div class="quad-note"><b>Top-left</b> (light capital, high margin) holds the smartest entry wedges — Training &amp; Capacity, Franchise and, once data exists, Data-as-a-Service. <b>Top-right</b> captures the most value but ties up the most capital — the Managed Service and the Full End-to-End build.</div>
+  </div>
+
+  <div class="panel" id="ranking">
+    <h3>Overall attractiveness ranking</h3>
+    <p class="hint">Weighted index (0–100), favouring margin, recurring revenue, defensibility and Senegal fit. Illustrative and sensitive to those weights.</p>
+    <div id="rankBars"></div>
+  </div>
+
+  <div class="panel" id="radar">
+    <h3>The five pillar models, compared</h3>
+    <p class="hint">Each is strong on different axes — which is why they are sequenced, not chosen one-and-done. Tap a legend item to toggle.</p>
+    <svg class="chart-svg" id="radarSvg" viewBox="0 0 620 520" role="img" aria-label="Radar comparison of five models"></svg>
+    <div class="legend" id="radarLegend"></div>
+  </div>
+</div></section>
+
+<hr class="divider">
+
+<section id="plan"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">The recommendation — sequence, don't pick</h2></div>
+  <p class="sec-intro">The right answer to "which model instead of full end-to-end?" is not a single model — it is a sequence. The lighter models are not merely alternatives to the integrated build; they are the de-risked stepping stones that lead to it. Capital intensity, defensibility and embeddedness all rise from left to right; each horizon funds, proves and relationship-builds for the next.</p>
+  <div class="road"><div class="hz" style="--c:#5C9A4F">
+          <div class="hz-top"><span class="h">Horizon 1</span><span class="yr">Years 0–1</span>
+            <h3>Enter light</h3></div>
+          <div class="hz-body"><div class="growth"><span style="height:30%"></span><span style="height:42%"></span></div>
+            <ul class="hz-models"><li>Supply + Training &amp; Capacity</li><li>Hardware Supply</li></ul><p>Lead with training and capacity-building backed by a DJI dealership. Low-capital, fast to revenue, donor-fundable through ASDIA / AgriConnect / CSAIP, and politically welcome on jobs and sovereignty. It builds the ANACIM and agency relationships — and trains the operator base — that every later model depends on.</p></div></div>
+<div class="hz" style="--c:#2C6E3F">
+          <div class="hz-top"><span class="h">Horizon 2</span><span class="yr">Years 1–3</span>
+            <h3>Establish the service beachhead</h3></div>
+          <div class="hz-body"><div class="growth"><span style="height:42%"></span><span style="height:58%"></span><span style="height:64%"></span></div>
+            <ul class="hz-models"><li>Managed Service</li><li>Pay-Per-Acre</li></ul><p>Win an anchor Managed Service retainer with SAED and DPV on irrigated rice, and run Pay-Per-Acre work in the high-value Niayes to diversify demand and smooth utilisation. This proves the unit economics and yield-uplift evidence base, and begins accumulating the proprietary dataset.</p></div></div>
+<div class="hz" style="--c:#1E6FA8">
+          <div class="hz-top"><span class="h">Horizon 3</span><span class="yr">Years 3–5</span>
+            <h3>Monetise data &amp; scale asset-light</h3></div>
+          <div class="hz-body"><div class="growth"><span style="height:64%"></span><span style="height:78%"></span><span style="height:72%"></span></div>
+            <ul class="hz-models"><li>Data-as-a-Service</li><li>Cooperative / Franchise</li></ul><p>Layer Data-as-a-Service on top of the now-flowing field data (selling to ISRA, AgriConnect M&amp;E, insurers and lenders), and license the proven playbook through a Cooperative / Franchise network for capital-light regional reach.</p></div></div>
+<div class="hz" style="--c:#C8841E">
+          <div class="hz-top"><span class="h">Horizon 4</span><span class="yr">Year 5+</span>
+            <h3>Anchor at national scale</h3></div>
+          <div class="hz-body"><div class="growth"><span style="height:80%"></span><span style="height:92%"></span><span style="height:96%"></span></div>
+            <ul class="hz-models"><li>Government PPP / Blended</li><li>BOT</li><li>Full End-to-End</li></ul><p>Convert the proof points into a national programme through a Government PPP or a sovereignty-friendly Build-Operate-Transfer structure — arriving at the Full End-to-End position as a destination reached deliberately and de-risked, rather than as a capital-heavy standing start.</p></div></div></div>
+  <div class="thesis">
+    <div class="eyebrow">The strategic finding</div>
+    <p>Moving to off-the-shelf DJI hardware collapses the capital barrier that made the bespoke platform uneconomic — but it also removes the aircraft as a source of advantage. The defensible value must therefore migrate from the drone to the <b>service, the operating data, the training and accreditation, and the government relationships</b>. Sequencing the lighter models is how IHC reaches the full end-to-end position deliberately and de-risked, rather than as a capital-heavy standing start.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>IHC Development Limited</b> · Drone Agricultural Services · Republic of Senegal</div>
+  <div>Strategy brief, not investment advice. Scores are illustrative analytical judgements. DJI pricing indicative and market-dependent.</div>
+</div></footer>
+
+<script>
+const DATA = {"models": [{"name": "Hardware-Only Supply", "color": "#2C6E3F", "scores": [5, 2, 5, 2, 1, 3, 1, 2, 3], "overall": 57, "num": 1}, {"name": "Equipment Leasing / DaaS", "color": "#1E6FA8", "scores": [3, 4, 3, 3, 4, 3, 2, 4, 3], "overall": 56, "num": 2}, {"name": "Supply + Training & Capacity", "color": "#5C9A4F", "scores": [4, 2, 3, 4, 3, 3, 3, 2, 5], "overall": 74, "num": 3}, {"name": "Managed Service", "color": "#1B4D2E", "scores": [3, 4, 3, 4, 5, 4, 4, 3, 5], "overall": 76, "num": 4}, {"name": "Pay-Per-Acre", "color": "#2C6E3F", "scores": [3, 3, 4, 3, 3, 3, 2, 3, 4], "overall": 62, "num": 5}, {"name": "Data-as-a-Service", "color": "#1E6FA8", "scores": [2, 2, 2, 5, 5, 5, 5, 4, 3], "overall": 76, "num": 6}, {"name": "Cooperative / Franchise", "color": "#A8421F", "scores": [3, 2, 3, 4, 4, 5, 3, 4, 4], "overall": 72, "num": 7}, {"name": "Government PPP / Blended", "color": "#C8841E", "scores": [2, 3, 2, 3, 5, 4, 5, 3, 5], "overall": 75, "num": 8}, {"name": "Build-Operate-Transfer", "color": "#2C6E3F", "scores": [2, 4, 3, 3, 4, 3, 3, 3, 4], "overall": 62, "num": 9}, {"name": "Full End-to-End", "color": "#1B4D2E", "scores": [1, 5, 3, 5, 5, 4, 5, 4, 5], "overall": 75, "num": 10}], "dims": ["Ease of entry", "Capital eff.", "Speed to revenue", "Margin", "Recurring rev.", "Scalability", "Defensibility", "Low risk", "Senegal fit"], "dimkind": ["good", "heavy", "good", "good", "good", "good", "good", "heavy", "good"]};
+const P = {INK:"#0E1B12",GREEN:"#1B4D2E",GREEN2:"#2C6E3F",LEAF:"#5C9A4F",GOLD:"#C8841E",GOLD2:"#E0A33A",CLAY:"#A8421F",TER:"#1E6FA8",LINE:"#D8D0BE",MUTED:"#5C6B5A",PAPER2:"#F2EDE1"};
+</script>
+<script>
+{
+// ---- model card expand ----
+document.querySelectorAll('.mcard-head').forEach(h=>{
+  const card=h.closest('.mcard');
+  const toggle=()=>{const o=card.classList.toggle('open'); h.setAttribute('aria-expanded',o);};
+  h.addEventListener('click',toggle);
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+});
+
+// ---- tabs ----
+document.querySelectorAll('.ttab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.ttab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.panel).classList.add('active');
+  });
+});
+
+// ---- helpers ----
+const dimKindAttr=DATA.dimkind; // good|heavy
+// attractiveness value for a raw score given dim kind
+function attr(score,kind){ return kind==='heavy' ? (6-score) : score; }
+function greenShade(v){ // v 1..5 -> light..deep green
+  const stops=["#F3EFE2","#CBDBB6","#8FB97A","#4E8B47","#1B4D2E"];
+  return stops[Math.max(0,Math.min(4,Math.round(v)-1))];
+}
+function textOn(v){ return v>=3 ? "#ffffff" : "#23351F"; }
+
+// ---- scorecard ----
+let sortDim=-1, sortDir=-1; // -1 dim index means overall
+function buildScorecard(){
+  const thead=document.querySelector('#scTable thead');
+  const tbody=document.querySelector('#scTable tbody');
+  let hrow='<tr><th class="namecol" data-d="-2">Model</th>';
+  DATA.dims.forEach((d,i)=>{ hrow+=`<th data-d="${i}">${d}</th>`; });
+  hrow+='<th data-d="-1" class="sorted">Overall</th></tr>';
+  thead.innerHTML=hrow;
+  const rows=DATA.models.map((m,idx)=>({m,idx}));
+  rows.sort((a,b)=>{
+    let va,vb;
+    if(sortDim===-1){va=a.m.overall;vb=b.m.overall;}
+    else{va=attr(a.m.scores[sortDim],dimKindAttr[sortDim]); vb=attr(b.m.scores[sortDim],dimKindAttr[sortDim]);}
+    return sortDir*(vb-va);
+  });
+  tbody.innerHTML=rows.map(({m})=>{
+    let r=`<tr><td class="namecol">${m.name}</td>`;
+    DATA.dims.forEach((d,i)=>{
+      const a=attr(m.scores[i],dimKindAttr[i]);
+      r+=`<td><span class="sc-cell" style="background:${greenShade(a)};color:${textOn(a)}">${a}</span></td>`;
+    });
+    r+=`<td><span class="sc-cell sc-idx" style="background:#fff">${m.overall}</span></td></tr>`;
+    return r;
+  }).join('');
+  thead.querySelectorAll('th').forEach(th=>{
+    const d=+th.dataset.d;
+    if(d===-2) return;
+    th.classList.toggle('sorted', d===sortDim || (sortDim===-1&&d===-1));
+    th.addEventListener('click',()=>{ sortDim=d; sortDir=-1; buildScorecard(); });
+  });
+}
+buildScorecard();
+
+// ---- scatter: capital (x) vs margin (y) ----
+const hidden=new Set();
+function buildScatter(){
+  const svg=document.getElementById('scatter');
+  const W=760,H=540,m={l:66,r:36,t:46,b:66};
+  const x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t;
+  const sx=v=>x0+(v-1)/4*(x1-x0);
+  const sy=v=>y0-(v-1)/4*(y0-y1);
+  function clip(n){return n.length>15?n.slice(0,14)+'…':n;}
+  let s='';
+  // favourable quadrant (light capital, high margin = top-left)
+  s+=`<rect x="${x0}" y="${y1}" width="${(x1-x0)/2}" height="${(y0-y1)/2}" fill="${P.LEAF}" opacity="0.07"/>`;
+  for(let v=1;v<=5;v++){
+    s+=`<line x1="${sx(v)}" y1="${y1}" x2="${sx(v)}" y2="${y0}" stroke="${P.LINE}" stroke-width="1"/>`;
+    s+=`<line x1="${x0}" y1="${sy(v)}" x2="${x1}" y2="${sy(v)}" stroke="${P.LINE}" stroke-width="1"/>`;
+  }
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="${P.MUTED}" stroke-width="1.5"/>`;
+  s+=`<line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" stroke="${P.MUTED}" stroke-width="1.5"/>`;
+  s+=`<text x="${(x0+x1)/2}" y="${H-14}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="${P.INK}">Capital intensity  →</text>`;
+  s+=`<text x="20" y="${(y0+y1)/2}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="${P.INK}" transform="rotate(-90 20 ${(y0+y1)/2})">Margin potential  →</text>`;
+  s+=`<text x="${x0+7}" y="${y1+15}" font-family="IBM Plex Mono,monospace" font-size="10" fill="${P.GREEN2}">smart entry wedges</text>`;
+  // group by cell to de-collide
+  const groups={};
+  DATA.models.forEach(mm=>{ if(hidden.has(mm.name))return; const k=mm.scores[1]+','+mm.scores[3]; (groups[k]=groups[k]||[]).push(mm); });
+  Object.values(groups).forEach(grp=>{
+    const k=grp.length;
+    grp.forEach((mm,j)=>{
+      const baseX=sx(mm.scores[1]), baseY=sy(mm.scores[3]);
+      const dx=(j-(k-1)/2)*34;
+      const cx=baseX+dx, cy=baseY;
+      const rr=7+(mm.overall-55)/45*15, r=Math.max(7,Math.min(22,rr));
+      s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${mm.color}" opacity="0.85" stroke="#fff" stroke-width="1.5"/>`;
+      // label: below if near top OR for staggering in multi-groups; alternate within group
+      let below = (cy - r - 8) < (y1+12);
+      if(k>1 && j%2===1) below=!below;
+      const ly = below ? (cy+r+13) : (cy-r-7);
+      let anc='middle', tx=cx;
+      if(cx > x1-60){ anc='end'; tx=Math.min(cx+r, x1); }
+      else if(cx < x0+60){ anc='start'; tx=Math.max(cx-r, x0); }
+      s+=`<text x="${tx}" y="${ly}" text-anchor="${anc}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="${P.INK}">${clip(mm.name)}</text>`;
+    });
+  });
+  svg.innerHTML=s;
+  const lg=document.getElementById('scatterLegend');
+  lg.innerHTML=DATA.models.map(mm=>`<div class="li ${hidden.has(mm.name)?'off':''}" data-n="${mm.name}"><span class="sw" style="background:${mm.color}"></span>${mm.name}</div>`).join('');
+  lg.querySelectorAll('.li').forEach(li=>li.addEventListener('click',()=>{
+    const n=li.dataset.n; hidden.has(n)?hidden.delete(n):hidden.add(n); buildScatter();
+  }));
+}
+buildScatter();
+
+// ---- ranking ----
+function buildRanking(){
+  const el=document.getElementById('rankBars');
+  const rows=[...DATA.models].sort((a,b)=>b.overall-a.overall);
+  const max=100;
+  el.innerHTML=rows.map(m=>`<div class="rank-row">
+    <div class="rank-name">${m.name}</div>
+    <div class="rank-track"><div class="rank-fill" style="width:${m.overall/max*100}%;background:${m.color}"></div></div>
+    <div class="rank-val">${m.overall}</div></div>`).join('');
+}
+buildRanking();
+
+// ---- radar (5 pillar models) ----
+const radarNames=["Supply + Training & Capacity","Managed Service","Data-as-a-Service","Government PPP / Blended","Cooperative / Franchise"];
+const radarHidden=new Set();
+function buildRadar(){
+  const svg=document.getElementById('radarSvg');
+  const W=620,H=520,cx=310,cy=250,R=180;
+  const axes=DATA.dims.map((d,i)=>({d,i}));
+  const N=axes.length;
+  const ang=i=>(-Math.PI/2)+i*2*Math.PI/N;
+  let s='';
+  for(let ring=1;ring<=5;ring++){
+    let pts=[];
+    for(let i=0;i<N;i++){const r=R*ring/5;pts.push((cx+r*Math.cos(ang(i)))+','+(cy+r*Math.sin(ang(i))));}
+    s+=`<polygon points="${pts.join(' ')}" fill="none" stroke="${P.LINE}" stroke-width="1"/>`;
+  }
+  axes.forEach((a,i)=>{
+    const x=cx+R*Math.cos(ang(i)), y=cy+R*Math.sin(ang(i));
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${P.LINE}" stroke-width="1"/>`;
+    const lx=cx+(R+26)*Math.cos(ang(i)), ly=cy+(R+26)*Math.sin(ang(i));
+    const anchor=Math.abs(Math.cos(ang(i)))<0.3?'middle':(Math.cos(ang(i))>0?'start':'end');
+    s+=`<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="${P.MUTED}">${a.d}</text>`;
+  });
+  radarNames.forEach(nm=>{
+    if(radarHidden.has(nm)) return;
+    const m=DATA.models.find(x=>x.name===nm); if(!m) return;
+    let pts=[];
+    for(let i=0;i<N;i++){
+      const a=attr(m.scores[i],dimKindAttr[i]);
+      const r=R*a/5;
+      pts.push((cx+r*Math.cos(ang(i)))+','+(cy+r*Math.sin(ang(i))));
+    }
+    s+=`<polygon points="${pts.join(' ')}" fill="${m.color}" fill-opacity="0.12" stroke="${m.color}" stroke-width="2.2"/>`;
+  });
+  svg.innerHTML=s;
+  const lg=document.getElementById('radarLegend');
+  lg.innerHTML=radarNames.map(nm=>{
+    const m=DATA.models.find(x=>x.name===nm);
+    return `<div class="li ${radarHidden.has(nm)?'off':''}" data-n="${nm}"><span class="sw" style="background:${m.color}"></span>${nm}</div>`;
+  }).join('');
+  lg.querySelectorAll('.li').forEach(li=>li.addEventListener('click',()=>{
+    const n=li.dataset.n; radarHidden.has(n)?radarHidden.delete(n):radarHidden.add(n); buildRadar();
+  }));
+}
+buildRadar();
+}
+</script>
+</body></html>

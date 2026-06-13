@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IHC Development Limited — Drone Agricultural Services Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B12; --paper:#FAF7F0; --paper2:#F2EDE1;
+  --green:#1B4D2E; --green2:#2C6E3F; --leaf:#5C9A4F;
+  --gold:#C8841E; --gold2:#E0A33A; --clay:#A8421F;
+  --line:#D8D0BE; --muted:#5C6B5A; --soft:#7A8676;
+  --shadow:0 1px 3px rgba(14,27,18,.06),0 8px 28px rgba(14,27,18,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',sans-serif;color:var(--ink);background:var(--paper);
+  line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:'Fraunces';font-weight:700;font-size:1.18rem;letter-spacing:-.01em;color:var(--green)}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:26px;font-family:'Archivo Narrow';font-weight:600;font-size:.82rem;
+  text-transform:uppercase;letter-spacing:.08em}
+.navlinks a{color:var(--muted);text-decoration:none;transition:color .2s}
+.navlinks a:hover{color:var(--green)}
+@media(max-width:760px){.navlinks{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1200px 600px at 75% -10%, rgba(92,154,79,.22), transparent 60%),
+  radial-gradient(900px 500px at 10% 110%, rgba(200,132,30,.14), transparent 55%),
+  linear-gradient(160deg,#0E1B12 0%,#16321F 55%,#1B4D2E 100%);
+  color:var(--paper);padding:96px 0 84px}
+.hero::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(255,255,255,.04) 39px,transparent 40px),
+  repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(255,255,255,.04) 39px,transparent 40px)}
+.hero .wrap{position:relative;z-index:2}
+.kicker{display:inline-block;font-family:'IBM Plex Mono';font-size:.72rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);
+  border:1px solid rgba(224,163,58,.45);padding:7px 14px;border-radius:100px;margin-bottom:26px}
+.hero h1{font-family:'Fraunces';font-weight:900;font-size:clamp(2.5rem,6vw,4.4rem);
+  line-height:1.02;letter-spacing:-.02em;max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero .lede{margin-top:24px;max-width:60ch;font-size:1.18rem;color:#D7E2D2;font-weight:400}
+.hero .conf{margin-top:30px;font-family:'IBM Plex Mono';font-size:.74rem;letter-spacing:.04em;
+  color:#9DB39A}
+.herometa{margin-top:46px;display:flex;flex-wrap:wrap;gap:42px}
+.herometa div{border-left:2px solid var(--gold);padding-left:16px}
+.herometa .n{font-family:'Fraunces';font-weight:700;font-size:2rem;line-height:1;color:#fff}
+.herometa .l{font-family:'Archivo Narrow';text-transform:uppercase;letter-spacing:.1em;
+  font-size:.72rem;color:#9DB39A;margin-top:7px}
+
+/* ---------- SECTIONS ---------- */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.sec-num{font-family:'IBM Plex Mono';font-size:.8rem;font-weight:600;color:var(--gold);
+  letter-spacing:.1em}
+.sec-head h2{font-family:'Fraunces';font-weight:700;font-size:clamp(1.8rem,3.6vw,2.6rem);
+  letter-spacing:-.015em;color:var(--green);line-height:1.08}
+.sec-intro{max-width:72ch;color:var(--muted);font-size:1.06rem;margin-bottom:38px}
+p{margin-bottom:16px}
+h3{font-family:'Fraunces';font-weight:600;font-size:1.32rem;color:var(--ink);margin:30px 0 12px;letter-spacing:-.01em}
+h4{font-family:'Archivo';font-weight:700;font-size:1.02rem;color:var(--green2);margin:20px 0 8px}
+strong{font-weight:700;color:var(--ink)}
+.lead-quote{font-family:'Fraunces';font-style:italic;font-size:1.4rem;line-height:1.4;
+  color:var(--green);border-left:3px solid var(--gold);padding:6px 0 6px 26px;margin:30px 0;max-width:64ch}
+
+/* ---------- STAT GRID ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}
+@media(max-width:860px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--green),var(--leaf))}
+.stat.gold::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.stat.clay::before{background:linear-gradient(90deg,var(--clay),#C8631E)}
+.stat .n{font-family:'Fraunces';font-weight:900;font-size:2.1rem;line-height:1;color:var(--green)}
+.stat.gold .n{color:var(--gold)}.stat.clay .n{color:var(--clay)}
+.stat .l{font-size:.86rem;color:var(--muted);margin-top:9px;line-height:1.4}
+
+/* ---------- CARDS ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;
+  box-shadow:var(--shadow)}
+.card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--paper2);font-size:1.4rem;margin-bottom:14px}
+.card h4{margin-top:0}
+
+/* ---------- BEFORE/AFTER ---------- */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin:36px 0;align-items:stretch}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
+.ba-col{padding:30px;border-radius:16px}
+.ba-before{background:linear-gradient(165deg,#fbf0ec,#f6e3da);border:1px solid #e8cfc4}
+.ba-after{background:linear-gradient(165deg,#eaf3e6,#dcecd4);border:1px solid #c5dcb9}
+.ba-arrow{display:grid;place-items:center;font-family:'Fraunces';font-size:2rem;color:var(--gold);padding:0 18px}
+@media(max-width:760px){.ba-arrow{padding:10px 0;transform:rotate(90deg)}}
+.ba-col .tag{font-family:'IBM Plex Mono';font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.ba-before .tag{color:var(--clay)}.ba-after .tag{color:var(--green2)}
+.ba-col h3{margin-top:6px}
+.ba-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(0,0,0,.1);font-size:.94rem}
+.ba-row b{font-family:'IBM Plex Mono';font-weight:600}
+
+/* ---------- TABLE ---------- */
+.tbl{width:100%;border-collapse:collapse;margin:24px 0;background:#fff;border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);font-size:.94rem}
+.tbl th{background:var(--green);color:#fff;text-align:left;padding:14px 16px;
+  font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:#fcfaf5}
+.tbl .price{font-family:'IBM Plex Mono';font-weight:600;color:var(--green2);white-space:nowrap}
+.tbl .total-row td{background:var(--paper2)!important;font-weight:700;font-family:'Archivo'}
+
+/* ---------- PHASE TIMELINE ---------- */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:34px 0}
+@media(max-width:860px){.phases{grid-template-columns:1fr}}
+.phase{padding:26px 22px;border-right:1px solid var(--line);position:relative}
+.phase:last-child{border-right:none}
+@media(max-width:860px){.phase{border-right:none;border-bottom:1px solid var(--line)}}
+.phase .pnum{font-family:'IBM Plex Mono';font-size:.74rem;letter-spacing:.12em;color:var(--gold);font-weight:600}
+.phase .pyr{font-family:'Archivo Narrow';font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-top:2px}
+.phase h4{font-family:'Fraunces';font-size:1.15rem;color:var(--green);margin:10px 0 6px}
+.phase .pdrone{font-family:'Fraunces';font-weight:900;font-size:2.4rem;color:var(--ink);line-height:1}
+.phase .pdrone small{font-size:.8rem;font-family:'Archivo';font-weight:600;color:var(--soft)}
+.phase .pdesc{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.5}
+.phase .pha{margin-top:12px;font-family:'IBM Plex Mono';font-size:.78rem;color:var(--green2)}
+
+/* ---------- CHART ---------- */
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;
+  box-shadow:var(--shadow);margin:30px 0}
+.chartbox h4{margin-top:0;text-align:center;font-family:'Fraunces';font-size:1.2rem;color:var(--green)}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;gap:18px;height:300px;
+  margin-top:28px;padding:0 10px;border-bottom:2px solid var(--line)}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bar-stack{width:100%;max-width:64px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;height:100%}
+.bar{width:100%;border-radius:6px 6px 0 0;position:relative;transition:height 1s ease}
+.bar.rev{background:linear-gradient(180deg,var(--leaf),var(--green))}
+.bar-val{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono';
+  font-size:.76rem;font-weight:600;color:var(--green);white-space:nowrap}
+.bar-line{position:absolute;left:0;right:0;border-top:2px dashed var(--gold);}
+.bar-x{font-family:'Archivo Narrow';font-weight:600;font-size:.82rem;color:var(--muted);margin-top:10px}
+.legend{display:flex;gap:24px;justify-content:center;margin-top:22px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:middle}
+
+/* ---------- CALLOUT ---------- */
+.callout{background:linear-gradient(135deg,#16321F,#1B4D2E);color:var(--paper);
+  border-radius:18px;padding:40px 38px;margin:36px 0;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;
+  border-radius:50%;background:radial-gradient(circle,rgba(200,132,30,.3),transparent 70%)}
+.callout h3{color:#fff;margin-top:0}
+.callout p{color:#CFDDC9}
+.callout .big{font-family:'Fraunces';font-weight:900;font-size:2.6rem;color:var(--gold2);line-height:1}
+
+/* ---------- LISTS ---------- */
+ul.clean{list-style:none;margin:16px 0}
+ul.clean li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.clean li::before{content:"▸";position:absolute;left:6px;color:var(--gold);font-weight:700}
+ul.clean li:last-child{border-bottom:none}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:#9DB39A;padding:48px 0;font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+footer .brand{color:#fff}
+.disc{font-family:'IBM Plex Mono';font-size:.72rem;color:#5C6B5A;max-width:54ch;line-height:1.6}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:10px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.note{font-size:.82rem;color:var(--soft);font-style:italic;margin-top:8px}
+
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  nav{display:none!important}
+  body{font-size:11pt;background:#fff}
+  .hero{padding:40px 0 34px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero h1{font-size:2.5rem}
+  section{padding:26px 0;page-break-inside:avoid}
+  #problem,#solution,#impact,#services,#fleet,#financials{page-break-before:auto}
+  .stat,.card,.phase,.callout,.ba,.tbl,.chartbox,.lead-quote{page-break-inside:avoid}
+  .sec-head h2{font-size:1.7rem}
+  .hero,.callout,.stat::before,.stat,.card,.tbl th,.ba-col,.phase,.chartbox,.bar,footer{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .herometa{gap:26px}
+  .cards{gap:12px}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">IHC<span>·</span>AgriDrone</div>
+    <div class="navlinks">
+      <a href="#summary">Summary</a>
+      <a href="#problem">The Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#impact">Impact</a>
+      <a href="#services">Services</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#financials">Financials</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Confidential Business Plan · Investor Brief</span>
+    <h1>Feeding Nigeria from <em>above.</em></h1>
+    <p class="lede">IHC Development Limited proposes a precision-agriculture drone service built to reverse Nigeria's food-security crisis — delivered as a long-term extension-services contract to government, not as equipment small farmers can never afford.</p>
+    <p class="conf">Prepared for prospective investors &amp; government partners · Agricultural use case (Phase 1 focus)</p>
+    <div class="herometa">
+      <div><div class="n">$10bn+</div><div class="l">Annual food import bill</div></div>
+      <div><div class="n">35–45%</div><div class="l">Crop lost to pests &amp; disease</div></div>
+      <div><div class="n">1 : 10,000</div><div class="l">Extension agent to farmer ratio</div></div>
+      <div><div class="n">2.8×</div><div class="l">Farmer return on service cost</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Executive Summary</h2></div>
+    <p class="sec-intro">IHC Development Limited is establishing a drone service company for Nigeria and West Africa. While delivery, logistics, mapping and surveillance are all viable, the <strong>agricultural use case is the most urgent and the most fundable</strong> — and is the focus of this plan.</p>
+
+    <p>Nigeria faces a deepening food crisis. The country spends <strong>over $10 billion every year</strong> importing food it has the land and labour to grow, while earning under $400 million from agricultural exports. Pests and disease destroy <strong>35–45% of crops</strong> on affected farms each season, and the national agricultural extension system — the advisory backbone that helps farmers protect and improve yields — has collapsed to roughly <strong>one agent for every 10,000 farmers</strong>.</p>
+
+    <p>No smallholder farmer in Nigeria can afford a €65,000–€100,000 drone, nor the per-hectare cost of buying these services privately. IHC's model resolves this directly: rather than selling to farmers, <strong>IHC contracts with the government agency responsible for extension services</strong>, operating as a retained service provider on a long-term contract. The agency funds nationwide drone-enabled extension; farmers receive the service free or heavily subsidised; IHC earns predictable, contracted, recurring revenue.</p>
+
+    <div class="lead-quote">"The pertinent question is not whether drones help farms — it is who pays. IHC's answer is the government extension mandate, turning a public-good problem into a bankable, long-term contract."</div>
+
+    <p>The platform is a <strong>European-manufactured single-rotor VTOL UAV</strong> — IP65 weather-resistant, ~90-minute endurance, 12 kg payload, 50 km operational range, twin-engine full redundancy — chosen for reliability and multi-mission capability that competing drones cannot match. <em>(Manufacturer identity is withheld in this document to protect IHC's commercial position.)</em></p>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="n">$42.1M</div><div class="l">5-year cumulative contracted revenue</div></div>
+      <div class="stat gold"><div class="n">$21.9M</div><div class="l">5-year cumulative EBITDA</div></div>
+      <div class="stat"><div class="n">Year 2</div><div class="l">Operating breakeven</div></div>
+      <div class="stat clay"><div class="n">3 → 60</div><div class="l">Drone fleet, Phase 1 to national</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>The Problem — A Quantified Crisis</h2></div>
+    <p class="sec-intro">The business case rests on measurable national deficiencies. Each figure below is independently sourced from Nigerian government surveys and international agencies, establishing the "before" baseline against which IHC's impact is measured.</p>
+
+    <div class="stat-grid">
+      <div class="stat clay"><div class="n">54,000 ha</div><div class="l">Farmland lost to pests &amp; disease in 2024 (NAERLS Wet-Season Survey)</div></div>
+      <div class="stat clay"><div class="n">26 states</div><div class="l">Swept by fall armyworm on maize alone</div></div>
+      <div class="stat clay"><div class="n">~2.9M MT</div><div class="l">Annual rice production deficit (only 57% produced locally)</div></div>
+      <div class="stat clay"><div class="n">34%+</div><div class="l">Food inflation driven by supply shortfalls</div></div>
+    </div>
+
+    <h3>Why yields keep falling</h3>
+    <p>The collapse of farm extension services sits at the centre of the problem. With one extension agent serving roughly 10,000 farmers, the vast majority of smallholders — who cultivate under 2 hectares each yet produce up to <strong>90% of Nigeria's food</strong> — receive no timely advice on disease detection, input use, or pest control. The consequences compound:</p>
+
+    <div class="cards">
+      <div class="card"><div class="ico">🐛</div><h4>Undetected disease</h4><p>Fall armyworm, blight and mosaic virus spread unchecked because farmers cannot detect infestation before visible symptoms — by which point yield is already lost.</p></div>
+      <div class="card"><div class="ico">💧</div><h4>Blanket input use</h4><p>Pesticide and fertiliser are applied uniformly and often too late, wasting scarce, costly imported chemicals and inflating production costs.</p></div>
+      <div class="card"><div class="ico">🔥</div><h4>Insecurity</h4><p>Farmer–herder conflict and attacks force productive land out of cultivation, with no affordable surveillance to provide early warning.</p></div>
+    </div>
+
+    <p>Nigeria holds <strong>34 million hectares of arable land</strong> — the 7th largest in the world — yet cannot feed itself. The gap is not land or labour; it is the <strong>advisory, detection and precision-application layer</strong> that modern agriculture depends on. That is precisely the layer drones deliver.</p>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The IHC Solution</h2></div>
+    <p class="sec-intro">A drone-enabled agricultural extension service, sold to government as a managed, long-term contract — not equipment sold to farmers who cannot afford it.</p>
+
+    <h3>The contracting model</h3>
+    <p>IHC operates as a <strong>retained contractor to the government agency mandated to deliver extension services</strong> to farms across Nigeria. The agency pays IHC on a long-term contract — per hectare serviced or on a fixed annual retainer — to deliver a full slate of drone services that the public extension system can no longer provide at scale. Farmers access the service through the agency at little or no direct cost, while IHC carries the capital and operating burden of the fleet.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Why this model wins</h4>
+        <ul class="clean">
+          <li><strong>Solves the affordability problem</strong> — the agency, not the farmer, funds the service.</li>
+          <li><strong>Recurring, contracted revenue</strong> — multi-year retainers, not one-off sales.</li>
+          <li><strong>Aligned to national priority</strong> — directly serves food-security and import-substitution policy.</li>
+          <li><strong>Defensible</strong> — high-capability platform plus operating data create a moat.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>The platform edge</h4>
+        <p>IHC's chosen aircraft is a European-built single-rotor VTOL UAV with capabilities that exceed mainstream alternatives:</p>
+        <ul class="clean">
+          <li><strong>~90-minute endurance</strong> — covers far more ground per sortie.</li>
+          <li><strong>12 kg payload</strong> — swappable multispectral, thermal &amp; spray modules.</li>
+          <li><strong>IP65, twin-engine redundancy</strong> — flies in rain, dust &amp; wind; survives component failure.</li>
+          <li><strong>50 km range, VTOL</strong> — deploys anywhere, no runway needed.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Aircraft manufacturer deliberately unnamed in this plan to protect IHC's supplier relationship and prevent the agency from circumventing IHC.</p>
+  </div>
+</section>
+
+<!-- IMPACT: BEFORE / AFTER -->
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Before &amp; After — The Yield &amp; Food-Security Case</h2></div>
+    <p class="sec-intro">The strongest argument to the government agency is measurable national improvement. Below is a per-hectare model for a blended staple crop, scaling to program level. Figures are deliberately conservative against published precision-agriculture results.</p>
+
+    <div class="ba">
+      <div class="ba-col ba-before">
+        <span class="tag">Before · status quo</span>
+        <h3>Unserved farm</h3>
+        <div class="ba-row"><span>Baseline yield</span><b>1.80 t/ha</b></div>
+        <div class="ba-row"><span>Crop lost to pest/disease</span><b>up to 40%</b></div>
+        <div class="ba-row"><span>Pesticide use</span><b>Blanket, wasteful</b></div>
+        <div class="ba-row"><span>Disease detection</span><b>After symptoms</b></div>
+        <div class="ba-row"><span>Farmgate value</span><b>≈ $576/ha</b></div>
+      </div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-col ba-after">
+        <span class="tag">After · IHC service</span>
+        <h3>Drone-serviced farm</h3>
+        <div class="ba-row"><span>Yield (+25%)</span><b>2.25 t/ha</b></div>
+        <div class="ba-row"><span>Preventable loss recovered</span><b>~30%</b></div>
+        <div class="ba-row"><span>Pesticide use</span><b>−35% targeted</b></div>
+        <div class="ba-row"><span>Disease detection</span><b>Pre-symptom (multispectral)</b></div>
+        <div class="ba-row"><span>Farmgate value</span><b>≈ $720/ha</b></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>The national prize</h3>
+      <p>Applied across a <strong>1 million-hectare</strong> government extension program, a $144/ha net gain translates to:</p>
+      <div class="big">$144 million</div>
+      <p>in additional annual farmgate output — alongside a 35% cut in scarce, largely-imported agrochemical spend, a 90–99% reduction in farmer chemical exposure, and direct progress against the $10bn food-import bill.</p>
+    </div>
+
+    <p>These results are grounded in the global precision-agriculture evidence base: early multispectral disease detection can lift yields by around 25%; targeted drone spraying cuts chemical use by 30–50% while covering 40–60 hectares per hour versus 2–3 by hand. For a government measured on food security, the return on an IHC contract is both economic and political.</p>
+  </div>
+</section>
+
+<!-- SERVICES & PRICING -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Service Catalogue &amp; Pricing</h2></div>
+    <p class="sec-intro">IHC delivers a complete extension package. Each service is priced per hectare per season; the bundled full-extension price is what the government agency contracts under the retainer. Pricing is set to deliver farmers a 2.8× return on the cost of service.</p>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Service</th><th>What it delivers</th><th>Price / ha (USD)</th><th>Price / ha (NGN)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Aerial Survey &amp; Field Mapping</strong></td><td>High-resolution orthomosaic, boundary &amp; topography mapping with RTK GPS</td><td class="price">$6</td><td class="price">₦9,300</td></tr>
+        <tr><td><strong>Multispectral Crop Health Scouting</strong></td><td>NDVI / multispectral imaging for early disease &amp; stress detection before visible symptoms</td><td class="price">$9</td><td class="price">₦13,950</td></tr>
+        <tr><td><strong>Precision Pesticide &amp; Herbicide Spraying</strong></td><td>Targeted ultra-low-volume application; 35% chemical savings, 90%+ less operator exposure</td><td class="price">$14</td><td class="price">₦21,700</td></tr>
+        <tr><td><strong>Variable-Rate Fertilizer Application</strong></td><td>Prescription-map nutrient dosing to correct deficiencies site-by-site</td><td class="price">$11</td><td class="price">₦17,050</td></tr>
+        <tr><td><strong>Irrigation &amp; Moisture Monitoring</strong></td><td>Thermal moisture mapping for targeted, pipe-free irrigation planning</td><td class="price">$7</td><td class="price">₦10,850</td></tr>
+        <tr><td><strong>Security Surveillance &amp; Monitoring</strong></td><td>Day/night thermal patrol; farmer–herder &amp; intrusion early warning</td><td class="price">$5</td><td class="price">₦7,750</td></tr>
+        <tr class="total-row"><td>FULL EXTENSION BUNDLE</td><td>Complete season-long managed service per hectare</td><td class="price">$52</td><td class="price">₦80,600</td></tr>
+      </tbody>
+    </table>
+
+    <p>Against the modelled <strong>$144/ha net gain</strong>, the full $52/ha bundle leaves a 2.8× value surplus that is shared between higher farmer income, agency savings, and import substitution — making the contract straightforward for a government partner to justify. A data-analytics subscription layer (yield prediction, season reports) is introduced from Phase 3 as additional margin.</p>
+  </div>
+</section>
+
+<!-- FLEET / PHASES -->
+<section id="fleet">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Fleet Sizing &amp; Phased Rollout</h2></div>
+    <p class="sec-intro">The fleet scales with contracted hectares. Each platform services roughly 5,000 hectares of recurring multi-service extension per season cycle, allowing for weather, maintenance and rotation across mission types.</p>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="pnum">PHASE 1</div><div class="pyr">Year 1 · Pilot</div>
+        <h4>Single-State Proof</h4>
+        <div class="pdrone">3<small> drones</small></div>
+        <div class="pha">15,000 ha · 1 state</div>
+        <div class="pdesc">Proof of concept with one government ADP. Validate yield uplift, refine pricing, build the data baseline.</div>
+      </div>
+      <div class="phase">
+        <div class="pnum">PHASE 2</div><div class="pyr">Years 2–3 · Regional</div>
+        <h4>Zone Rollout</h4>
+        <div class="pdrone">10<small> drones</small></div>
+        <div class="pha">60,000 ha · 4 states</div>
+        <div class="pdesc">Scale to a full geopolitical zone. Regional base, local pilot training, maintenance hub.</div>
+      </div>
+      <div class="phase">
+        <div class="pnum">PHASE 3</div><div class="pyr">Years 3–4 · Multi-Zone</div>
+        <h4>Three Zones</h4>
+        <div class="pdrone">25<small> drones</small></div>
+        <div class="pha">160,000 ha · 9 states</div>
+        <div class="pdesc">Add analytics subscriptions &amp; crop-insurance partnerships. Multiple operating bases.</div>
+      </div>
+      <div class="phase">
+        <div class="pnum">PHASE 4</div><div class="pyr">Year 5+ · National</div>
+        <h4>National Coverage</h4>
+        <div class="pdrone">60<small> drones</small></div>
+        <div class="pha">400,000 ha · 20 states</div>
+        <div class="pdesc">Multi-year federal/state retainers. Platform set for West Africa expansion.</div>
+      </div>
+    </div>
+
+    <p>Fleet capital expenditure is staged to match contracted revenue, never built ahead of demand. At roughly $92,000 per platform, cumulative fleet CAPEX reaches about $5.5 million only at full national scale — a fraction of the $144M annual farmgate value the program creates.</p>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Financial Projections</h2></div>
+    <p class="sec-intro">A five-year projection on the government-retainer model, ramping contracted hectares in line with fleet growth. Revenue is the full-bundle price applied to serviced hectares; opex assumes 45% of revenue plus fixed overhead; CAPEX is staged drone acquisition.</p>
+
+    <div class="chartbox">
+      <h4>Revenue &amp; EBITDA Trajectory (USD millions)</h4>
+      <div class="bars" id="bars"></div>
+      <div class="legend">
+        <span><i style="background:linear-gradient(180deg,var(--leaf),var(--green))"></i>Revenue</span>
+        <span><i style="background:var(--gold)"></i>EBITDA</span>
+      </div>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Year</th><th>Hectares serviced</th><th>Fleet</th><th>Revenue</th><th>EBITDA</th><th>Net (post-CAPEX)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Year 1</td><td>15,000</td><td>3</td><td class="price">$0.8M</td><td class="price">$0.2M</td><td class="price">−$0.1M</td></tr>
+        <tr><td>Year 2</td><td>45,000</td><td>10</td><td class="price">$2.3M</td><td class="price">$1.0M</td><td class="price">$0.4M</td></tr>
+        <tr><td>Year 3</td><td>110,000</td><td>25</td><td class="price">$5.7M</td><td class="price">$2.9M</td><td class="price">$1.5M</td></tr>
+        <tr><td>Year 4</td><td>240,000</td><td>40</td><td class="price">$12.5M</td><td class="price">$6.6M</td><td class="price">$5.2M</td></tr>
+        <tr><td>Year 5</td><td>400,000</td><td>60</td><td class="price">$20.8M</td><td class="price">$11.2M</td><td class="price">$9.3M</td></tr>
+        <tr class="total-row"><td>5-Yr Total</td><td>—</td><td>60</td><td class="price">$42.1M</td><td class="price">$21.9M</td><td class="price">$16.3M</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Investment ask &amp; use of funds</h3>
+    <p>IHC seeks growth capital to fund Phase 1–2 fleet acquisition, the regional operating base, pilot training and certification, and working capital through to contracted-revenue breakeven in Year 2. The asset-light scaling thereafter — where each new tranche of drones is deployed only against signed hectares — produces an EBITDA margin expanding toward 54% by Year 5.</p>
+
+    <h3>Key risks &amp; mitigations</h3>
+    <ul class="clean">
+      <li><strong>Contract dependency</strong> — diversify across federal and multiple state agencies; layer in private commercial agribusiness clients from Phase 3.</li>
+      <li><strong>Regulatory / airspace</strong> — secure NCAA approvals and BVLOS waivers early; the chosen platform is already proven for BVLOS operations.</li>
+      <li><strong>Security in operating regions</strong> — surveillance capability doubles as operational risk mitigation; phased entry avoids highest-risk zones first.</li>
+      <li><strong>FX &amp; capital cost</strong> — price contracts with FX-indexing; stage euro-denominated CAPEX against secured naira revenue.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="font-family:'Fraunces';font-size:1.2rem;font-weight:700;margin-bottom:8px">IHC Development Limited</div>
+      <div>Drone Agricultural Services · Nigeria &amp; West Africa</div>
+    </div>
+    <div class="disc">Confidential. Figures are projections based on published Nigerian government surveys (NAERLS), FAO, AfDB, CBN/NBS data and global precision-agriculture studies; they are illustrative and not a guarantee of results. Aircraft manufacturer withheld intentionally. Not financial or investment advice.</div>
+  </div>
+</footer>
+
+<script>
+const pnl=[{yr:'Y1',rev:0.8,eb:0.2},{yr:'Y2',rev:2.3,eb:1.0},{yr:'Y3',rev:5.7,eb:2.9},{yr:'Y4',rev:12.5,eb:6.6},{yr:'Y5',rev:20.8,eb:11.2}];
+const max=22;
+const bars=document.getElementById('bars');
+pnl.forEach(p=>{
+  const col=document.createElement('div');col.className='bar-col';
+  col.innerHTML=`
+    <div style="display:flex;gap:5px;align-items:flex-end;width:100%;max-width:88px;height:100%;justify-content:center">
+      <div class="bar rev" style="height:${p.rev/max*100}%;width:46%"><span class="bar-val">$${p.rev}M</span></div>
+      <div class="bar" style="height:${p.eb/max*100}%;width:46%;background:var(--gold)"><span class="bar-val" style="color:var(--gold)">$${p.eb}M</span></div>
+    </div>
+    <div class="bar-x">${p.yr}</div>`;
+  bars.appendChild(col);
+});
+</script>
+</body>
+</html>

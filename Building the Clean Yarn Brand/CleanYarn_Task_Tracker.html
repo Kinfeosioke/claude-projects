@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Yarn — Project Tracker</title>
+<style>
+:root{ color-scheme: light;
+  --bone:#F4EFE6; --paper:#FBF8F2; --card:#FFFFFF;
+  --ink:#1A2326; --ink-soft:#2D3A3D; --ink-mid:#5A6569;
+  --teal:#4A7A7C; --teal-deep:#2F5557; --sage:#DCE8E6;
+  --rust:#B85A3E; --amber:#C0863A; --green:#3E7C5A;
+  --rule:rgba(26,35,38,0.14); --rule-soft:rgba(26,35,38,0.07);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{ font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bone); color:var(--ink); font-size:14px; line-height:1.5; padding:22px 20px 60px; }
+.display{ font-family:Georgia,'Cormorant Garamond',serif; }
+.wrap{ max-width:1000px; margin:0 auto; }
+
+/* header */
+.head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+.eyebrow{ font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal-deep); font-weight:600; margin-bottom:6px;}
+h1{ font-family:Georgia,serif; font-size:30px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); line-height:1.05;}
+h1 em{ font-style:italic; color:var(--teal-deep); font-weight:500;}
+.sub{ color:var(--ink-mid); font-size:13px; margin-top:4px;}
+.overall{ text-align:right; min-width:200px;}
+.overall .pct{ font-family:Georgia,serif; font-size:40px; font-weight:600; color:var(--teal-deep); line-height:1;}
+.overall .pct small{ font-size:18px; color:var(--ink-mid); font-weight:400;}
+.overall .cts{ font-size:11.5px; color:var(--ink-mid); margin-top:4px; letter-spacing:0.02em;}
+
+/* toolbar */
+.toolbar{ display:flex; gap:8px 10px; flex-wrap:wrap; align-items:center; background:var(--paper); border:1px solid var(--rule-soft); border-radius:8px; padding:10px 12px; margin-bottom:8px;}
+.grp{ display:flex; gap:5px; align-items:center; flex-wrap:wrap;}
+.grp .lbl{ font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-mid); margin-right:2px;}
+.chip{ border:1px solid var(--rule); background:#fff; color:var(--ink-soft); border-radius:999px; padding:4px 11px; font-size:12px; cursor:pointer; transition:.12s; font-family:inherit;}
+.chip:hover{ border-color:var(--teal);}
+.chip.on{ background:var(--teal-deep); color:#fff; border-color:var(--teal-deep);}
+select,input[type=text]{ font-family:inherit; font-size:12.5px; padding:5px 9px; border:1px solid var(--rule); border-radius:6px; background:#fff; color:var(--ink);}
+input[type=text]{ min-width:150px;}
+.spacer{ flex:1;}
+.btn{ border:1px solid var(--teal-deep); background:var(--teal-deep); color:#fff; border-radius:6px; padding:6px 13px; font-size:12px; cursor:pointer; font-family:inherit; font-weight:500;}
+.btn.ghost{ background:#fff; color:var(--teal-deep);}
+.btn:hover{ opacity:.9;}
+
+/* horizon */
+.horizon{ margin-top:22px;}
+.hz-head{ display:flex; align-items:center; gap:14px; padding:11px 16px; border-radius:8px 8px 0 0; background:linear-gradient(100deg,var(--teal-deep),var(--teal)); color:#fff;}
+.hz-head .hz-t{ font-family:Georgia,serif; font-size:19px; font-weight:600;}
+.hz-head .hz-when{ font-size:11px; opacity:.85; letter-spacing:0.06em; text-transform:uppercase;}
+.hz-head .hz-bar{ flex:1; height:8px; background:rgba(255,255,255,0.25); border-radius:4px; overflow:hidden; max-width:280px; margin-left:auto;}
+.hz-head .hz-bar span{ display:block; height:100%;}
+.hz-head .hz-pct{ font-size:13px; font-weight:600; min-width:38px; text-align:right;}
+
+.ws{ background:var(--paper); border:1px solid var(--rule-soft); border-top:none;}
+.ws:last-child{ border-radius:0 0 8px 8px;}
+.ws-head{ display:flex; align-items:center; gap:10px; padding:8px 16px; border-bottom:1px solid var(--rule-soft); background:rgba(184,212,210,0.13);}
+.ws-head .ws-n{ font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal-deep); font-weight:700;}
+.ws-head .ws-mini{ font-size:11px; color:var(--ink-mid); margin-left:auto;}
+
+/* task row */
+.task{ display:grid; grid-template-columns:46px 1fr 150px 132px; gap:12px; align-items:start; padding:10px 16px; border-bottom:1px solid var(--rule-soft);}
+.task:last-child{ border-bottom:none;}
+.task.done{ background:rgba(62,124,90,0.06);}
+.task.blocked{ background:rgba(184,90,62,0.06);}
+.tid{ font-family:ui-monospace,Menlo,monospace; font-size:12px; font-weight:700; color:var(--teal); padding-top:2px;}
+.t-main .t-title{ font-weight:600; color:var(--ink); font-size:13.5px;}
+.task.done .t-title{ text-decoration:line-through; color:var(--ink-mid);}
+.t-main .t-desc{ color:var(--ink-mid); font-size:12.5px; margin-top:1px;}
+.t-meta{ display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; align-items:center;}
+.owner{ font-size:10px; font-weight:600; letter-spacing:0.04em; color:var(--teal-deep); background:var(--sage); border-radius:4px; padding:1px 6px;}
+.dur{ font-size:11px; color:var(--ink-mid);}
+.t-note-btn{ font-size:11px; color:var(--teal); cursor:pointer; background:none; border:none; padding:0; font-family:inherit; text-decoration:underline dotted;}
+.t-note{ grid-column:2 / 5; margin-top:8px; display:none;}
+.t-note.show{ display:block;}
+.t-note textarea{ width:100%; min-height:46px; font-family:inherit; font-size:12.5px; padding:7px 9px; border:1px solid var(--rule); border-radius:6px; resize:vertical; color:var(--ink);}
+.t-when{ text-align:left; font-size:11px; color:var(--ink-mid); padding-top:2px;}
+.t-when b{ display:block; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal-deep); font-weight:700;}
+.status select{ width:100%; font-weight:600; font-size:12px; cursor:pointer;}
+.status select.s-todo{ color:var(--ink-mid);}
+.status select.s-active{ color:var(--amber); border-color:var(--amber);}
+.status select.s-done{ color:var(--green); border-color:var(--green);}
+.status select.s-blocked{ color:var(--rust); border-color:var(--rust);}
+
+.foot{ text-align:center; color:var(--ink-mid); font-size:11px; margin-top:26px; letter-spacing:0.03em;}
+.empty{ padding:30px; text-align:center; color:var(--ink-mid); font-style:italic;}
+@media(max-width:680px){
+  .task{ grid-template-columns:38px 1fr; }
+  .t-when,.status{ grid-column:2 / 3; }
+  .status{ margin-top:4px;}
+  .t-note{ grid-column:1 / 3;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Clean Yarn · Programme Tracker</div>
+      <h1 class="display">Building <em>Clean Yarn</em></h1>
+      <div class="sub">18-month execution plan · 48 tasks across 6 workstreams · Jun 2026 – Dec 2027</div>
+    </div>
+    <div class="overall">
+      <div class="pct" id="ovPct">0<small>%</small></div>
+      <div class="cts" id="ovCts">—</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="grp"><span class="lbl">Horizon</span>
+      <button class="chip on" data-f="hz" data-v="all">All</button>
+      <button class="chip" data-f="hz" data-v="1">H1</button>
+      <button class="chip" data-f="hz" data-v="2">H2</button>
+      <button class="chip" data-f="hz" data-v="3">H3</button>
+    </div>
+    <div class="grp"><span class="lbl">Status</span>
+      <button class="chip on" data-f="st" data-v="all">All</button>
+      <button class="chip" data-f="st" data-v="todo">Not started</button>
+      <button class="chip" data-f="st" data-v="active">In progress</button>
+      <button class="chip" data-f="st" data-v="done">Done</button>
+      <button class="chip" data-f="st" data-v="blocked">Blocked</button>
+    </div>
+    <div class="grp"><span class="lbl">Owner</span>
+      <select id="ownerSel"><option value="all">All owners</option></select>
+    </div>
+    <input type="text" id="search" placeholder="Search tasks…">
+    <span class="spacer"></span>
+    <button class="btn ghost" id="copyBtn">Copy progress summary</button>
+    <button class="btn ghost" id="resetBtn">Reset</button>
+  </div>
+
+  <div id="boards"></div>
+  <div class="foot" id="foot">Your updates save automatically in this view.</div>
+</div>
+
+<script>
+const TASKS = [
+ // Horizon 1
+ {id:"A1",hz:1,ws:"A",title:"Confirm segment priority",desc:"B2B-led (institutional linen first) vs consumer-led.",owner:["MD","PL"],dur:"Week 1",end:"Jun 2026"},
+ {id:"A2",hz:1,ws:"A",title:"Sign off brand architecture",desc:"One house, two doors: Clean Yarn Home + Pro / Linen.",owner:["MD"],dur:"Week 1–2",end:"Jun 2026"},
+ {id:"A3",hz:1,ws:"A",title:"Confirm published-pricing approach",desc:"The transparency wedge.",owner:["MD","FIN","OPS"],dur:"Week 2",end:"Jun 2026"},
+ {id:"A4",hz:1,ws:"A",title:"Identify reference corporate accounts",desc:"3–5 existing clients to anchor launch.",owner:["B2B","MD"],dur:"Week 2–3",end:"Jun 2026"},
+ {id:"A5",hz:1,ws:"A",title:"Write heritage & positioning canon",desc:"Origin story, positioning statement, one-line idea. Name is final.",owner:["PL"],dur:"Week 2–4",end:"Jul 2026"},
+ {id:"A6",hz:1,ws:"A",title:"Define promise & four proof pillars",desc:"Craft, Convenience, Transparency, Care — each provable.",owner:["PL","OPS"],dur:"Week 3–4",end:"Jul 2026"},
+ {id:"B1",hz:1,ws:"B",title:"Codify the brand book",desc:"Wordmark, palette, type, logo usage, photography rules.",owner:["PL"],dur:"Week 3–8",end:"Jul 2026"},
+ {id:"B2",hz:1,ws:"B",title:"Set the tone-of-voice guide",desc:"Expert, warm, never stuffy.",owner:["PL"],dur:"Week 4–6",end:"Jul 2026"},
+ {id:"B3",hz:1,ws:"B",title:"Commission real photography",desc:"Hands, fabric, the actual facility. Never stock.",owner:["PL","OPS"],dur:"Week 5–9",end:"Aug 2026"},
+ {id:"B4",hz:1,ws:"B",title:"Design core collateral",desc:"Garment bags, care tags, invoices, signage, app UI kit.",owner:["PL"],dur:"Week 6–11",end:"Aug 2026"},
+ {id:"B5",hz:1,ws:"B",title:"Wrap the two buses in livery",desc:"Mobile billboards across three regions.",owner:["OPS"],dur:"Week 8–12",end:"Aug 2026"},
+ {id:"D1",hz:1,ws:"D",title:"Stand up WhatsApp Business",desc:"Catalogue, quick replies, booking flow.",owner:["TECH","MKT"],dur:"Week 3–6",end:"Jul 2026"},
+ {id:"D2",hz:1,ws:"D",title:"Publish the transparent price list",desc:"Visible before the customer commits.",owner:["FIN","OPS"],dur:"Week 4–6",end:"Jul 2026"},
+ {id:"D3",hz:1,ws:"D",title:"Build the booking web app",desc:"Route-day scheduling, live status, digital receipt.",owner:["TECH"],dur:"Week 4–12",end:"Aug 2026"},
+ {id:"D4",hz:1,ws:"D",title:"QR garment tagging + status pipeline",desc:"Received → … → delivered. The operational truth.",owner:["OPS","TECH"],dur:"Week 5–12",end:"Aug 2026"},
+ {id:"D5",hz:1,ws:"D",title:"Define route & slot management",desc:"Fixed zones/days; bookable capacity.",owner:["OPS"],dur:"Week 4–8",end:"Jul 2026"},
+ {id:"D6",hz:1,ws:"D",title:"Integrate consumer payments",desc:"Paystack / Flutterwave in the booking flow.",owner:["TECH","FIN"],dur:"Week 8–12",end:"Aug 2026"},
+ {id:"F1",hz:1,ws:"F",title:"Stand up programme governance",desc:"RACI, weekly stand-up, monthly steering.",owner:["PL"],dur:"Week 1–2",end:"Jun 2026"},
+ {id:"F2",hz:1,ws:"F",title:"Baseline brand-equity KPIs & targets",desc:"Awareness, advocacy, loyalty, trust.",owner:["PL","FIN"],dur:"Week 6–10",end:"Aug 2026"},
+ // Horizon 2
+ {id:"C1",hz:2,ws:"C",title:"Productise the expertise",desc:"Care routes: suiting, silk, agbada, delicates, linen.",owner:["OPS","PL"],dur:"Mo 3–5",end:"Nov 2026"},
+ {id:"C2",hz:2,ws:"C",title:"Launch Couture & Traditional-Wear Care",desc:"High-value garments; premium earned.",owner:["OPS","MKT"],dur:"Mo 4–6",end:"Dec 2026"},
+ {id:"C3",hz:2,ws:"C",title:"Launch Stain Rescue & Restoration",desc:"For garments others give up on.",owner:["OPS"],dur:"Mo 4–6",end:"Dec 2026"},
+ {id:"C4",hz:2,ws:"C",title:"Launch the Care Report",desc:"Per-order note: done / watch / last longer.",owner:["QA","TECH"],dur:"Mo 3–5",end:"Nov 2026"},
+ {id:"C5",hz:2,ws:"C",title:"Publish guarantees",desc:"Turnaround, re-clean, loss-and-damage policy.",owner:["MD","OPS","QA"],dur:"Mo 3–4",end:"Oct 2026"},
+ {id:"C6",hz:2,ws:"C",title:"Name the specialists",desc:"Faces to the craft; accountability as a feature.",owner:["PL","MKT"],dur:"Mo 4–5",end:"Nov 2026"},
+ {id:"C7",hz:2,ws:"C",title:"In-app verified review capture",desc:"Collected at delivery, when satisfaction is highest.",owner:["TECH","QA"],dur:"Mo 4–6",end:"Dec 2026"},
+ {id:"D7",hz:2,ws:"D",title:"Launch subscriptions / monthly plans",desc:"Consumer recurring revenue, billed in-app.",owner:["TECH","FIN"],dur:"Mo 4–7",end:"Jan 2027"},
+ {id:"D8",hz:2,ws:"D",title:"Set up CRM with automation",desc:"Order-ready, seasonal nudges, re-order prompts.",owner:["TECH","MKT"],dur:"Mo 4–7",end:"Jan 2027"},
+ {id:"D9",hz:2,ws:"D",title:"Corporate invoicing & accounts",desc:"Monthly invoicing and credit terms.",owner:["FIN","TECH"],dur:"Mo 4–6",end:"Dec 2026"},
+ {id:"D10",hz:2,ws:"D",title:"Corporate consumption dashboards",desc:"Throughput, turnaround per client. The quiet moat.",owner:["TECH","B2B"],dur:"Mo 5–8",end:"Feb 2027"},
+ {id:"E1",hz:2,ws:"E",title:"Convert clients to reference accounts",desc:"Short case studies.",owner:["B2B","MKT"],dur:"Mo 3–5",end:"Nov 2026"},
+ {id:"E2",hz:2,ws:"E",title:"Migrate the warm B2C base",desc:"“We’ve evolved into Clean Yarn.”",owner:["MKT"],dur:"Mo 3–5",end:"Nov 2026"},
+ {id:"E3",hz:2,ws:"E",title:"Launch the content engine",desc:"Fabric-care education. Teaching is the marketing.",owner:["MKT"],dur:"Mo 3 → ongoing",end:"Ongoing"},
+ {id:"E4",hz:2,ws:"E",title:"Dominate one corridor",desc:"Lekki Phase 1 / VI before spreading thin.",owner:["MD","OPS","MKT"],dur:"Mo 4–9",end:"Feb 2027"},
+ {id:"E5",hz:2,ws:"E",title:"Build partnerships",desc:"Apartments, designers, estates, gyms & spas.",owner:["B2B","MKT"],dur:"Mo 5–9",end:"Feb 2027"},
+ {id:"E6",hz:2,ws:"E",title:"Launch in-app referral",desc:"Cheapest acquisition in a trust category.",owner:["TECH","MKT"],dur:"Mo 6–8",end:"Feb 2027"},
+ {id:"E7",hz:2,ws:"E",title:"Win & defend institutional business",desc:"SLAs, account mgmt, healthcare compliance docs.",owner:["B2B","OPS"],dur:"Mo 4–9",end:"Feb 2027"},
+ {id:"F3",hz:2,ws:"F",title:"First operational KPI review",desc:"Repeat rate, subscription conv., incident rate.",owner:["PL","QA"],dur:"Mo 6",end:"Dec 2026"},
+ {id:"F4",hz:2,ws:"F",title:"Refine pricing & unit economics",desc:"Margin vs fuel, water, labour, packaging.",owner:["FIN","OPS"],dur:"Mo 6–8",end:"Feb 2027"},
+ // Horizon 3
+ {id:"D11",hz:3,ws:"D",title:"Build & launch the native app",desc:"Graduate from web app once volume justifies it.",owner:["TECH"],dur:"Mo 9–15",end:"Sep 2027"},
+ {id:"D12",hz:3,ws:"D",title:"Deepen the data moat",desc:"Care reminders, churn alerts, richer reporting.",owner:["TECH","B2B"],dur:"Mo 10–16",end:"Oct 2027"},
+ {id:"E8",hz:3,ws:"E",title:"Launch the loyalty programme",desc:"Reward repeat & subscription customers.",owner:["MKT","TECH"],dur:"Mo 12–15",end:"Sep 2027"},
+ {id:"E9",hz:3,ws:"E",title:"Expand to second & third corridors",desc:"Replicate the dominated-corridor playbook.",owner:["MD","OPS","MKT"],dur:"Mo 10–18",end:"Dec 2027"},
+ {id:"E10",hz:3,ws:"E",title:"Scale institutional contracts",desc:"Renew and expand SLAs.",owner:["B2B"],dur:"Mo 9–18",end:"Dec 2027"},
+ {id:"D13",hz:3,ws:"D",title:"Expand routes / add a third bus",desc:"Capacity for the new corridors.",owner:["OPS","FIN"],dur:"Mo 10–15",end:"Sep 2027"},
+ {id:"D14",hz:3,ws:"D",title:"Open a micro drop-off on the Island",desc:"Convenience anchor for the prestige segment.",owner:["OPS"],dur:"Mo 12–16",end:"Oct 2027"},
+ {id:"F5",hz:3,ws:"F",title:"Run the first brand-tracking survey",desc:"Aided/unaided awareness and NPS.",owner:["PL"],dur:"Mo 15–17",end:"Nov 2027"},
+ {id:"F6",hz:3,ws:"F",title:"18-month retrospective & next roadmap",desc:"Brand-equity review; the Months 18–36 plan.",owner:["MD","PL"],dur:"Mo 17–18",end:"Dec 2027"},
+];
+const HZ = {1:{t:"Foundation",when:"Months 0–3 · Jun–Aug 2026"},2:{t:"Proof & Traction",when:"Months 3–9 · Sep 2026–Feb 2027"},3:{t:"Scale & Compound",when:"Months 9–18 · Mar–Dec 2027"}};
+const WS = {A:"Strategy & Positioning",B:"Brand Identity & Voice",C:"Proof & Trust",D:"Technology & Operations",E:"Go-to-Market & Growth",F:"Measurement & Governance"};
+const STATUS = {todo:"Not started",active:"In progress",done:"Done",blocked:"Blocked"};
+const KEY="cleanyarn_tracker_v1";
+
+let state = load();
+let filter = {hz:"all",st:"all",owner:"all",q:""};
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(){ state._updated=new Date().toISOString(); localStorage.setItem(KEY,JSON.stringify(state)); }
+function stOf(id){ return (state[id]&&state[id].status)||"todo"; }
+function noteOf(id){ return (state[id]&&state[id].note)||""; }
+function setSt(id,v){ state[id]=state[id]||{}; state[id].status=v; save(); render(); }
+function setNote(id,v){ state[id]=state[id]||{}; state[id].note=v; save(); }
+
+// owner dropdown
+const owners=[...new Set(TASKS.flatMap(t=>t.owner))].sort();
+const ownerSel=document.getElementById('ownerSel');
+owners.forEach(o=>{ const op=document.createElement('option'); op.value=o; op.textContent=o; ownerSel.appendChild(op); });
+
+function pct(list){ if(!list.length) return 0; const d=list.filter(t=>stOf(t.id)==="done").length; return Math.round(d/list.length*100); }
+function barFill(list){ const n=list.length||1; const d=list.filter(t=>stOf(t.id)==="done").length; const a=list.filter(t=>stOf(t.id)==="active").length;
+  return `<span style="width:${d/n*100}%;background:var(--green)"></span><span style="width:${a/n*100}%;background:var(--amber)"></span>`; }
+
+function visible(t){
+  if(filter.hz!=="all" && t.hz!=+filter.hz) return false;
+  if(filter.st!=="all" && stOf(t.id)!==filter.st) return false;
+  if(filter.owner!=="all" && !t.owner.includes(filter.owner)) return false;
+  if(filter.q){ const q=filter.q.toLowerCase(); if(!(t.id+" "+t.title+" "+t.desc).toLowerCase().includes(q)) return false; }
+  return true;
+}
+
+function render(){
+  // overall
+  const all=TASKS;
+  const done=all.filter(t=>stOf(t.id)==="done").length;
+  const active=all.filter(t=>stOf(t.id)==="active").length;
+  const blocked=all.filter(t=>stOf(t.id)==="blocked").length;
+  document.getElementById('ovPct').innerHTML=Math.round(done/all.length*100)+'<small>%</small>';
+  document.getElementById('ovCts').textContent=`${done} done · ${active} in progress · ${blocked} blocked · ${all.length-done-active-blocked} not started`;
+
+  const root=document.getElementById('boards'); root.innerHTML='';
+  let any=false;
+  [1,2,3].forEach(hz=>{
+    const hzTasks=TASKS.filter(t=>t.hz===hz);
+    const hzVis=hzTasks.filter(visible);
+    if(!hzVis.length) return;
+    any=true;
+    const sec=document.createElement('div'); sec.className='horizon';
+    sec.innerHTML=`<div class="hz-head"><span class="hz-t">H${hz} · ${HZ[hz].t}</span><span class="hz-when">${HZ[hz].when}</span>
+      <span class="hz-bar">${barFill(hzTasks)}</span><span class="hz-pct">${pct(hzTasks)}%</span></div>`;
+    const wsCodes=[...new Set(hzVis.map(t=>t.ws))];
+    wsCodes.forEach(code=>{
+      const wsAll=hzTasks.filter(t=>t.ws===code);
+      const wsVis=hzVis.filter(t=>t.ws===code);
+      const block=document.createElement('div'); block.className='ws';
+      block.innerHTML=`<div class="ws-head"><span class="ws-n">WS-${code} · ${WS[code]}</span><span class="ws-mini">${wsAll.filter(t=>stOf(t.id)==='done').length}/${wsAll.length} done</span></div>`;
+      wsVis.forEach(t=>{
+        const s=stOf(t.id);
+        const row=document.createElement('div'); row.className='task '+(s==='done'?'done':s==='blocked'?'blocked':'');
+        row.innerHTML=`
+          <div class="tid">${t.id}</div>
+          <div class="t-main">
+            <div class="t-title">${t.title}</div>
+            <div class="t-desc">${t.desc}</div>
+            <div class="t-meta">${t.owner.map(o=>`<span class="owner">${o}</span>`).join('')}<span class="dur">${t.dur}</span>
+              <button class="t-note-btn" data-note="${t.id}">${noteOf(t.id)?'✎ note':'+ note'}</button></div>
+            <div class="t-note" id="note-${t.id}"><textarea placeholder="Notes, blockers, links…" data-na="${t.id}">${noteOf(t.id).replace(/</g,'&lt;')}</textarea></div>
+          </div>
+          <div class="t-when"><b>Target</b>${t.end}</div>
+          <div class="status"><select class="s-${s}" data-sel="${t.id}">
+            ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===s?'selected':''}>${v}</option>`).join('')}
+          </select></div>`;
+        block.appendChild(row);
+      });
+      sec.appendChild(block);
+    });
+    root.appendChild(sec);
+  });
+  if(!any) root.innerHTML='<div class="empty">No tasks match these filters.</div>';
+
+  root.querySelectorAll('[data-sel]').forEach(el=>el.addEventListener('change',e=>setSt(e.target.dataset.sel,e.target.value)));
+  root.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('click',e=>{
+    document.getElementById('note-'+e.target.dataset.note).classList.toggle('show'); }));
+  root.querySelectorAll('[data-na]').forEach(el=>el.addEventListener('input',e=>setNote(e.target.dataset.na,e.target.value)));
+
+  const u=state._updated?new Date(state._updated):null;
+  document.getElementById('foot').textContent=u?('Last updated '+u.toLocaleString()+' · saved in this view'):'Your updates save automatically in this view.';
+}
+
+// filters
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',e=>{
+  const f=c.dataset.f; document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(x=>x.classList.remove('on'));
+  c.classList.add('on'); filter[f]=c.dataset.v; render();
+}));
+ownerSel.addEventListener('change',e=>{ filter.owner=e.target.value; render(); });
+document.getElementById('search').addEventListener('input',e=>{ filter.q=e.target.value; render(); });
+
+// copy summary
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const lines=["Clean Yarn — progress summary ("+new Date().toLocaleDateString()+")",""];
+  [1,2,3].forEach(hz=>{ const ts=TASKS.filter(t=>t.hz===hz);
+    lines.push(`H${hz} ${HZ[hz].t}: ${pct(ts)}% (${ts.filter(t=>stOf(t.id)==='done').length}/${ts.length} done)`); });
+  lines.push("");
+  ["active","blocked"].forEach(s=>{ const ts=TASKS.filter(t=>stOf(t.id)===s);
+    if(ts.length){ lines.push((s==='active'?'In progress:':'Blocked:')); ts.forEach(t=>{ const n=noteOf(t.id); lines.push(` - ${t.id} ${t.title}${n?' — '+n:''}`); }); lines.push(""); } });
+  const txt=lines.join("\n");
+  navigator.clipboard.writeText(txt).then(()=>{ const b=document.getElementById('copyBtn'); b.textContent='Copied ✓'; setTimeout(()=>b.textContent='Copy progress summary',1500); });
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(confirm('Reset all task statuses and notes?')){ state={}; save(); render(); }});
+
+render();
+</script>
+</body>
+</html>

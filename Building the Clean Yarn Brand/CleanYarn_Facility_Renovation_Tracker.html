@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Yarn — Facility Renovation Tracker</title>
+<style>
+:root{ color-scheme: light;
+  --bone:#F4EFE6; --paper:#FBF8F2; --card:#FFFFFF;
+  --ink:#1A2326; --ink-soft:#2D3A3D; --ink-mid:#5A6569;
+  --teal:#4A7A7C; --teal-deep:#2F5557; --sage:#DCE8E6;
+  --rust:#B85A3E; --amber:#C0863A; --green:#3E7C5A;
+  --rule:rgba(26,35,38,0.14); --rule-soft:rgba(26,35,38,0.07);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{ font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bone); color:var(--ink); font-size:14px; line-height:1.5; padding:22px 20px 60px; }
+.display{ font-family:Georgia,'Cormorant Garamond',serif; }
+.wrap{ max-width:1060px; margin:0 auto; }
+
+/* header */
+.head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+.eyebrow{ font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal-deep); font-weight:600; margin-bottom:6px;}
+h1{ font-family:Georgia,serif; font-size:30px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); line-height:1.05;}
+h1 em{ font-style:italic; color:var(--teal-deep); font-weight:500;}
+.sub{ color:var(--ink-mid); font-size:13px; margin-top:4px;}
+.overall{ text-align:right; min-width:200px;}
+.overall .pct{ font-family:Georgia,serif; font-size:40px; font-weight:600; color:var(--teal-deep); line-height:1;}
+.overall .pct small{ font-size:18px; color:var(--ink-mid); font-weight:400;}
+.overall .cts{ font-size:11.5px; color:var(--ink-mid); margin-top:4px; letter-spacing:0.02em;}
+
+/* budget strip */
+.budget{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;}
+.bcard{ flex:1; min-width:150px; background:var(--paper); border:1px solid var(--rule-soft); border-radius:8px; padding:11px 14px;}
+.bcard .bl{ font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-mid);}
+.bcard .bv{ font-family:Georgia,serif; font-size:22px; font-weight:600; color:var(--teal-deep); margin-top:3px;}
+.bcard.spent .bv{ color:var(--amber);}
+.bcard.var .bv.over{ color:var(--rust);}
+.bcard.var .bv.under{ color:var(--green);}
+
+/* toolbar */
+.toolbar{ display:flex; gap:8px 10px; flex-wrap:wrap; align-items:center; background:var(--paper); border:1px solid var(--rule-soft); border-radius:8px; padding:10px 12px; margin-bottom:8px;}
+.grp{ display:flex; gap:5px; align-items:center; flex-wrap:wrap;}
+.grp .lbl{ font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-mid); margin-right:2px;}
+.chip{ border:1px solid var(--rule); background:#fff; color:var(--ink-soft); border-radius:999px; padding:4px 11px; font-size:12px; cursor:pointer; transition:.12s; font-family:inherit;}
+.chip:hover{ border-color:var(--teal);}
+.chip.on{ background:var(--teal-deep); color:#fff; border-color:var(--teal-deep);}
+input[type=text]{ font-family:inherit; font-size:12.5px; padding:5px 9px; border:1px solid var(--rule); border-radius:6px; background:#fff; color:var(--ink); min-width:150px;}
+.spacer{ flex:1;}
+.btn{ border:1px solid var(--teal-deep); background:var(--teal-deep); color:#fff; border-radius:6px; padding:6px 13px; font-size:12px; cursor:pointer; font-family:inherit; font-weight:500;}
+.btn.ghost{ background:#fff; color:var(--teal-deep);}
+.btn:hover{ opacity:.9;}
+
+/* group */
+.group{ margin-top:22px;}
+.g-head{ display:flex; align-items:center; gap:14px; padding:11px 16px; border-radius:8px 8px 0 0; background:linear-gradient(100deg,var(--teal-deep),var(--teal)); color:#fff;}
+.g-head .g-t{ font-family:Georgia,serif; font-size:19px; font-weight:600;}
+.g-head .g-bar{ flex:1; height:8px; background:rgba(255,255,255,0.25); border-radius:4px; overflow:hidden; max-width:280px; margin-left:auto;}
+.g-head .g-bar span{ display:block; height:100%;}
+.g-head .g-pct{ font-size:13px; font-weight:600; min-width:38px; text-align:right;}
+
+.ws{ background:var(--paper); border:1px solid var(--rule-soft); border-top:none;}
+.ws:last-child{ border-radius:0 0 8px 8px;}
+
+/* task row */
+.task{ display:grid; grid-template-columns:42px 1fr 150px 132px; gap:12px; align-items:start; padding:10px 16px; border-bottom:1px solid var(--rule-soft);}
+.task:last-child{ border-bottom:none;}
+.task.done{ background:rgba(62,124,90,0.06);}
+.task.blocked{ background:rgba(184,90,62,0.06);}
+.tid{ font-family:ui-monospace,Menlo,monospace; font-size:12px; font-weight:700; color:var(--teal); padding-top:2px;}
+.t-main .t-title{ font-weight:600; color:var(--ink); font-size:13.5px;}
+.task.done .t-title{ text-decoration:line-through; color:var(--ink-mid);}
+.t-main .t-desc{ color:var(--ink-mid); font-size:12.5px; margin-top:1px;}
+.t-meta{ display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; align-items:center;}
+.owner{ font-size:10px; font-weight:600; letter-spacing:0.04em; color:var(--teal-deep); background:var(--sage); border-radius:4px; padding:1px 6px;}
+.dur{ font-size:11px; color:var(--ink-mid);}
+.t-when{ text-align:left; font-size:11px; color:var(--ink-mid); padding-top:2px;}
+.t-when b{ display:block; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal-deep); font-weight:700;}
+.status select{ width:100%; font-weight:600; font-size:12px; cursor:pointer; font-family:inherit; padding:5px 7px; border:1px solid var(--rule); border-radius:6px; background:#fff;}
+.status select.s-todo{ color:var(--ink-mid);}
+.status select.s-active{ color:var(--amber); border-color:var(--amber);}
+.status select.s-done{ color:var(--green); border-color:var(--green);}
+.status select.s-blocked{ color:var(--rust); border-color:var(--rust);}
+
+/* cost panel */
+.t-cost{ grid-column:2 / 5; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:9px; padding-top:9px; border-top:1px dashed var(--rule-soft);}
+.t-cost .f{ display:flex; flex-direction:column; gap:3px;}
+.t-cost label{ font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-mid); font-weight:600;}
+.t-cost input{ font-family:inherit; font-size:12.5px; padding:5px 8px; border:1px solid var(--rule); border-radius:6px; background:#fff; color:var(--ink); width:100%;}
+.t-cost input.num{ text-align:right; font-variant-numeric:tabular-nums;}
+
+.foot{ text-align:center; color:var(--ink-mid); font-size:11px; margin-top:26px; letter-spacing:0.03em;}
+.empty{ padding:30px; text-align:center; color:var(--ink-mid); font-style:italic;}
+@media(max-width:680px){
+  .task{ grid-template-columns:34px 1fr; }
+  .t-when,.status{ grid-column:2 / 3; }
+  .status{ margin-top:4px;}
+  .t-cost{ grid-column:1 / 3; grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Clean Yarn · Facility Renovation &amp; Upgrade</div>
+      <h1 class="display">Facility <em>Renovation &amp; Upgrade</em></h1>
+      <div class="sub">Standalone workstream · 8 work packages across 4 areas · target window Jun–Aug 2026</div>
+    </div>
+    <div class="overall">
+      <div class="pct" id="ovPct">0<small>%</small></div>
+      <div class="cts" id="ovCts">—</div>
+    </div>
+  </div>
+
+  <div class="budget">
+    <div class="bcard"><div class="bl">Estimated budget</div><div class="bv" id="bEst">₦0</div></div>
+    <div class="bcard spent"><div class="bl">Actual spend</div><div class="bv" id="bAct">₦0</div></div>
+    <div class="bcard var"><div class="bl">Variance</div><div class="bv" id="bVar">₦0</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="grp"><span class="lbl">Status</span>
+      <button class="chip on" data-f="st" data-v="all">All</button>
+      <button class="chip" data-f="st" data-v="todo">Not started</button>
+      <button class="chip" data-f="st" data-v="active">In progress</button>
+      <button class="chip" data-f="st" data-v="done">Done</button>
+      <button class="chip" data-f="st" data-v="blocked">Blocked</button>
+    </div>
+    <input type="text" id="search" placeholder="Search work packages…">
+    <span class="spacer"></span>
+    <button class="btn ghost" id="copyBtn">Copy summary</button>
+    <button class="btn ghost" id="resetBtn">Reset</button>
+  </div>
+
+  <div id="boards"></div>
+  <div class="foot" id="foot">Your updates — status, costs, vendors — save automatically in this view.</div>
+</div>
+
+<script>
+const TASKS = [
+ // Exterior & Approach
+ {id:"R1",grp:"X",title:"Repaint external office façade",desc:"Prep, fill and repaint the external office facial wall.",owner:["FAC","OPS"],dur:"1 week",end:"Jun 2026",est:0},
+ {id:"R2",grp:"X",title:"Re-floor approach compound",desc:"Lay interlocking paving stones across the office approach compound.",owner:["FAC"],dur:"2 weeks",end:"Jul 2026",est:0},
+ {id:"R3",grp:"X",title:"Repaint gates, fences & gatehouse",desc:"Scrape, treat and repaint gates, perimeter fences and the gatehouse.",owner:["FAC"],dur:"1 week",end:"Jul 2026",est:0},
+ // Factory Interior & Layout
+ {id:"R5",grp:"I",title:"General cleaning & repaint of factory",desc:"Deep-clean and repaint the main factory interior.",owner:["FAC","OPS"],dur:"1–2 weeks",end:"Jul 2026",est:0},
+ {id:"R7",grp:"I",title:"Re-partition factory lines",desc:"Partition the factory to separate hospital/healthcare cleaning from normal cleaning.",owner:["OPS","FAC"],dur:"2–3 weeks",end:"Aug 2026",est:0},
+ // Equipment & Machinery
+ {id:"R4",grp:"E",title:"Refurbish finishing equipment",desc:"Spray-finish finishing tables & dry-cleaning machine, replace 6 irons, change table covers.",owner:["OPS"],dur:"1–2 weeks",end:"Jul 2026",est:0},
+ {id:"R6",grp:"E",title:"Install new washing machines",desc:"Procure & install Samsung washer + dryer, 20 kg × 3 units.",owner:["OPS","FIN"],dur:"2–3 weeks",end:"Aug 2026",est:0},
+ // People & Presentation
+ {id:"R8",grp:"P",title:"Processing-plant staff uniforms",desc:"Design, source and issue new uniforms for Processing Plant staff.",owner:["HR","OPS"],dur:"2–4 weeks",end:"Aug 2026",est:0},
+];
+const GRP = {
+  X:{t:"Exterior & Approach"},
+  I:{t:"Factory Interior & Layout"},
+  E:{t:"Equipment & Machinery"},
+  P:{t:"People & Presentation"},
+};
+const ORDER=["X","I","E","P"];
+const STATUS = {todo:"Not started",active:"In progress",done:"Done",blocked:"Blocked"};
+const KEY="cleanyarn_reno_tracker_v1";
+
+let state = load();
+let filter = {st:"all",q:""};
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+function save(){ state._updated=new Date().toISOString(); localStorage.setItem(KEY,JSON.stringify(state)); }
+function rec(id){ return state[id]||(state[id]={}); }
+function stOf(id){ return (state[id]&&state[id].status)||"todo"; }
+function estOf(t){ const v=state[t.id]&&state[t.id].est; return (v===undefined||v===null||v==="")?(t.est||0):(+v||0); }
+function actOf(t){ const v=state[t.id]&&state[t.id].act; return (v===undefined||v===null||v==="")?0:(+v||0); }
+function venOf(id){ return (state[id]&&state[id].vendor)||""; }
+function setSt(id,v){ rec(id).status=v; save(); render(); }
+
+const NF=new Intl.NumberFormat('en-NG');
+function money(n){ return '₦'+NF.format(Math.round(n||0)); }
+
+function pct(list){ if(!list.length) return 0; const d=list.filter(t=>stOf(t.id)==="done").length; return Math.round(d/list.length*100); }
+function barFill(list){ const n=list.length||1; const d=list.filter(t=>stOf(t.id)==="done").length; const a=list.filter(t=>stOf(t.id)==="active").length;
+  return `<span style="width:${d/n*100}%;background:var(--green)"></span><span style="width:${a/n*100}%;background:var(--amber)"></span>`; }
+
+function visible(t){
+  if(filter.st!=="all" && stOf(t.id)!==filter.st) return false;
+  if(filter.q){ const q=filter.q.toLowerCase(); if(!(t.id+" "+t.title+" "+t.desc+" "+venOf(t.id)).toLowerCase().includes(q)) return false; }
+  return true;
+}
+
+function render(){
+  const all=TASKS;
+  const done=all.filter(t=>stOf(t.id)==="done").length;
+  const active=all.filter(t=>stOf(t.id)==="active").length;
+  const blocked=all.filter(t=>stOf(t.id)==="blocked").length;
+  document.getElementById('ovPct').innerHTML=Math.round(done/all.length*100)+'<small>%</small>';
+  document.getElementById('ovCts').textContent=`${done} done · ${active} in progress · ${blocked} blocked · ${all.length-done-active-blocked} not started`;
+
+  // budget
+  const totEst=all.reduce((s,t)=>s+estOf(t),0);
+  const totAct=all.reduce((s,t)=>s+actOf(t),0);
+  const variance=totEst-totAct;
+  document.getElementById('bEst').textContent=money(totEst);
+  document.getElementById('bAct').textContent=money(totAct);
+  const vEl=document.getElementById('bVar');
+  vEl.textContent=(variance<0?'-':'')+money(Math.abs(variance));
+  vEl.className='bv '+(variance<0?'over':'under');
+
+  const root=document.getElementById('boards'); root.innerHTML='';
+  let any=false;
+  ORDER.forEach(g=>{
+    const gTasks=TASKS.filter(t=>t.grp===g);
+    const gVis=gTasks.filter(visible);
+    if(!gVis.length) return;
+    any=true;
+    const sec=document.createElement('div'); sec.className='group';
+    sec.innerHTML=`<div class="g-head"><span class="g-t">${GRP[g].t}</span>
+      <span class="g-bar">${barFill(gTasks)}</span><span class="g-pct">${pct(gTasks)}%</span></div>`;
+    const block=document.createElement('div'); block.className='ws';
+    gVis.forEach(t=>{
+      const s=stOf(t.id);
+      const row=document.createElement('div'); row.className='task '+(s==='done'?'done':s==='blocked'?'blocked':'');
+      row.innerHTML=`
+        <div class="tid">${t.id}</div>
+        <div class="t-main">
+          <div class="t-title">${t.title}</div>
+          <div class="t-desc">${t.desc}</div>
+          <div class="t-meta">${t.owner.map(o=>`<span class="owner">${o}</span>`).join('')}<span class="dur">${t.dur}</span></div>
+          <div class="t-cost">
+            <div class="f"><label>Est. cost (₦)</label><input class="num" type="text" inputmode="numeric" data-est="${t.id}" value="${estOf(t)||''}" placeholder="0"></div>
+            <div class="f"><label>Actual (₦)</label><input class="num" type="text" inputmode="numeric" data-act="${t.id}" value="${actOf(t)||''}" placeholder="0"></div>
+            <div class="f"><label>Vendor / contractor</label><input type="text" data-ven="${t.id}" value="${venOf(t.id).replace(/"/g,'&quot;')}" placeholder="—"></div>
+          </div>
+        </div>
+        <div class="t-when"><b>Target</b>${t.end}</div>
+        <div class="status"><select class="s-${s}" data-sel="${t.id}">
+          ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===s?'selected':''}>${v}</option>`).join('')}
+        </select></div>`;
+      block.appendChild(row);
+    });
+    sec.appendChild(block);
+    root.appendChild(sec);
+  });
+  if(!any) root.innerHTML='<div class="empty">No work packages match these filters.</div>';
+
+  root.querySelectorAll('[data-sel]').forEach(el=>el.addEventListener('change',e=>setSt(e.target.dataset.sel,e.target.value)));
+  root.querySelectorAll('[data-est]').forEach(el=>el.addEventListener('input',e=>{ rec(e.target.dataset.est).est=e.target.value.replace(/[^0-9.]/g,''); save(); refreshBudget(); }));
+  root.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('input',e=>{ rec(e.target.dataset.act).act=e.target.value.replace(/[^0-9.]/g,''); save(); refreshBudget(); }));
+  root.querySelectorAll('[data-ven]').forEach(el=>el.addEventListener('input',e=>{ rec(e.target.dataset.ven).vendor=e.target.value; save(); }));
+
+  const u=state._updated?new Date(state._updated):null;
+  document.getElementById('foot').textContent=u?('Last updated '+u.toLocaleString()+' · saved in this view'):'Your updates — status, costs, vendors — save automatically in this view.';
+}
+
+function refreshBudget(){
+  const totEst=TASKS.reduce((s,t)=>s+estOf(t),0);
+  const totAct=TASKS.reduce((s,t)=>s+actOf(t),0);
+  const variance=totEst-totAct;
+  document.getElementById('bEst').textContent=money(totEst);
+  document.getElementById('bAct').textContent=money(totAct);
+  const vEl=document.getElementById('bVar');
+  vEl.textContent=(variance<0?'-':'')+money(Math.abs(variance));
+  vEl.className='bv '+(variance<0?'over':'under');
+}
+
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',e=>{
+  const f=c.dataset.f; document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(x=>x.classList.remove('on'));
+  c.classList.add('on'); filter[f]=c.dataset.v; render();
+}));
+document.getElementById('search').addEventListener('input',e=>{ filter.q=e.target.value; render(); });
+
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const totEst=TASKS.reduce((s,t)=>s+estOf(t),0);
+  const totAct=TASKS.reduce((s,t)=>s+actOf(t),0);
+  const lines=["Clean Yarn — Facility Renovation summary ("+new Date().toLocaleDateString()+")",""];
+  lines.push(`Overall: ${pct(TASKS)}% complete (${TASKS.filter(t=>stOf(t.id)==='done').length}/${TASKS.length} done)`);
+  lines.push(`Budget: ${money(totEst)} estimated · ${money(totAct)} spent · ${money(totEst-totAct)} variance`);
+  lines.push("");
+  ORDER.forEach(g=>{ const ts=TASKS.filter(t=>t.grp===g);
+    lines.push(`${GRP[g].t}: ${pct(ts)}%`);
+    ts.forEach(t=>{ lines.push(`  ${t.id} ${t.title} — ${STATUS[stOf(t.id)]}${venOf(t.id)?' · '+venOf(t.id):''}`); });
+    lines.push(""); });
+  navigator.clipboard.writeText(lines.join("\n")).then(()=>{ const b=document.getElementById('copyBtn'); b.textContent='Copied ✓'; setTimeout(()=>b.textContent='Copy summary',1500); });
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(confirm('Reset all statuses, costs and vendors?')){ state={}; save(); render(); }});
+
+render();
+</script>
+</body>
+</html>

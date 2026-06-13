@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinnyDuo — UI/UX Mockups & Workflows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --emerald:#0E9C82; --deep:#0B5C4E; --ink:#06231E; --coral:#FF6A45; --cream:#F4F6F2;
+  --line:#E2E8E4; --muted:#6B7B75; --white:#fff;
+  --shadow:0 10px 30px rgba(6,35,30,.12); --shadow-sm:0 4px 14px rgba(6,35,30,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#EAF0EC;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:300}
+.logo b{font-weight:800}
+.logo .em{color:#3FD9BC}.logo .co{color:var(--coral)}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav button{font-family:inherit;font-size:13.5px;font-weight:600;color:#cfe7e0;background:transparent;border:0;padding:9px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.active{background:var(--emerald);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,var(--emerald),var(--deep));color:#fff;padding:46px 0 54px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.hero p{font-size:16px;max-width:760px;color:#e7f5f1}
+.pilltags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pilltag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.pilltag .dot{color:var(--coral)}
+
+/* ---------- sections ---------- */
+.section{display:none;padding:38px 0 70px}
+.section.show{display:block}
+.section-head{margin-bottom:8px}
+.section-head h2{font-size:24px;font-weight:800;color:var(--deep)}
+.section-head p{color:var(--muted);max-width:780px;margin-top:6px;font-size:14.5px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 26px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+/* ---------- phone ---------- */
+.screen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:30px}
+.screen-card{display:flex;flex-direction:column;align-items:center}
+.scr-label{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:3px;text-align:center}
+.scr-sub{font-size:12px;color:var(--muted);margin-bottom:14px;text-align:center;max-width:260px}
+.phone{width:280px;height:580px;background:var(--ink);border-radius:38px;padding:10px;box-shadow:var(--shadow);position:relative;flex:none}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:var(--ink);border-radius:0 0 14px 14px;z-index:6}
+.app{background:var(--cream);width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.statusbar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:10.5px;font-weight:600;color:var(--ink);flex:none}
+.statusbar .r{display:flex;gap:5px;align-items:center}
+.appbody{flex:1;overflow:hidden;position:relative}
+.appbody.scroll{overflow-y:auto}
+.appbody::-webkit-scrollbar{width:0}
+
+/* app inner ui */
+.ah{padding:6px 16px 12px}
+.ah .greet{font-size:12px;color:var(--muted)}
+.ah .gname{font-size:16px;font-weight:600}
+.ah-row{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--emerald);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+
+.balcard{margin:4px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;color:var(--ink);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.balcard .lbl{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.balcard .amt{font-size:27px;font-weight:600;letter-spacing:-.5px;margin:3px 0 2px;color:var(--ink)}
+.balcard .acct{font-size:11px;color:var(--muted)}
+.balcard .mini{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+.balcard .mini div{display:flex;align-items:center;justify-content:space-between;background:var(--cream);border-radius:10px;padding:8px 12px}
+.balcard .mini .t{font-size:10.5px;color:var(--muted)}
+.balcard .mini .v{font-size:13px;font-weight:600}
+.balcard .mini .v.up{color:var(--emerald)}.balcard .mini .v.down{color:var(--coral)}
+
+.quick{display:flex;justify-content:space-between;padding:16px 18px 6px}
+.quick .qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink)}
+.qa .ic{width:46px;height:46px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+.qa .ic svg{width:21px;height:21px}
+
+.sectitle{font-size:12.5px;font-weight:600;padding:6px 18px 2px;display:flex;justify-content:space-between;align-items:center}
+.sectitle a{font-size:11px;color:var(--emerald);font-weight:600;text-decoration:none}
+
+.txn{display:flex;align-items:center;gap:11px;padding:9px 18px}
+.txn .ti{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.txn .ti.in{background:#DBF3EC;color:var(--emerald)}
+.txn .ti.out{background:#FFE6DE;color:var(--coral)}
+.txn .tt{flex:1;min-width:0}
+.txn .tt .n{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn .tt .c{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.tag{font-size:9px;font-weight:600;padding:1px 6px;border-radius:6px;background:#E7EEEA;color:var(--deep)}
+.tag.auto{background:#DBF3EC;color:var(--emerald)}
+.txn .amtv{font-size:13px;font-weight:600}
+.txn .amtv.in{color:var(--emerald)}.txn .amtv.out{color:var(--ink)}
+
+/* bottom nav */
+.bnav{height:60px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;flex:none;position:relative}
+.bnav .bi{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:600;color:var(--muted)}
+.bnav .bi.on{color:var(--emerald)}
+.bnav .bi svg{width:20px;height:20px}
+.fab{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;background:var(--coral);box-shadow:0 8px 16px rgba(255,106,69,.45);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;flex-direction:column;line-height:1}
+.fab small{font-size:7px;font-weight:600}
+
+/* generic list rows / cards inside app */
+.card{background:#fff;margin:10px 16px;border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+.card h4{font-size:13px;font-weight:600;margin-bottom:3px}
+.kpi-row{display:flex;gap:9px;padding:4px 16px 0}
+.kpi{flex:1;background:#fff;border-radius:14px;padding:11px;box-shadow:var(--shadow-sm)}
+.kpi .t{font-size:10px;color:var(--muted)}
+.kpi .v{font-size:16px;font-weight:600;margin-top:2px}
+.kpi .v.em{color:var(--emerald)}.kpi .v.co{color:var(--coral)}.kpi .v.ink{color:var(--ink)}
+.bar{height:8px;border-radius:6px;background:#E7EEEA;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--emerald);border-radius:6px}
+.donut{width:108px;height:108px;border-radius:50%;margin:6px auto;background:conic-gradient(var(--emerald) 0 62%,var(--coral) 62% 84%,#CBD8D2 84% 100%);position:relative}
+.donut::after{content:"";position:absolute;inset:16px;background:#fff;border-radius:50%}
+.donut .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.donut .mid b{font-size:15px}.donut .mid small{font-size:9px;color:var(--muted)}
+.lgd{font-size:10px;color:var(--muted);display:flex;flex-direction:column;gap:5px;justify-content:center}
+.lgd span{display:flex;align-items:center;gap:6px}
+.lgd i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+.pill-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px}
+.ok{background:#DBF3EC;color:var(--deep)}
+.warn{background:#FFE6DE;color:#B23A1C}
+
+.btn{display:block;text-align:center;margin:12px 16px 4px;background:var(--emerald);color:#fff;font-weight:600;font-size:13px;padding:12px;border-radius:13px}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:#fff;color:var(--emerald);border:1.5px solid var(--emerald)}
+
+.chatline{display:flex;gap:8px;padding:8px 14px}
+.chatline.me{flex-direction:row-reverse}
+.bub{max-width:80%;font-size:11.5px;padding:9px 12px;border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}
+.chatline.me .bub{background:var(--emerald);color:#fff}
+.duohead{display:flex;align-items:center;gap:9px;padding:10px 16px}
+.duohead .da{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--emerald),var(--deep));display:flex;align-items:center;justify-content:center}
+.inputbar{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+.inputbar .f{flex:1;background:var(--cream);border-radius:999px;padding:9px 14px;font-size:11px;color:var(--muted)}
+.sendb{width:34px;height:34px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;color:#fff}
+
+/* onboarding screen */
+.onb{padding:22px 18px;display:flex;flex-direction:column;height:100%}
+.onb .big{font-size:21px;font-weight:600;line-height:1.25;margin-top:8px}
+.onb .sub{font-size:12.5px;color:var(--muted);margin-top:8px}
+.field{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;margin-top:11px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.field b{color:var(--ink)}
+.steps{display:flex;gap:6px;margin-top:14px}
+.steps i{height:5px;border-radius:4px;flex:1;background:#D6E2DC}
+.steps i.on{background:var(--emerald)}
+
+/* ---------- annotations / workflow ---------- */
+.flow{background:#fff;border-radius:20px;padding:26px;box-shadow:var(--shadow-sm);margin-bottom:26px}
+.flow h3{font-size:17px;font-weight:800;color:var(--deep);display:flex;align-items:center;gap:9px}
+.flow .num{width:26px;height:26px;border-radius:8px;background:var(--coral);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.flow .desc{color:var(--muted);font-size:13.5px;margin:6px 0 18px}
+.steprow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:13px 14px;position:relative}
+.step .si{width:30px;height:30px;border-radius:9px;background:var(--emerald);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:8px}
+.step h5{font-size:13px;font-weight:700;margin-bottom:3px}
+.step p{font-size:11.5px;color:var(--muted)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--coral);font-size:22px;font-weight:800;padding:0 4px;flex:none}
+.loopnote{margin-top:14px;font-size:12.5px;background:#DBF3EC;color:var(--deep);border-radius:12px;padding:11px 14px;border-left:4px solid var(--emerald)}
+.loopnote b{color:var(--deep)}
+
+/* annotation callouts beside screens */
+.annot{list-style:none;margin-top:16px;max-width:300px}
+.annot li{position:relative;font-size:12px;color:var(--muted);padding:7px 0 7px 26px;border-bottom:1px dashed var(--line)}
+.annot li b{color:var(--ink)}
+.annot li::before{content:attr(data-n);position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--coral);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pair{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start;margin-bottom:30px}
+
+/* nav map */
+.navmap{background:#fff;border-radius:20px;padding:28px;box-shadow:var(--shadow-sm)}
+.navmap .tabs5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:8px}
+.tabnode{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.tabnode .ic{width:42px;height:42px;border-radius:12px;background:var(--emerald);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;color:#fff}
+.tabnode.coral .ic{background:var(--coral)}
+.tabnode h5{font-size:13px;font-weight:700}
+.tabnode p{font-size:11px;color:var(--muted);margin-top:3px}
+.sublist{list-style:none;margin-top:9px;font-size:10.5px;color:var(--muted);text-align:left}
+.sublist li{padding:2px 0 2px 12px;position:relative}
+.sublist li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+
+/* web dashboard */
+.browser{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.bchrome{height:42px;background:#DCE6E1;display:flex;align-items:center;gap:8px;padding:0 14px}
+.bdot{width:11px;height:11px;border-radius:50%}
+.bchrome .url{flex:1;background:#fff;border-radius:8px;height:24px;display:flex;align-items:center;padding:0 12px;font-size:11px;color:var(--muted);margin-left:8px}
+.dash{display:grid;grid-template-columns:200px 1fr;min-height:520px}
+.dside{background:#fff;color:var(--ink);padding:18px 12px;border-right:1px solid var(--line)}
+.dside .dl{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:300;color:var(--ink);margin-bottom:20px;padding:0 6px}
+.dside .dl b{font-weight:700}.dside .dl .em{color:var(--emerald)}.dside .dl .co{color:var(--coral)}
+.dnav{list-style:none;font-size:13px}
+.dnav li{padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:2px;cursor:default}
+.dnav li.on{background:var(--emerald);color:#fff}
+.dnav li svg{width:17px;height:17px;opacity:.9}
+.dmain{padding:22px 24px;background:var(--cream)}
+.dmain .dhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dmain h3{font-size:19px;font-weight:600}
+.dmain .who{font-size:12px;color:var(--muted)}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.dcard{background:#fff;border-radius:14px;padding:15px;box-shadow:var(--shadow-sm)}
+.dcard .t{font-size:11px;color:var(--muted)}
+.dcard .v{font-size:21px;font-weight:600;margin-top:3px}
+.dcard .v.em{color:var(--emerald)}.dcard .v.co{color:var(--coral)}
+.dcard .chg{font-size:10.5px;font-weight:600;margin-top:3px}
+.chg.up{color:var(--emerald)}.chg.down{color:var(--coral)}
+.dwide{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:var(--shadow-sm)}
+.panel h4{font-size:13.5px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between}
+.ledger{width:100%;border-collapse:collapse;font-size:11.5px}
+.ledger th{text-align:left;color:var(--muted);font-weight:600;padding:7px 6px;border-bottom:1px solid var(--line)}
+.ledger td{padding:8px 6px;border-bottom:1px solid #F0F4F1}
+.ledger td.r{text-align:right;font-weight:600}
+.chartbars{display:flex;align-items:flex-end;gap:9px;height:130px;padding-top:10px}
+.chartbars .cb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.chartbars .cb .st{width:100%;border-radius:6px 6px 0 0;background:var(--emerald)}
+.chartbars .cb .st.c{background:var(--coral)}
+.chartbars .cb small{font-size:9.5px;color:var(--muted)}
+
+.footer{background:var(--ink);color:#9fc0b8;text-align:center;padding:26px;font-size:12.5px}
+.footer b{color:#fff}.footer .em{color:#3FD9BC}.footer .co{color:var(--coral)}
+@media(max-width:560px){.hero h1{font-size:26px}.dash{grid-template-columns:1fr}.dside{display:none}.dgrid{grid-template-columns:repeat(2,1fr)}.dwide{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="logo"><span class="mk"></span><span><b class="em">Twinny</b><span class="co">Duo</span></span></div>
+  <div class="nav">
+    <button data-t="mobile" class="active">Mobile App</button>
+    <button data-t="web">Web Dashboard</button>
+    <button data-t="flows">Key Workflows</button>
+    <button data-t="navmap">Navigation Map</button>
+  </div>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <h1>UI/UX Mockups &amp; Workflows</h1>
+  <p>A calm, one-job-per-screen experience that hides four financial disciplines behind a single, friendly front door. Banking is what users see; bookkeeping, accounting and tax run automatically underneath and surface only when they need a tap.</p>
+  <div class="pilltags">
+    <span class="pilltag">Banking <span class="dot">·</span> the front door</span>
+    <span class="pilltag">Bookkeeping <span class="dot">·</span> automatic</span>
+    <span class="pilltag">Accounting <span class="dot">·</span> the engine room</span>
+    <span class="pilltag">Tax <span class="dot">·</span> peace of mind</span>
+  </div>
+</div></div>
+
+<!-- ============ MOBILE ============ -->
+<section class="section show" id="mobile"><div class="wrap">
+  <div class="section-head">
+    <h2>Mobile app — primary experience</h2>
+    <p>Five tabs, never more. Home is the only screen most users need; everything else is one tap away. The Duo co-pilot (coral button) is always reachable for plain-language help.</p>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--emerald)"></i> Emerald — money &amp; trust</span>
+    <span><i style="background:var(--coral)"></i> Coral — Duo AI &amp; key actions</span>
+    <span><i style="background:#DBF3EC"></i> Auto — recorded with no effort</span>
+  </div>
+
+  <div class="screen-grid" id="screens"></div>
+</div></section>
+
+<!-- ============ WEB ============ -->
+<section class="section" id="web"><div class="wrap">
+  <div class="section-head">
+    <h2>Web dashboard — the engine room</h2>
+    <p>For the finance-savvy operator and their accountant. The same ledger as the app, with room for full statements, multi-user roles and heavy reporting work — kept clean, never cluttered.</p>
+  </div>
+  <div class="browser">
+    <div class="bchrome">
+      <span class="bdot" style="background:#FF5F57"></span><span class="bdot" style="background:#FEBC2E"></span><span class="bdot" style="background:#28C840"></span>
+      <div class="url">app.twinnyduo.ng/dashboard</div>
+    </div>
+    <div class="dash">
+      <aside class="dside">
+        <div class="dl"><b class="em">Twinny</b><span class="co">Duo</span></div>
+        <ul class="dnav">
+          <li class="on">▣ Overview</li>
+          <li>⇄ Money &amp; Banking</li>
+          <li>▤ Books &amp; Ledger</li>
+          <li>▦ Reports</li>
+          <li>◆ Tax Centre</li>
+          <li>◷ Invoices</li>
+          <li>☰ Payroll</li>
+          <li>⚙ Settings &amp; Team</li>
+        </ul>
+      </aside>
+      <main class="dmain">
+        <div class="dhd"><div><h3>Overview</h3><div class="who">Tunde Logistics Ltd · FY 2026 · Ngozi (Admin)</div></div>
+          <span class="pill-status ok">● All filings up to date</span>
+        </div>
+        <div class="dgrid">
+          <div class="dcard"><div class="t">Cash balance</div><div class="v em">₦8.42m</div><div class="chg up">▲ 12% this month</div></div>
+          <div class="dcard"><div class="t">Profit (MTD)</div><div class="v">₦1.93m</div><div class="chg up">▲ 8%</div></div>
+          <div class="dcard"><div class="t">Receivables</div><div class="v co">₦3.10m</div><div class="chg down">6 invoices due</div></div>
+          <div class="dcard"><div class="t">VAT set aside</div><div class="v">₦412k</div><div class="chg up">Auto-vaulted</div></div>
+        </div>
+        <div class="dwide">
+          <div class="panel">
+            <h4>Money in vs out <span style="font-weight:600;color:var(--muted);font-size:11px">Last 6 months</span></h4>
+            <div class="chartbars">
+              <div class="cb"><div class="st" style="height:55%"></div><div class="st c" style="height:34%"></div><small>Jan</small></div>
+              <div class="cb"><div class="st" style="height:64%"></div><div class="st c" style="height:40%"></div><small>Feb</small></div>
+              <div class="cb"><div class="st" style="height:58%"></div><div class="st c" style="height:38%"></div><small>Mar</small></div>
+              <div class="cb"><div class="st" style="height:74%"></div><div class="st c" style="height:42%"></div><small>Apr</small></div>
+              <div class="cb"><div class="st" style="height:80%"></div><div class="st c" style="height:47%"></div><small>May</small></div>
+              <div class="cb"><div class="st" style="height:92%"></div><div class="st c" style="height:50%"></div><small>Jun</small></div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:8px"><span style="color:var(--emerald);font-weight:700">■</span> Money in &nbsp; <span style="color:var(--coral);font-weight:700">■</span> Money out</div>
+          </div>
+          <div class="panel">
+            <h4>Tax position</h4>
+            <div style="font-size:12px;color:var(--muted);line-height:2">
+              <div style="display:flex;justify-content:space-between"><span>VAT due (this period)</span><b style="color:var(--ink)">₦412,000</b></div>
+              <div style="display:flex;justify-content:space-between"><span>Next filing</span><b style="color:var(--coral)">21 Jul 2026</b></div>
+              <div style="display:flex;justify-content:space-between"><span>CIT status</span><b style="color:var(--emerald)">Exempt — small co.</b></div>
+              <div style="display:flex;justify-content:space-between"><span>e-Invoices cleared</span><b style="color:var(--ink)">128 / 128</b></div>
+            </div>
+            <div style="margin-top:12px;background:#DBF3EC;color:var(--deep);border-radius:10px;padding:10px;font-size:11px">Turnover ₦58.2m of ₦100m exemption limit — you remain CIT-exempt under the Nigeria Tax Act 2025.</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <h4>Recent ledger entries <span style="font-weight:600;color:var(--emerald);font-size:11px">Double-entry · auto-posted</span></h4>
+          <table class="ledger">
+            <tr><th>Date</th><th>Description</th><th>Account</th><th>Category</th><th style="text-align:right">Amount</th></tr>
+            <tr><td>09 Jun</td><td>Invoice #1042 — Dangote Cement</td><td>Accounts Receivable</td><td><span class="tag auto">Sales · auto</span></td><td class="r" style="color:var(--emerald)">+₦1,250,000</td></tr>
+            <tr><td>08 Jun</td><td>Diesel — Total filling station</td><td>Vehicle &amp; Fuel</td><td><span class="tag auto">Expense · auto</span></td><td class="r">−₦184,500</td></tr>
+            <tr><td>07 Jun</td><td>Salaries — June payroll run</td><td>Staff Costs</td><td><span class="tag">Payroll</span></td><td class="r">−₦2,140,000</td></tr>
+            <tr><td>06 Jun</td><td>VAT set-aside transfer</td><td>Tax Vault</td><td><span class="tag auto">Tax · auto</span></td><td class="r">−₦93,750</td></tr>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="loopnote" style="margin-top:22px"><b>One ledger, two surfaces.</b> Every entry shown here was generated automatically by the mobile app’s banking activity. The accountant simply reviews and exports — the books are already done.</div>
+</div></section>
+
+<!-- ============ FLOWS ============ -->
+<section class="section" id="flows"><div class="wrap">
+  <div class="section-head">
+    <h2>Key workflows</h2>
+    <p>How navigation stays simple even though four products live inside. Each flow is short, mostly automatic, and ends with the user in control.</p>
+  </div>
+
+  <div class="flow">
+    <h3><span class="num">1</span> Onboarding — from download to first transfer in minutes</h3>
+    <p class="desc">No paperwork. Identity is verified once with BVN/NIN; the business account is created instantly.</p>
+    <div class="steprow">
+      <div class="step"><div class="si">1</div><h5>Download &amp; welcome</h5><p>Pick language (English / Pidgin). See the promise: one app for money, books &amp; tax.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">2</div><h5>Verify (BVN/NIN)</h5><p>Enter BVN or NIN, confirm with OTP + selfie. Tiered KYC under CBN rules.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">3</div><h5>Business profile</h5><p>Business name, type, TIN/VAT status (or skip — we help you register later).</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">4</div><h5>Account ready</h5><p>NIBSS account number issued. Fund it, share it, start transacting.</p></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <h3><span class="num">2</span> The magic loop — get paid, and the books &amp; tax do themselves</h3>
+    <p class="desc">This is the core value of TwinnyDuo. A single banking action ripples through bookkeeping, accounting and tax with no extra work.</p>
+    <div class="steprow">
+      <div class="step"><div class="si">1</div><h5>Money lands</h5><p>A customer pays your account by transfer, card or payment link.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">2</div><h5>Auto-categorised</h5><p>It’s tagged “Sales” and matched to the right customer &amp; invoice — instantly.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">3</div><h5>Ledger posts</h5><p>A correct double-entry is written; P&amp;L and Balance Sheet update live.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">4</div><h5>Tax set aside</h5><p>VAT is computed and moved to the Tax Vault automatically.</p></div>
+    </div>
+    <div class="loopnote"><b>The user did one thing — got paid.</b> Bookkeeping, accounting and tax all happened on their own. They’re only asked to confirm the rare transaction the app isn’t sure about.</div>
+  </div>
+
+  <div class="flow">
+    <h3><span class="num">3</span> Create a compliant e-invoice</h3>
+    <p class="desc">Win corporate contracts with invoices that clear the national FIRSMBS platform in real time.</p>
+    <div class="steprow">
+      <div class="step"><div class="si">1</div><h5>New invoice</h5><p>Pick a customer, add items. VAT is applied automatically at 7.5%.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">2</div><h5>Cleared in real time</h5><p>Invoice is validated against FIRSMBS / Merchant-Buyer Solution — compliant by default.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">3</div><h5>Sent &amp; tracked</h5><p>Delivered with a pay link; status moves to Sent → Viewed → Paid.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">4</div><h5>Auto-reconciled</h5><p>When payment arrives it matches the invoice and closes the loop.</p></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <h3><span class="num">4</span> File your tax — in one tap</h3>
+    <p class="desc">Because the ledger is always current, returns are pre-filled. No year-end scramble.</p>
+    <div class="steprow">
+      <div class="step"><div class="si">1</div><h5>Reminder</h5><p>Duo nudges you before the deadline with the exact amount due.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">2</div><h5>Review pre-filled return</h5><p>VAT / PAYE figures are already computed from your real transactions.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">3</div><h5>Pay from Tax Vault</h5><p>The money is already set aside — confirm to pay.</p></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="si">4</div><h5>Filed &amp; receipted</h5><p>Submitted to the Nigeria Revenue Service; receipt stored for your records.</p></div>
+    </div>
+    <div class="loopnote"><b>Exemption guardian:</b> if your turnover stays under ₦100m, TwinnyDuo confirms you’re exempt from Companies Income Tax and files only what you actually owe.</div>
+  </div>
+</div></section>
+
+<!-- ============ NAV MAP ============ -->
+<section class="section" id="navmap"><div class="wrap">
+  <div class="section-head">
+    <h2>Navigation map — five tabs, infinite depth</h2>
+    <p>The entire app is reachable from five bottom-tab destinations plus the Duo co-pilot. Complexity lives <i>inside</i> each tab through progressive disclosure — never on the surface.</p>
+  </div>
+  <div class="navmap">
+    <div class="tabs5">
+      <div class="tabnode"><div class="ic">⌂</div><h5>Home</h5><p>Your money at a glance</p>
+        <ul class="sublist"><li>Balance &amp; accounts</li><li>Profit today</li><li>Recent activity</li><li>Insights &amp; nudges</li></ul></div>
+      <div class="tabnode"><div class="ic">⇄</div><h5>Money</h5><p>Move &amp; collect</p>
+        <ul class="sublist"><li>Send / request</li><li>Cards &amp; pockets</li><li>Collect / pay links</li><li>Bills &amp; payroll</li></ul></div>
+      <div class="tabnode coral"><div class="ic">＋</div><h5>Duo</h5><p>AI co-pilot</p>
+        <ul class="sublist"><li>Ask anything</li><li>New invoice</li><li>Scan receipt</li><li>Quick actions</li></ul></div>
+      <div class="tabnode"><div class="ic">▤</div><h5>Books</h5><p>Records &amp; reports</p>
+        <ul class="sublist"><li>Transactions</li><li>Customers &amp; suppliers</li><li>P&amp;L · Balance Sheet</li><li>Invoices</li></ul></div>
+      <div class="tabnode"><div class="ic">◆</div><h5>Tax</h5><p>Stay compliant</p>
+        <ul class="sublist"><li>Tax position</li><li>Filing calendar</li><li>VAT &amp; CIT status</li><li>Audit-ready pack</li></ul></div>
+    </div>
+    <div class="loopnote" style="margin-top:18px"><b>Why this works:</b> a market trader lives almost entirely on <b>Home</b> + <b>Money</b>. A growing SME also uses <b>Books</b> + <b>Tax</b>. The bottom bar never changes, so no one ever feels lost — the app simply reveals more <i>inside</i> the tabs they already know.</div>
+  </div>
+</div></section>
+
+<div class="footer">
+  <b class="em">Twinny</b><span class="co">Duo</span> &nbsp;—&nbsp; UI/UX Mockups &amp; Workflows · v1.0 · June 2026 &nbsp;|&nbsp; Inter typeface · Emerald, Coral, Ink &amp; Cream brand palette
+</div>
+
+<script>
+// ----- tab switching -----
+document.querySelectorAll('.nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+    document.getElementById(b.dataset.t).classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+// ----- icons -----
+const I={
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E9C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  collect:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E9C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+  invoice:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E9C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+  vault:'<svg viewBox="0 0 24 24" fill="none" stroke="#0E9C82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="9" x2="12" y2="6"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+  books:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  tax:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'
+};
+function bnav(active){
+  const items=[['home','Home',I.home],['money','Money',I.money],['__fab','',''],['books','Books',I.books],['tax','Tax',I.tax]];
+  return '<div class="bnav">'+items.map(it=>{
+    if(it[0]==='__fab') return '<div class="fab">＋<small>Duo</small></div>';
+    return '<div class="bi '+(it[0]===active?'on':'')+'">'+it[2]+'<span>'+it[1]+'</span></div>';
+  }).join('')+'</div>';
+}
+function phone(label,sub,body,cls){
+  return '<div class="screen-card"><div class="scr-label">'+label+'</div><div class="scr-sub">'+sub+'</div>'+
+    '<div class="phone"><div class="notch"></div><div class="app '+(cls||'')+'">'+
+    '<div class="statusbar"><span>9:41</span><span class="r">●●● ▮ 100%</span></div>'+body+'</div></div></div>';
+}
+
+// ---- screen bodies ----
+const homeBody=
+ '<div class="appbody scroll">'+
+ '<div class="ah"><div class="ah-row"><div><div class="greet">Good morning</div><div class="gname">Tunde Logistics</div></div><div class="avatar">TL</div></div></div>'+
+ '<div class="balcard"><div class="lbl">◐ Total balance</div><div class="amt">₦8,420,500</div><div class="acct">TwinnyDuo · 90&nbsp;1234&nbsp;5678 · NDIC insured</div>'+
+ '<div class="mini"><div><div class="t">Money in (Jun)</div><div class="v up">▲ ₦6.1m</div></div><div><div class="t">Money out</div><div class="v down">▼ ₦4.2m</div></div><div><div class="t">Profit</div><div class="v">₦1.9m</div></div></div></div>'+
+ '<div class="quick">'+
+ '<div class="qa"><div class="ic">'+I.send+'</div>Send</div>'+
+ '<div class="qa"><div class="ic">'+I.collect+'</div>Collect</div>'+
+ '<div class="qa"><div class="ic">'+I.invoice+'</div>Invoice</div>'+
+ '<div class="qa"><div class="ic">'+I.vault+'</div>Tax Vault</div></div>'+
+ '<div class="sectitle">Recent activity <a>See all</a></div>'+
+ txn('in','Dangote Cement','Sales',true,'+₦1,250,000')+
+ txn('out','Total — diesel','Vehicle &amp; Fuel',true,'−₦184,500')+
+ txn('in','MTN Ltd','Sales',true,'+₦640,000')+
+ txn('out','June payroll','Staff Costs',false,'−₦2,140,000')+
+ '</div>'+bnav('home');
+
+function txn(dir,name,cat,auto,amt){
+  return '<div class="txn"><div class="ti '+dir+'">'+(dir==='in'?'↘':'↗')+'</div>'+
+  '<div class="tt"><div class="n">'+name+'</div><div class="c"><span class="tag '+(auto?'auto':'')+'">'+cat+(auto?' · auto':'')+'</span></div></div>'+
+  '<div class="amtv '+dir+'">'+amt+'</div></div>';
+}
+
+const onbBody=
+ '<div class="appbody"><div class="onb">'+
+ '<div style="width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#0E9C82,#0B5C4E);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">OD</div>'+
+ '<div class="big">Let’s verify it’s you</div>'+
+ '<div class="sub">One-time check with your BVN or NIN. Your business account is created the moment you’re verified.</div>'+
+ '<div class="field"><span>Verify with</span><b>BVN ▾</b></div>'+
+ '<div class="field"><span>BVN</span><b>•••• •••• 4821</b></div>'+
+ '<div class="field"><span>OTP sent to</span><b>0803••••91</b></div>'+
+ '<div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>'+
+ '<div style="flex:1"></div><div class="btn">Verify &amp; continue</div>'+
+ '<div style="text-align:center;font-size:10px;color:var(--muted);margin-top:8px">🔒 Bank-grade security · NDPA compliant</div>'+
+ '</div></div>';
+
+const taxBody=
+ '<div class="appbody scroll">'+
+ '<div class="ah"><div class="gname" style="font-size:18px">Tax Centre</div><div class="greet">Everything compliant, automatically</div></div>'+
+ '<div class="kpi-row"><div class="kpi"><div class="t">VAT due (period)</div><div class="v co">₦412k</div></div><div class="kpi"><div class="t">In Tax Vault</div><div class="v em">₦412k</div></div></div>'+
+ '<div class="card"><h4>Companies Income Tax</h4><span class="pill-status ok">● Exempt — small company</span>'+
+ '<div style="font-size:11px;color:var(--muted);margin-top:9px">Turnover ₦58.2m of ₦100m limit</div><div class="bar"><i style="width:58%"></i></div>'+
+ '<div style="font-size:10.5px;color:var(--muted);margin-top:7px">Under the Nigeria Tax Act 2025, you owe ₦0 CIT while below ₦100m turnover &amp; ₦250m assets.</div></div>'+
+ '<div class="card"><h4>Filing calendar</h4>'+
+ '<div class="txn" style="padding:7px 0"><div class="ti out" style="background:#FFE6DE;color:#B23A1C">!</div><div class="tt"><div class="n">VAT return — June</div><div class="c">Due 21 Jul 2026</div></div><div class="amtv">Ready</div></div>'+
+ '<div class="txn" style="padding:7px 0"><div class="ti in">✓</div><div class="tt"><div class="n">PAYE — May</div><div class="c">Filed 09 Jun</div></div><div class="amtv in">Done</div></div></div>'+
+ '<div class="card"><h4>e-Invoicing (FIRSMBS)</h4><span class="pill-status ok">● 128 / 128 cleared</span><div style="font-size:10.5px;color:var(--muted);margin-top:8px">Every invoice validated in real time against the national platform.</div></div>'+
+ '<div class="btn coral">Review &amp; file VAT — 1 tap</div>'+
+ '<div style="height:14px"></div></div>'+bnav('tax');
+
+const booksBody=
+ '<div class="appbody scroll">'+
+ '<div class="ah"><div class="gname" style="font-size:18px">Books</div><div class="greet">Updated automatically as money moves</div></div>'+
+ '<div class="card" style="text-align:center"><h4 style="text-align:left">This month at a glance</h4>'+
+ '<div class="donut"><div class="mid"><b>₦1.9m</b><small>profit</small></div></div>'+
+ '<div class="lgd" style="flex-direction:row;justify-content:center;gap:16px;margin-top:4px"><span><i style="background:#0E9C82"></i>Costs 62%</span><span><i style="background:#FF6A45"></i>Tax 22%</span><span><i style="background:#CBD8D2"></i>Profit</span></div></div>'+
+ '<div class="kpi-row"><div class="kpi"><div class="t">Owed to you</div><div class="v co">₦3.1m</div></div><div class="kpi"><div class="t">You owe</div><div class="v ink">₦0.9m</div></div></div>'+
+ '<div class="sectitle">Reports <a>Export PDF</a></div>'+
+ '<div class="card" style="margin-top:4px"><div class="txn" style="padding:6px 0"><div class="ti in">▦</div><div class="tt"><div class="n">Profit &amp; Loss</div><div class="c">Always current</div></div><div class="amtv in">View</div></div>'+
+ '<div class="txn" style="padding:6px 0"><div class="ti in">▤</div><div class="tt"><div class="n">Balance Sheet</div><div class="c">As at today</div></div><div class="amtv in">View</div></div>'+
+ '<div class="txn" style="padding:6px 0"><div class="ti in">◷</div><div class="tt"><div class="n">Cash Flow</div><div class="c">Live</div></div><div class="amtv in">View</div></div></div>'+
+ '<div style="height:14px"></div></div>'+bnav('books');
+
+const duoBody=
+ '<div class="appbody" style="display:flex;flex-direction:column">'+
+ '<div class="duohead"><div class="da"><span style="color:#fff;font-weight:800;font-size:13px">D</span></div><div><div style="font-weight:700;font-size:14px">Duo</div><div style="font-size:10px;color:var(--muted)">Your financial co-pilot</div></div></div>'+
+ '<div style="flex:1;overflow:auto;padding:6px 2px;background:var(--cream)">'+
+ '<div class="chatline me"><div class="bub">How much tax will I owe this quarter?</div></div>'+
+ '<div class="chatline"><div class="bub">Based on your real sales, your VAT for this quarter is about <b>₦1.2m</b> — and it’s already set aside in your Tax Vault. You stay <b>CIT-exempt</b> as a small company. Want me to schedule the filing?</div></div>'+
+ '<div class="chatline me"><div class="bub">Can I afford to hire one more driver?</div></div>'+
+ '<div class="chatline"><div class="bub">Your average monthly profit is ₦1.9m and your runway is healthy. A driver at ₦180k/mo would still leave you cash-positive. I can model it in your forecast.</div></div>'+
+ '</div>'+
+ '<div class="inputbar"><div class="f">Ask Duo anything…</div><div class="sendb">↑</div></div>'+
+ '</div>';
+
+const invoiceBody=
+ '<div class="appbody scroll">'+
+ '<div class="ah"><div class="gname" style="font-size:18px">New invoice</div><div class="greet">Compliant the moment you send</div></div>'+
+ '<div class="card"><div class="field" style="margin-top:0"><span>Customer</span><b>Dangote Cement ▾</b></div>'+
+ '<div class="field"><span>Item — Haulage (20 trips)</span><b>₦1,250,000</b></div>'+
+ '<div class="field"><span>VAT @ 7.5%</span><b>₦93,750</b></div>'+
+ '<div class="field" style="border-color:var(--emerald)"><span style="color:var(--emerald);font-weight:700">Total</span><b style="color:var(--emerald)">₦1,343,750</b></div></div>'+
+ '<div class="card" style="background:#DBF3EC"><div style="display:flex;align-items:center;gap:9px"><span class="pill-status ok">● FIRSMBS</span><span style="font-size:11px;color:var(--deep)">Will clear in real time on send — compliant by default.</span></div></div>'+
+ '<div class="btn coral">Send invoice + pay link</div>'+
+ '<div class="btn ghost">Save as draft</div>'+
+ '<div style="height:14px"></div></div>'+bnav('books');
+
+// render
+const reviewBody=
+ '<div class="appbody scroll">'+
+ '<div class="ah"><div class="gname" style="font-size:18px">Review postings</div><div class="greet">A few entries need your okay — the rest posted on their own</div></div>'+
+ '<div class="card" style="background:#FFF7E6;border:1px solid #FCE7B8;padding:11px 14px;font-size:11.5px;color:#8A6D1F;display:flex;align-items:center;gap:8px"><b style="color:#8A6D1F">● 3 of 142</b> entries this week need a quick review</div>'+
+ '<div class="card"><div class="txn" style="padding:0 0 8px"><div class="ti out">↗</div><div class="tt"><div class="n">POS — Shoprite</div><div class="c">Today · ₦46,200</div></div></div>'+
+   '<div style="font-size:11px;color:var(--muted)">Duo suggests <b style="color:var(--ink)">Inventory · Stock</b> <span class="tag" style="background:#FFF0E9;color:#B23A1C">82% sure</span></div>'+
+   '<div style="display:flex;gap:8px;margin-top:11px"><div class="btn" style="margin:0;flex:1;padding:9px">Approve</div><div class="btn ghost" style="margin:0;flex:1;padding:9px">Explain</div></div></div>'+
+ '<div class="card"><div class="txn" style="padding:0 0 8px"><div class="ti out">↗</div><div class="tt"><div class="n">Transfer — A. Bello</div><div class="c">Yesterday · ₦120,000</div></div></div>'+
+   '<div style="font-size:11px;color:var(--muted);margin-bottom:9px">What was this for?</div>'+
+   '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">Supplier</span><span class="tag auto">Salary</span><span class="tag">Owner draw</span><span class="tag">Refund</span></div>'+
+   '<div class="field" style="margin-top:10px;border-color:var(--emerald)"><span>Add a note (optional)</span><b style="color:var(--emerald)">Save</b></div></div>'+
+ '<div class="card"><div class="txn" style="padding:0 0 8px"><div class="ti in">↘</div><div class="tt"><div class="n">Inflow — Paystack</div><div class="c">12 Jun · ₦310,000</div></div></div>'+
+   '<div style="font-size:11px;color:var(--muted)">Duo suggests <b style="color:var(--ink)">Sales income</b> <span class="tag auto">94% sure</span></div>'+
+   '<div style="display:flex;gap:8px;margin-top:11px"><div class="btn" style="margin:0;flex:1;padding:9px">Approve</div><div class="btn ghost" style="margin:0;flex:1;padding:9px">Explain</div></div></div>'+
+ '<div class="loopnote" style="margin:10px 16px 14px">Approve once and Duo remembers — next time it posts on its own.</div>'+
+ '</div>'+bnav('books');
+
+const screens=[
+ phone('1 · Onboarding','Verify once with BVN/NIN — account created instantly.',onbBody),
+ phone('2 · Home','The only screen most users need. Balance, profit, activity.',homeBody),
+ phone('3 · Books (auto)','Records keep themselves; statements always current.',booksBody),
+ phone('4 · Review postings','Approve or explain the few entries Duo is unsure about.',reviewBody),
+ phone('5 · New e-invoice','VAT applied &amp; FIRSMBS-cleared automatically.',invoiceBody),
+ phone('6 · Tax Centre','VAT, CIT exemption &amp; one-tap filing in plain language.',taxBody),
+ phone('7 · Duo co-pilot','Ask anything in plain English or Pidgin.',duoBody),
+];
+document.getElementById('screens').innerHTML=screens.join('');
+
+// little brand mark in top bar
+document.querySelector('.logo .mk').innerHTML='<svg width="30" height="30" viewBox="0 0 300 300"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9C82"/><stop offset="1" stop-color="#0B5C4E"/></linearGradient></defs><rect width="300" height="300" rx="70" fill="url(#lg)"/><circle cx="118" cy="150" r="46" fill="none" stroke="#fff" stroke-width="22"/><circle cx="182" cy="150" r="46" fill="none" stroke="#FF6A45" stroke-width="22"/><path d="M140 110 A46 46 0 0 1 140 190" fill="none" stroke="#fff" stroke-width="22"/></svg>';
+</script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building TwinnyDuo — Roadmap to a National Microfinance Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0E9C82; --deep:#0B5C4E; --ink:#06231E; --coral:#FF6A45;
+    --cream:#F4F6F2; --paper:#FFFFFF; --grey:#5B6B66; --line:#DCE4E0;
+    --rail:linear-gradient(180deg,var(--emerald),var(--coral));
+    --maxw:760px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  body{
+    margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--ink);
+    background:var(--cream); line-height:1.62; -webkit-font-smoothing:antialiased;
+    font-size:17px;
+  }
+  a{color:var(--deep);}
+  /* ---------- layout ---------- */
+  .shell{display:grid; grid-template-columns:300px 1fr; max-width:1240px; margin:0 auto; background:var(--paper);}
+  .side{
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    background:var(--ink); color:#cfe0da; padding:34px 26px;
+  }
+  .main{padding:0; min-width:0;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 44px;}
+  /* ---------- brand mark ---------- */
+  .mark{display:flex; align-items:center; gap:12px; margin-bottom:30px;}
+  .wordmark{font-weight:800; font-size:25px; letter-spacing:-.02em; line-height:1;}
+  .wordmark .duo{font-weight:300; color:var(--coral);}
+  .wordmark .twn{color:#fff;}
+  .side .wordmark .twn{color:#fff;}
+  /* ---------- side nav ---------- */
+  .navlabel{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#6f8a82; margin:26px 0 12px;}
+  .nav a{
+    display:flex; gap:12px; align-items:baseline; text-decoration:none; color:#bfd3cc;
+    padding:7px 0; font-size:14.5px; border-bottom:1px solid rgba(255,255,255,.05);
+    transition:color .15s;
+  }
+  .nav a:hover,.nav a:focus{color:#fff;}
+  .nav a .n{color:var(--coral); font-weight:700; font-size:12px; min-width:22px; font-variant-numeric:tabular-nums;}
+  .side .foot{margin-top:30px; font-size:11.5px; color:#5f7a72; line-height:1.5;}
+  /* ---------- hero ---------- */
+  .hero{padding:70px 44px 54px; max-width:var(--maxw); margin:0 auto;}
+  .eyebrow{font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--emerald); font-weight:600;}
+  .hero h1{font-size:54px; line-height:1.02; letter-spacing:-.03em; margin:18px 0 14px; font-weight:800; color:var(--ink);}
+  .hero .sub{font-size:22px; line-height:1.3; font-weight:700; color:var(--emerald); margin:0 0 22px; letter-spacing:-.01em;}
+  .hero .sub .c{color:var(--coral);}
+  .hero .lede{font-size:18px; color:var(--grey); max-width:60ch;}
+  .accent{height:5px; width:96px; background:var(--rail); border-radius:4px; margin:30px 0 0;}
+  .meta{display:flex; flex-wrap:wrap; gap:26px; margin-top:34px; font-size:13.5px;}
+  .meta b{display:block; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--grey); font-weight:600; margin-bottom:3px;}
+  .conf{margin-top:22px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--coral); font-weight:700;}
+  /* ---------- sections ---------- */
+  section{padding:52px 0 8px; border-top:1px solid var(--line);}
+  section:first-of-type{border-top:none;}
+  h2{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--coral); font-weight:700; margin:0 0 6px;}
+  h2 + .htitle{font-size:31px; line-height:1.12; letter-spacing:-.02em; margin:0 0 22px; font-weight:800; color:var(--ink);}
+  h3{font-size:19px; margin:30px 0 8px; color:var(--deep); font-weight:700; letter-spacing:-.01em;}
+  p{margin:0 0 16px;}
+  .lead{font-size:18.5px; color:#23433c;}
+  ul,ol{margin:0 0 18px; padding-left:0; list-style:none;}
+  li{position:relative; padding-left:26px; margin-bottom:9px;}
+  ul li::before{content:""; position:absolute; left:2px; top:.62em; width:8px; height:8px; border-radius:50%; background:var(--emerald);}
+  ol{counter-reset:oi;}
+  ol li{counter-increment:oi;}
+  ol li::before{content:counter(oi); position:absolute; left:0; top:.05em; color:var(--coral); font-weight:700; font-size:13px; font-variant-numeric:tabular-nums;}
+  .doc li::before{background:var(--coral);}
+  strong{font-weight:700; color:var(--deep);}
+  /* ---------- tables ---------- */
+  .tbl{width:100%; border-collapse:collapse; margin:10px 0 24px; font-size:14.5px; overflow:hidden; border-radius:10px; box-shadow:0 0 0 1px var(--line);}
+  .tbl th{background:var(--deep); color:#fff; text-align:left; padding:11px 14px; font-weight:600; font-size:13px; letter-spacing:.01em;}
+  .tbl td{padding:11px 14px; border-top:1px solid var(--line); vertical-align:top;}
+  .tbl tr:nth-child(even) td{background:var(--cream);}
+  .tbl td:first-child{font-weight:600; color:var(--deep); white-space:nowrap;}
+  .num{font-variant-numeric:tabular-nums; white-space:nowrap;}
+  /* ---------- callout ---------- */
+  .callout{background:var(--cream); border-left:5px solid var(--emerald); border-radius:0 10px 10px 0; padding:20px 24px; margin:22px 0;}
+  .callout .ct{font-weight:700; color:var(--deep); margin-bottom:8px; font-size:15.5px;}
+  .callout p{margin:0 0 8px; font-size:15.5px;}
+  .callout p:last-child{margin:0;}
+  /* ---------- capital chips ---------- */
+  .chips{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0 10px;}
+  .chip{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; text-align:center;}
+  .chip .lab{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--grey); font-weight:600;}
+  .chip .val{font-size:24px; font-weight:800; color:var(--emerald); margin-top:6px; letter-spacing:-.02em;}
+  .chip:last-child .val{color:var(--coral);}
+  /* ---------- stage rail (signature) ---------- */
+  .rail{position:relative; margin:26px 0 6px; padding-left:46px;}
+  .rail::before{content:""; position:absolute; left:15px; top:6px; bottom:18px; width:3px; background:var(--rail); border-radius:3px;}
+  .stage{position:relative; margin-bottom:30px;}
+  .stage .node{position:absolute; left:-46px; top:-2px; width:32px; height:32px; border-radius:50%;
+    background:var(--paper); border:3px solid var(--emerald); display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:12px; color:var(--deep); font-variant-numeric:tabular-nums; z-index:1;}
+  .stage:last-child .node{border-color:var(--coral); color:var(--coral);}
+  .stage .st{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--coral); font-weight:700;}
+  .stage h4{font-size:18px; margin:2px 0 6px; color:var(--ink); font-weight:700; letter-spacing:-.01em;}
+  .stage .dur{font-size:13px; color:var(--grey); margin-top:4px;}
+  .stage .dur b{color:var(--deep);}
+  /* ---------- footer ---------- */
+  .endnote{font-size:13.5px; color:var(--grey); font-style:italic; border-top:1px solid var(--line); padding:22px 0 0; margin-top:30px;}
+  footer.pg{padding:30px 44px 60px; max-width:var(--maxw); margin:0 auto; color:var(--grey); font-size:12.5px; letter-spacing:.04em;}
+  /* ---------- responsive ---------- */
+  @media(max-width:880px){
+    .shell{grid-template-columns:1fr;}
+    .side{position:static; height:auto; display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:18px 22px;}
+    .side .nav,.side .navlabel,.side .foot{display:none;}
+    .hero{padding:46px 26px 40px;} .wrap{padding:0 26px;} footer.pg{padding:30px 26px 60px;}
+    .hero h1{font-size:38px;} .chips{grid-template-columns:repeat(2,1fr);}
+    .tbl{font-size:13px;} .tbl th,.tbl td{padding:9px 10px;}
+  }
+  @media print{
+    .side{display:none;} .shell{grid-template-columns:1fr;}
+    body{background:#fff; font-size:11pt;} section{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="mark">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="15" cy="20" r="11" fill="none" stroke="#0E9C82" stroke-width="3.4"/>
+        <circle cx="25" cy="20" r="11" fill="none" stroke="#FF6A45" stroke-width="3.4"/>
+        <path d="M15 9 a11 11 0 0 1 0 22" fill="none" stroke="#0E9C82" stroke-width="3.4"/>
+      </svg>
+      <span class="wordmark"><span class="twn">Twinny</span><span class="duo">Duo</span></span>
+    </div>
+    <div class="navlabel">Contents</div>
+    <nav class="nav" aria-label="Document sections">
+      <a href="#s1"><span class="n">01</span><span>Executive Summary</span></a>
+      <a href="#s2"><span class="n">02</span><span>The Opportunity</span></a>
+      <a href="#s3"><span class="n">03</span><span>The TwinnyDuo Solution</span></a>
+      <a href="#s4"><span class="n">04</span><span>Regulatory Landscape</span></a>
+      <a href="#s5"><span class="n">05</span><span>The Build — Stages</span></a>
+      <a href="#s6"><span class="n">06</span><span>Capital &amp; Requirements Matrix</span></a>
+      <a href="#s7"><span class="n">07</span><span>Organic Growth Path</span></a>
+      <a href="#s8"><span class="n">08</span><span>Pillars &amp; Compliance</span></a>
+      <a href="#s9"><span class="n">09</span><span>Ongoing Obligations</span></a>
+      <a href="#s10"><span class="n">10</span><span>Timeline &amp; Cost</span></a>
+      <a href="#s11"><span class="n">11</span><span>Risks &amp; Mitigations</span></a>
+      <a href="#s12"><span class="n">12</span><span>Conclusion</span></a>
+      <a href="#sa"><span class="n">A</span><span>Document Checklist</span></a>
+    </nav>
+    <div class="foot">Version 1.0 · June 2026<br>Confidential — strategic planning document.</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="hero">
+      <div class="eyebrow">Strategic &amp; Regulatory Roadmap</div>
+      <h1>Building TwinnyDuo</h1>
+      <p class="sub">A roadmap to a <span class="c">fintech-backed National Microfinance Bank</span> in Nigeria</p>
+      <p class="lede">From a single licence to a fully digital, branchless bank serving Nigeria's MSMEs — every stage, every regulatory requirement, and the organic growth path from Unit / State to National.</p>
+      <div class="accent"></div>
+      <div class="meta">
+        <div><b>Prepared for</b>Founders, promoters &amp; investors</div>
+        <div><b>Version</b>1.0</div>
+        <div><b>Date</b>June 2026</div>
+      </div>
+      <div class="conf">Confidential — strategic planning document</div>
+    </header>
+
+    <!-- 1 -->
+    <section id="s1"><div class="wrap">
+      <h2>Section 01</h2><div class="htitle">Executive Summary</div>
+      <p class="lead">TwinnyDuo is conceived as a fully digital, branchless bank purpose-built for Nigeria's micro, small and medium enterprises (MSMEs). It bundles four jobs an MSME owner today juggles across disconnected tools into one mobile-first application: convenient banking, access to credit, automated bookkeeping, and automated tax compliance.</p>
+      <p>In Nigeria, the regulated vehicle that most naturally supports this proposition — deposit-taking, lending and savings for the mass market — is a <strong>Microfinance Bank (MFB)</strong> licensed by the Central Bank of Nigeria (CBN), operated on a modern fintech technology stack. This document sets out, in chronological order, every stage and regulatory requirement involved in building that business from a blank sheet to a licensed National MFB.</p>
+      <p>The roadmap is organised around three strategic decisions a founder must make early:</p>
+      <ol>
+        <li><strong>Entry tier</strong> — launch as a Tier 2 (rural) Unit MFB, a Tier 1 (urban) Unit MFB, a State MFB, or apply directly for a National licence. Each carries a different minimum capital, geographic reach and branch limit.</li>
+        <li><strong>Build versus partner</strong> — how much banking technology (core banking, switching, cards) to build in-house versus access through licensed partners early on.</li>
+        <li><strong>Growth path</strong> — capitalise straight to National scale, or grow organically by upgrading the licence as the deposit base, governance and balance sheet mature.</li>
+      </ol>
+      <div class="callout">
+        <div class="ct">The headline capital picture — CBN minimum paid-up capital</div>
+        <div class="chips">
+          <div class="chip"><div class="lab">Tier 2 · Rural</div><div class="val">₦50m</div></div>
+          <div class="chip"><div class="lab">Tier 1 · Urban</div><div class="val">₦200m</div></div>
+          <div class="chip"><div class="lab">State</div><div class="val">₦1bn</div></div>
+          <div class="chip"><div class="lab">National</div><div class="val">₦5bn</div></div>
+        </div>
+      </div>
+      <p>These figures, the licensing steps and the supporting framework are detailed below. A consolidated comparison appears in Section 6 and the organic upgrade path in Section 7.</p>
+    </div></section>
+
+    <!-- 2 -->
+    <section id="s2"><div class="wrap">
+      <h2>Section 02</h2><div class="htitle">The Opportunity: Nigeria's MSME Financial Gap</div>
+      <p class="lead">MSMEs are the backbone of the Nigerian economy, yet they remain structurally under-served by the formal financial system. TwinnyDuo targets four specific, well-documented pain points.</p>
+      <h3>The four challenges</h3>
+      <ol>
+        <li><strong>Access to banking with convenience.</strong> Physical branches, queues, paperwork and weekday-only service are incompatible with how a market trader, artisan or small retailer actually works.</li>
+        <li><strong>Access to loan facilities and support.</strong> Thin or non-existent credit files, lack of collateral and manual underwriting shut most MSMEs out of formal lending.</li>
+        <li><strong>Proper bookkeeping and accounting.</strong> Cash-based, informal record-keeping makes the business invisible to lenders and to its own owner — and unprepared for tax.</li>
+        <li><strong>Automated tax compliance.</strong> Tax obligations are opaque, manual and intimidating, pushing businesses to stay informal and outside the protection of the formal economy.</li>
+      </ol>
+      <p>Critically, these problems interlock. A business that banks digitally generates transaction data; that data builds a credit profile; the same ledger feeds bookkeeping; and clean books make tax compliance automatic. A single platform that closes the loop creates compounding value and a defensible moat — the TwinnyDuo thesis.</p>
+    </div></section>
+
+    <!-- 3 -->
+    <section id="s3"><div class="wrap">
+      <h2>Section 03</h2><div class="htitle">The TwinnyDuo Solution</div>
+      <p class="lead">TwinnyDuo is an all-in-one banking and business application — a fully digital, branchless bank. The MSME owner downloads one app and receives a regulated deposit account, a credit relationship, an automated ledger and a tax engine that work together.</p>
+      <h3>The four product pillars</h3>
+      <ul>
+        <li><strong>Banking with convenience</strong> — instant onboarding (BVN/NIN-based eKYC), a deposit account, transfers, bill payments, cards and POS/agent access, available 24/7 from a phone.</li>
+        <li><strong>Lending &amp; support</strong> — working-capital and term loans underwritten on transaction and ledger data, plus advisory and business-support content.</li>
+        <li><strong>Bookkeeping &amp; accounting</strong> — automatic categorisation of inflows/outflows, invoicing, simple financial statements and a real-time view of business health.</li>
+        <li><strong>Automated tax compliance</strong> — computation of applicable taxes from the ledger, reminders and FIRS integration (TIN, e-invoicing/filing) so compliance is a by-product of normal use.</li>
+      </ul>
+      <p>The branchless model keeps the cost-to-serve low enough to profitably bank micro-customers at scale, while the regulated MFB core provides the deposit-taking and lending authority the proposition requires.</p>
+    </div></section>
+
+    <!-- 4 -->
+    <section id="s4"><div class="wrap">
+      <h2>Section 04</h2><div class="htitle">The Regulatory Landscape</div>
+      <p class="lead">The Central Bank of Nigeria (CBN) is the primary regulator, deriving its authority from the Banks and Other Financial Institutions Act 2020 (BOFIA) and the CBN Act 2007. A digital MFB, however, touches a wider ecosystem of regulators — each must be planned for from day one.</p>
+      <h3>4.1 &nbsp;The regulatory ecosystem</h3>
+      <table class="tbl">
+        <thead><tr><th>Regulator</th><th>Role for TwinnyDuo</th><th>In practice</th></tr></thead>
+        <tbody>
+          <tr><td>CBN</td><td>Licenses &amp; supervises the MFB; sets capital, prudential &amp; conduct rules.</td><td>Primary licence (AIP → final), ongoing returns, examinations.</td></tr>
+          <tr><td>NDIC</td><td>Insures customer deposits (NDIC Act 2023).</td><td>Mandatory deposit-insurance enrolment &amp; premiums.</td></tr>
+          <tr><td>CAC</td><td>Company incorporation under CAMA 2020.</td><td>Register the MFB; "(MFB) Ltd." must appear in the name.</td></tr>
+          <tr><td>NDPC</td><td>Data protection under the NDPA 2023.</td><td>Register, appoint a DPO, file annual data-audit returns.</td></tr>
+          <tr><td>FIRS</td><td>Federal tax authority.</td><td>Powers the automated-tax pillar (TIN, e-invoicing, filing).</td></tr>
+          <tr><td>NITDA</td><td>Technology standards &amp; systems.</td><td>Standards for software, hosting &amp; information systems.</td></tr>
+          <tr><td>FCCPC</td><td>Competition &amp; consumer protection.</td><td>Fair lending, transparent pricing, complaints handling.</td></tr>
+          <tr><td>NFIU</td><td>Financial intelligence / AML-CFT.</td><td>Suspicious- and currency-transaction reporting.</td></tr>
+          <tr><td>SEC</td><td>Capital-market activities (if applicable).</td><td>Only if investment products are later offered.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>No standalone "digital bank" licence exists in Nigeria.</strong> Digital-first players operate on an underlying CBN licence — most commonly an MFB licence (deposit-taking + lending) or a Payment Service Bank / Mobile Money / Payment Service Provider licence (payments-led). Because TwinnyDuo must take deposits and lend, the MFB route is the correct regulated core.</p>
+      <h3>4.2 &nbsp;The four MFB categories</h3>
+      <p>The CBN licenses MFBs in four categories defined by geographic spread. The differences drive the entire build plan:</p>
+      <table class="tbl">
+        <thead><tr><th>Category</th><th>Where it may operate</th><th>Min. capital</th></tr></thead>
+        <tbody>
+          <tr><td>Tier 2 Unit</td><td>Rural, unbanked or under-banked areas only; head office + 1 branch in the same LGA.</td><td class="num">₦50,000,000</td></tr>
+          <tr><td>Tier 1 Unit</td><td>Urban / high-density banked areas; up to 4 branches across 5 contiguous LGAs (CBN approval).</td><td class="num">₦200,000,000</td></tr>
+          <tr><td>State</td><td>A single State or the FCT; multiple branches (max 10 at launch), CBN approval per branch.</td><td class="num">₦1,000,000,000</td></tr>
+          <tr><td>National</td><td>Multiple States including the FCT; multiple branches (max 10 at launch).</td><td class="num">₦5,000,000,000</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <div class="ct">Why this matters for a branchless bank</div>
+        <p>Branch limits constrain physical footprint, not digital reach — but a Unit or State licence legally restricts the geography in which you may take deposits and lend.</p>
+        <p>To serve MSMEs nationwide from one app, the end-state must be a <strong>National MFB licence (₦5bn)</strong>. The question is whether to start there or grow into it (Section 7).</p>
+      </div>
+    </div></section>
+
+    <!-- 5 -->
+    <section id="s5"><div class="wrap">
+      <h2>Section 05</h2><div class="htitle">The Build — Chronological Stages</div>
+      <p class="lead">These stages run broadly in sequence, though technology and team-building proceed in parallel with the licensing track. Indicative durations assume a well-resourced, well-advised promoter group.</p>
+      <div class="rail">
+
+        <div class="stage"><div class="node">0</div>
+          <div class="st">Stage 0</div><h4>Vision, promoters &amp; pre-incorporation groundwork</h4>
+          <ul>
+            <li>Define the proposition, target segment and chosen entry tier.</li>
+            <li>Identify promoters / investors whose funds form the minimum capital — source of funds must be verifiable and satisfactory to the CBN.</li>
+            <li>Recruit board and key management able to pass the CBN "fit and proper" (Approved Persons) test.</li>
+            <li>Appoint advisers: banking/fintech lawyer, MFB consultant, auditors.</li>
+          </ul>
+          <div class="dur"><b>Typical duration:</b> 1–3 months.</div>
+        </div>
+
+        <div class="stage"><div class="node">1</div>
+          <div class="st">Stage 1</div><h4>Strategy, business plan, feasibility &amp; capital raise</h4>
+          <ul>
+            <li>Five-year financial projections, capital adequacy and break-even analysis.</li>
+            <li>Market &amp; competitive analysis, products, pricing and the digital operating model.</li>
+            <li>Technology architecture, information-security and risk-management frameworks.</li>
+            <li>Organisational structure, governance and AML/CFT/CPF policy framework.</li>
+            <li>Raise and ring-fence the minimum capital for the chosen tier; document each shareholder's contribution.</li>
+          </ul>
+          <div class="dur"><b>Typical duration:</b> 2–4 months (overlaps the capital raise).</div>
+        </div>
+
+        <div class="stage"><div class="node">2</div>
+          <div class="st">Stage 2 · Decision point</div><h4>Choose the entry licence tier</h4>
+          <p>Lock the entry category — it determines capital, geography and the documents you file. A digital-first venture aiming at nationwide MSME coverage typically chooses between a <strong>State MFB</strong> (prove the model in one State, e.g. Lagos) and a <strong>direct National application</strong>. See Sections 6–7.</p>
+        </div>
+
+        <div class="stage"><div class="node">3</div>
+          <div class="st">Stage 3</div><h4>Name reservation (CAC) &amp; pre-licensing presentation (CBN)</h4>
+          <ul>
+            <li>Reserve the name with the CAC — it must carry the "Microfinance Bank / (MFB) Ltd." descriptor.</li>
+            <li>Deliver a pre-licensing presentation to the CBN on the business case before filing.</li>
+          </ul>
+          <div class="dur"><b>Typical duration:</b> 2–4 weeks.</div>
+        </div>
+
+        <div class="stage"><div class="node">4</div>
+          <div class="st">Stage 4</div><h4>Application for Approval-in-Principle (AIP)</h4>
+          <p>File the formal AIP application, addressed to the Governor of the CBN, via the CBN licensing portal (LARP). It must include, among others:</p>
+          <ul class="doc">
+            <li>Non-refundable application fee (payable to the CBN).</li>
+            <li>Deposit of the full minimum capital with the CBN (refundable; may be placed in interest-yielding instruments pending decision).</li>
+            <li>Detailed feasibility study / business plan and five-year projections.</li>
+            <li>CVs and "fit and proper" questionnaires for proposed directors and key officers.</li>
+            <li>Shareholding structure and evidence of capital, with verifiable source of funds.</li>
+            <li>Draft Memorandum &amp; Articles of Association (MEMART).</li>
+            <li>Board resolutions / supporting documents for institutional investors.</li>
+            <li>Technology, risk-management, AML/CFT and information-security frameworks.</li>
+          </ul>
+          <p>The CBN conveys its decision within <strong>90 days</strong> of a complete application and arranges an appraisal interview before issuing the AIP. The AIP is a conditional approval — it permits incorporation but is not a licence to operate.</p>
+          <div class="dur"><b>Typical duration:</b> ≈3 months to decision.</div>
+        </div>
+
+        <div class="stage"><div class="node">5</div>
+          <div class="st">Stage 5</div><h4>Incorporate the MFB at the CAC (post-AIP)</h4>
+          <p>On receipt of the AIP, incorporate at the CAC. The entity must match the AIP exactly — same name, directors and shareholding; any deviation risks rejection. After the AIP, register with the National Association of Microfinance Banks (NAMB).</p>
+          <div class="dur"><b>Typical duration:</b> 2–4 weeks.</div>
+        </div>
+
+        <div class="stage"><div class="node">6</div>
+          <div class="st">Stage 6</div><h4>Application for the Final Licence</h4>
+          <p>Within <strong>six months</strong> of the AIP, apply to the Governor of the CBN for the final operating licence, enclosing:</p>
+          <ul class="doc">
+            <li>Evidence of payment of the non-refundable licensing fee.</li>
+            <li>Certified true copy (CTC) of the Certificate of Incorporation.</li>
+            <li>CTC of the MEMART and CAC status report (directors, shareholding).</li>
+            <li>Evidence of suitable, secured business premises and IT infrastructure.</li>
+            <li>Evidence the core-banking application and security systems are installed and tested.</li>
+            <li>Schedule of fully paid-up capital and opening shareholders' funds.</li>
+            <li>Completed organisational structure with key management appointed.</li>
+            <li>Board-approved operational, accounting, risk and internal-control manuals.</li>
+          </ul>
+          <div class="dur"><b>Filing window:</b> within 6 months of the AIP.</div>
+        </div>
+
+        <div class="stage"><div class="node">7</div>
+          <div class="st">Stage 7</div><h4>Pre-commencement inspection &amp; grant of licence</h4>
+          <p>Before authorising operations, the CBN inspects the premises and verifies systems, controls and capital. Where satisfied, it grants the final operating licence (possibly subject to conditions the MFB must then meet).</p>
+          <div class="dur"><b>Typical duration:</b> 4–8 weeks after a complete final-licence filing.</div>
+        </div>
+
+        <div class="stage"><div class="node">8</div>
+          <div class="st">Stage 8</div><h4>Pre-launch compliance set-up</h4>
+          <ul>
+            <li>Enrol with the NDIC for deposit insurance and pay premiums.</li>
+            <li>Register with the NDPC, appoint a Data Protection Officer, put NDPA controls in place.</li>
+            <li>Stand up the AML/CFT/CPF programme and NFIU reporting; integrate BVN/NIN verification.</li>
+            <li>Connect to payments rails (NIBSS, switches) directly or via a licensed partner.</li>
+            <li>Finalise customer terms, pricing disclosures and FCCPC-aligned complaints handling.</li>
+          </ul>
+        </div>
+
+        <div class="stage"><div class="node">9</div>
+          <div class="st">Stage 9</div><h4>Build the technology stack &amp; the four product pillars</h4>
+          <p>Runs in parallel from Stage 1 but must be production-ready by Stage 7–8: a regulated core-banking system; the customer mobile app; eKYC/onboarding; a payments and cards layer; a credit-decisioning engine fed by transaction data; the bookkeeping/ledger module; and the FIRS-integrated tax engine. Section 8 maps each pillar to its compliance obligations.</p>
+        </div>
+
+        <div class="stage"><div class="node">10</div>
+          <div class="st">Stage 10</div><h4>Launch, customer acquisition &amp; scale</h4>
+          <p>Go to market within the licensed geography. Track prudential ratios (capital adequacy, liquidity, portfolio-at-risk), file CBN/NDIC returns on schedule, and build the deposit base, loan book and governance maturity that justify the next licence tier.</p>
+        </div>
+
+        <div class="stage"><div class="node">11</div>
+          <div class="st">Stage 11</div><h4>Organic growth / upgrade to National</h4>
+          <p>As scale, capital and a clean supervisory record accumulate, apply to upgrade the licence tier — ultimately to National — to bank MSMEs across all States from the single TwinnyDuo app. Mechanics in Section 7.</p>
+        </div>
+
+      </div>
+    </div></section>
+
+    <!-- 6 -->
+    <section id="s6"><div class="wrap">
+      <h2>Section 06</h2><div class="htitle">Capital &amp; Requirements Matrix</div>
+      <p class="lead">A consolidated comparison of the four MFB categories across the dimensions that shape the build decision.</p>
+      <table class="tbl">
+        <thead><tr><th>Dimension</th><th>Tier 2 Unit</th><th>Tier 1 Unit</th><th>State</th><th>National</th></tr></thead>
+        <tbody>
+          <tr><td>Min. paid-up capital</td><td class="num">₦50m</td><td class="num">₦200m</td><td class="num">₦1bn</td><td class="num">₦5bn</td></tr>
+          <tr><td>Geography</td><td>Rural / unbanked only</td><td>Urban / high-density</td><td>One State or FCT</td><td>Multiple States + FCT</td></tr>
+          <tr><td>Branches</td><td>HO + 1 (same LGA)</td><td>Up to 4 / 5 LGAs</td><td>Multiple; max 10 launch</td><td>Multiple; max 10 launch</td></tr>
+          <tr><td>Branch approval</td><td>CBN approval</td><td>CBN approval</td><td>Per-branch CBN</td><td>Per-branch CBN</td></tr>
+          <tr><td>Deposit insurance</td><td>NDIC</td><td>NDIC</td><td>NDIC</td><td>NDIC</td></tr>
+          <tr><td>Best suited to</td><td>Community / rural pilot</td><td>Single-city pilot</td><td>Single-State proof</td><td>Nationwide digital bank</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <div class="ct">Fees &amp; deposits</div>
+        <p>The CBN charges a non-refundable application fee and a separate (non-refundable) licensing fee, and requires the full minimum capital to be deposited with the CBN at the AIP stage (refundable, with or without interest, on conclusion). Exact fee amounts are set by the CBN and are periodically revised — confirm against the current CBN schedule at the time of filing.</p>
+      </div>
+    </div></section>
+
+    <!-- 7 -->
+    <section id="s7"><div class="wrap">
+      <h2>Section 07</h2><div class="htitle">The Organic Growth Path</div>
+      <p class="lead">The CBN framework explicitly contemplates branch-by-branch and tier-by-tier expansion. A promoter need not start at National scale; the licence can grow with the business. There are two broad routes.</p>
+      <h3>Route A — Capitalise straight to National</h3>
+      <p>Raise ₦5bn and apply directly for a National MFB licence. Fastest to nationwide reach and the cleanest fit for a digital, branchless model — but it demands the largest upfront capital and the most mature governance from day one.</p>
+      <h3>Route B — Grow organically, then upgrade</h3>
+      <p>Start at a lower tier, prove the model and unit economics, accumulate capital and a clean supervisory record, then apply to upgrade. The natural ladder:</p>
+      <table class="tbl">
+        <thead><tr><th>Step</th><th>From → To</th><th>Headline requirement to move up</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Tier 2 (₦50m) → Tier 1 (₦200m)</td><td>Raise capital to ₦200m; re-categorise to urban authorisation; CBN approval.</td></tr>
+          <tr><td>2</td><td>Tier 1 (₦200m) → State (₦1bn)</td><td>Raise capital to ₦1bn; meet State-level governance, systems &amp; branch conditions; CBN approval.</td></tr>
+          <tr><td>3</td><td>State (₦1bn) → National (₦5bn)</td><td>Raise capital to ₦5bn; demonstrate track record, prudential compliance &amp; multi-State capacity; CBN approval.</td></tr>
+        </tbody>
+      </table>
+      <p>Upgrading is, in effect, a fresh capital injection plus a CBN application demonstrating that the institution satisfies the higher tier's capital, governance, systems and prudential requirements. A clean examination history and sound shareholders' funds (unimpaired by losses) materially ease each step.</p>
+      <div class="callout">
+        <div class="ct">Recommended path for TwinnyDuo</div>
+        <p>Given a nationwide, digital-first MSME ambition, the pragmatic choices are: (i) a <strong>direct National application</strong> if ₦5bn can be raised upfront; or (ii) a <strong>State MFB</strong> in a dense market (e.g. Lagos) to prove the digital model on a ₦1bn base, then upgrade to National.</p>
+        <p>Because the platform's reach is digital, a State licence still requires a National upgrade before lawfully banking customers in other States — so the State route is a proving ground, not a permanent destination.</p>
+      </div>
+    </div></section>
+
+    <!-- 8 -->
+    <section id="s8"><div class="wrap">
+      <h2>Section 08</h2><div class="htitle">Product Pillars Mapped to Compliance</div>
+      <p class="lead">Each pillar of the TwinnyDuo app carries distinct regulatory obligations that must be designed in, not bolted on.</p>
+      <table class="tbl">
+        <thead><tr><th>Pillar</th><th>Key regulatory obligations</th></tr></thead>
+        <tbody>
+          <tr><td>Banking with convenience</td><td>CBN deposit-taking rules; NDIC deposit insurance; BVN/NIN eKYC; AML/CFT/CPF &amp; NFIU reporting; NDPA data protection; NIBSS/payments-rail compliance.</td></tr>
+          <tr><td>Lending &amp; support</td><td>CBN MFB lending limits and prudential / single-obligor rules; responsible-lending &amp; transparent pricing (FCCPC); credit-bureau reporting; provisioning and portfolio-at-risk monitoring.</td></tr>
+          <tr><td>Bookkeeping &amp; accounting</td><td>Accurate record-keeping aligned to CBN reporting; data integrity &amp; retention under the NDPA; auditability of customer financial data.</td></tr>
+          <tr><td>Automated tax compliance</td><td>FIRS integration — TIN issuance, e-invoicing and filing; correct computation and remittance; alignment with the prevailing Finance / Tax Acts; secure handling of taxpayer data.</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <!-- 9 -->
+    <section id="s9"><div class="wrap">
+      <h2>Section 09</h2><div class="htitle">Ongoing Compliance &amp; Reporting Obligations</div>
+      <p class="lead">A licence is the beginning, not the end, of the regulatory relationship. From day one of operations the MFB must maintain:</p>
+      <ul>
+        <li>Minimum capital and prudential ratios — capital adequacy, liquidity and single-obligor limits, with shareholders' funds unimpaired by losses.</li>
+        <li>Periodic returns to the CBN and NDIC, plus readiness for routine and target examinations.</li>
+        <li>A live AML/CFT/CPF programme with NFIU suspicious- and currency-transaction reporting.</li>
+        <li>NDPA compliance — DPO, data-protection controls and annual data-audit filings with the NDPC.</li>
+        <li>Sound corporate governance under the CBN Code for MFBs (board composition, risk and audit committees).</li>
+        <li>Consumer protection, transparent pricing and complaints handling consistent with FCCPC and CBN conduct rules.</li>
+        <li>Tax compliance for the institution itself (FIRS), in addition to the customer-facing tax engine.</li>
+      </ul>
+    </div></section>
+
+    <!-- 10 -->
+    <section id="s10"><div class="wrap">
+      <h2>Section 10</h2><div class="htitle">Indicative Timeline &amp; Cost Summary</div>
+      <p class="lead">Indicative only; actual timing depends on application quality, CBN workload and capital readiness.</p>
+      <table class="tbl">
+        <thead><tr><th>Phase</th><th>Stages</th><th>Indicative time</th></tr></thead>
+        <tbody>
+          <tr><td>Foundation</td><td>Vision, promoters, business plan, capital raise (0–1)</td><td>3–6 months</td></tr>
+          <tr><td>AIP</td><td>Name reservation, pre-licensing presentation, AIP application &amp; interview (2–4)</td><td>≈4–5 months</td></tr>
+          <tr><td>Incorporation</td><td>CAC incorporation, NAMB registration (5)</td><td>3–6 weeks</td></tr>
+          <tr><td>Final licence</td><td>Final-licence application, inspection, grant (6–7)</td><td>3–5 months</td></tr>
+          <tr><td>Pre-launch</td><td>NDIC, NDPC, AML, rails, technology readiness (8–9)</td><td>Parallel; finalise pre-launch</td></tr>
+          <tr><td>Launch &amp; scale</td><td>Go-to-market, returns, growth (10)</td><td>Ongoing</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Capital is the dominant cost line</strong> (₦50m / ₦200m / ₦1bn / ₦5bn by tier), followed by technology build, premises, professional fees, CBN application/licensing fees and pre-launch working capital. Build a separate, detailed funding model around the chosen tier.</p>
+    </div></section>
+
+    <!-- 11 -->
+    <section id="s11"><div class="wrap">
+      <h2>Section 11</h2><div class="htitle">Key Risks &amp; Mitigations</div>
+      <table class="tbl">
+        <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Regulatory change (capital, conduct, tax rules revised).</td><td>Confirm requirements against current CBN/FIRS schedules at filing; maintain regulatory-affairs capacity and adviser relationships.</td></tr>
+          <tr><td>Application rejection or delay.</td><td>File complete, consultant-supported applications; ensure the CAC entity exactly matches the AIP.</td></tr>
+          <tr><td>Credit losses in MSME lending.</td><td>Data-driven underwriting, conservative limits, strong provisioning and portfolio-at-risk monitoring.</td></tr>
+          <tr><td>Cyber, fraud &amp; data breaches.</td><td>NITDA/NDPA-aligned security, AML controls, penetration testing, incident response.</td></tr>
+          <tr><td>Liquidity / capital erosion.</td><td>Maintain ratios with headroom; keep shareholders' funds unimpaired; plan capital ahead of each upgrade.</td></tr>
+          <tr><td>Over-extension beyond licensed geography.</td><td>Operate strictly within the licensed tier; secure the National upgrade before banking out-of-State customers.</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <!-- 12 -->
+    <section id="s12"><div class="wrap">
+      <h2>Section 12</h2><div class="htitle">Conclusion &amp; Recommended Path</div>
+      <p class="lead">TwinnyDuo's vision — one app that banks, lends to, keeps the books for and files the taxes of Nigeria's MSMEs — maps cleanly onto a CBN-licensed Microfinance Bank running on a modern fintech stack.</p>
+      <p>The regulated MFB core supplies the deposit and lending authority; the digital, branchless model supplies the reach and low cost-to-serve that make mass-market MSME banking viable. The disciplined path is:</p>
+      <ol>
+        <li>Decide the entry tier against capital availability and ambition (Section 6).</li>
+        <li>Execute the licensing track methodically: business plan → AIP → incorporation → final licence → inspection (Section 5).</li>
+        <li>Build the technology and four pillars in parallel, with compliance designed in (Sections 8–9).</li>
+        <li>Grow organically up the tiers to a National licence so the single app can serve MSMEs nationwide (Section 7).</li>
+      </ol>
+      <p class="endnote"><strong>Important note.</strong> This document is a strategic and informational roadmap, not legal, financial or regulatory advice. Capital thresholds, fees, documents and timelines reflect the CBN's published microfinance-bank framework and related fintech regulation but are periodically revised. Confirm all current requirements directly with the CBN and your professional advisers before acting.</p>
+    </div></section>
+
+    <!-- Appendix -->
+    <section id="sa"><div class="wrap">
+      <h2>Appendix A</h2><div class="htitle">Application Document Checklist</div>
+      <h3>For the AIP application</h3>
+      <ul class="doc">
+        <li>Formal application to the Governor of the CBN (via the LARP portal).</li>
+        <li>Non-refundable application fee receipt.</li>
+        <li>Evidence of minimum capital deposited with the CBN.</li>
+        <li>Feasibility study / business plan with 5-year projections.</li>
+        <li>Directors'/key officers' CVs and "fit and proper" questionnaires.</li>
+        <li>Shareholding structure and verifiable source of funds.</li>
+        <li>Draft MEMART.</li>
+        <li>Technology, risk, AML/CFT and information-security frameworks.</li>
+      </ul>
+      <h3>For the Final Licence application</h3>
+      <ul class="doc">
+        <li>Licensing-fee payment evidence (non-refundable).</li>
+        <li>CTC of Certificate of Incorporation and MEMART.</li>
+        <li>CAC status report (directors and shareholding).</li>
+        <li>Evidence of business premises and tested IT / core-banking systems.</li>
+        <li>Schedule of paid-up capital and opening shareholders' funds.</li>
+        <li>Organisational structure with key management appointed.</li>
+        <li>Board-approved operational, accounting, risk and internal-control manuals.</li>
+      </ul>
+    </div></section>
+
+    <footer class="pg">TwinnyDuo · Building a National Microfinance Bank in Nigeria — Version 1.0 · June 2026 · Confidential strategic planning document.</footer>
+  </div>
+</div>
+</body>
+</html>

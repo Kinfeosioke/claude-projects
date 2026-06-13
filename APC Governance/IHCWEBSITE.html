@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IHC Development Limited — Ideas. Infrastructure. Human Capital.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4efe6;
+    --bg-deep: #ebe3d3;
+    --ink: #1a1410;
+    --ink-soft: #3a2f26;
+    --paper: #faf6ec;
+    --terracotta: #b8492a;
+    --ochre: #c97e2b;
+    --moss: #4a5d3a;
+    --gold: #d4a44a;
+    --rule: rgba(26, 20, 16, 0.15);
+    --shadow: 0 30px 60px -20px rgba(26, 20, 16, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter Tight', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Subtle grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .display {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(244, 239, 230, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    transition: padding 0.3s ease;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    border: 1px solid rgba(250, 246, 236, 0.3);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--terracotta);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Sections */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 3rem;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  #home {
+    padding-top: 10rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-grid .eyebrow {
+    justify-content: center;
+  }
+
+  .hero-grid .hero-lede {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-grid .cta-group {
+    justify-content: center;
+  }
+
+  .eyebrow {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-weight: 500;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: fadeUp 1s ease 0.1s both;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 300;
+  }
+
+  .hero h1 .ampersand {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ochre);
+  }
+
+  .hero-lede {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    line-height: 1.65;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 1.75rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover {
+    background: var(--terracotta);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(184, 73, 42, 0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-2px);
+  }
+
+  .btn-tertiary {
+    background: transparent;
+    color: var(--ink-soft);
+    padding: 1rem 0.5rem;
+  }
+
+  .btn-tertiary:hover {
+    color: var(--terracotta);
+    gap: 1rem;
+  }
+
+  .btn .arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* Hero stats row */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 5rem auto 0;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .stat-card {
+    background: var(--paper);
+    padding: 1.75rem 1.5rem;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--rule);
+    text-align: left;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 140px;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--terracotta);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 70px -20px rgba(26, 20, 16, 0.3);
+  }
+
+  .stat-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .stat-card .stat-content {
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  .stat-card .stat-illustration {
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    border-radius: 6px;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.4s ease;
+    filter: saturate(0.95) contrast(1.02);
+    box-shadow: 0 4px 12px rgba(26, 20, 16, 0.15);
+    background: var(--bg-deep);
+    /* Placeholder styling - shown when no image src or src fails to load */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-align: center;
+    border: 1px dashed var(--rule);
+  }
+
+  .stat-card:hover .stat-illustration {
+    transform: scale(1.06);
+    filter: saturate(1.1) contrast(1.05);
+  }
+
+  .stat-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--terracotta);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-card .label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    margin-top: 0.75rem;
+    font-weight: 500;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Section header */
+  .section-head {
+    margin-bottom: 5rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--terracotta);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+    display: block;
+    font-style: italic;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 300;
+  }
+
+  /* About */
+  #about {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .about-text p:first-child::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 4.5rem;
+    float: left;
+    line-height: 0.9;
+    margin: 0.3rem 0.7rem 0 0;
+    color: var(--terracotta);
+    font-weight: 500;
+  }
+
+  .pillars {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .pillar {
+    background: var(--paper);
+    padding: 2rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--terracotta);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+  }
+
+  .pillar:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow);
+  }
+
+  .pillar:hover::before {
+    transform: scaleY(1);
+  }
+
+  .pillar-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ochre);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .pillar p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Services */
+  #services {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8rem 3rem;
+  }
+
+  #services .section-num { color: var(--gold); }
+  #services .section-title { color: var(--paper); }
+  #services .section-title em { color: var(--gold); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(212, 164, 74, 0.15);
+    border: 1px solid rgba(212, 164, 74, 0.15);
+  }
+
+  .service {
+    background: var(--ink);
+    padding: 3rem 2.5rem;
+    transition: all 0.5s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(212, 164, 74, 0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .service:hover::after { opacity: 1; }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+    color: var(--gold);
+    transition: all 0.4s ease;
+  }
+
+  .service:hover .service-icon {
+    background: var(--gold);
+    color: var(--ink);
+    transform: rotate(-8deg) scale(1.05);
+  }
+
+  .service h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .service p {
+    color: rgba(250, 246, 236, 0.7);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-list {
+    list-style: none;
+    font-size: 0.85rem;
+    color: rgba(250, 246, 236, 0.55);
+  }
+
+  .service-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(250, 246, 236, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .service-list li::before {
+    content: '—';
+    color: var(--gold);
+  }
+
+  .service-list li:last-child { border-bottom: none; }
+
+  /* Contact */
+  #contact {
+    background: var(--bg);
+    padding: 8rem 3rem 4rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+  }
+
+  .contact-info h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .contact-info > p {
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    line-height: 1.65;
+    max-width: 460px;
+  }
+
+  .contact-detail {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contact-detail:last-child {
+    border-bottom: none;
+  }
+
+  .contact-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .contact-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: inline-block;
+  }
+
+  .contact-value:hover { color: var(--terracotta); }
+
+  /* Form */
+  .contact-form {
+    background: var(--paper);
+    padding: 3rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow);
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.85rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color 0.3s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-bottom-color: var(--terracotta);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .submit-btn:hover {
+    background: var(--terracotta);
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 3rem;
+    text-align: center;
+    background: var(--bg);
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-tag {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav {
+      padding: 1rem 1.5rem;
+    }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .hero-stats {
+      grid-template-columns: 1fr;
+      margin-top: 3rem;
+      gap: 1rem;
+    }
+    .stat-card { min-height: 120px; padding: 1.5rem; }
+    .stat-card .num { font-size: 2.25rem; }
+    .stat-card .stat-illustration { width: 70px; height: 70px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-form { padding: 2rem; }
+    #services { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <span class="logo-mark">IHC</span>
+    <span>IHC Development</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <div class="hero-grid">
+    <div class="eyebrow">Pan-African · Headquartered in Nigeria</div>
+    <h1>Ideas, Infrastructure<br>
+    and the people who<br>
+    build them.</h1>
+    <p class="hero-lede">
+      IHC Development Limited promotes, develops and executes the ideas and infrastructure — and nurtures the human capital — that move African societies forward.
+    </p>
+    <div class="cta-group">
+      <a href="#about" class="btn btn-primary">
+        Our Story
+        <span class="arrow">→</span>
+      </a>
+      <a href="#services" class="btn btn-secondary">
+        What We Do
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="btn btn-tertiary">
+        Get in touch
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-content">
+          <div class="num">54</div>
+          <div class="label">Nations<br>One Continent</div>
+        </div>
+        <!-- TO ADD IMAGE: replace this div with: <img class="stat-illustration" src="images/africa-map.jpg" alt="Map of Africa" /> -->
+        <div class="stat-illustration">Africa<br>Map</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-content">
+          <div class="num">1.4B</div>
+          <div class="label">People<br>Driving Change</div>
+        </div>
+        <!-- TO ADD IMAGE: replace this div with: <img class="stat-illustration" src="images/people.jpg" alt="Sea of people" /> -->
+        <div class="stat-illustration">Sea of<br>People</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-content">
+          <div class="num">∞</div>
+          <div class="label">Possibilities<br>Ahead</div>
+        </div>
+        <!-- TO ADD IMAGE: replace this div with: <img class="stat-illustration" src="images/infinity.jpg" alt="Infinite possibilities" /> -->
+        <div class="stat-illustration">Infinity<br>Image</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head">
+    <span class="section-num">— 01 / About</span>
+    <h2 class="section-title">Building the Africa <em>of tomorrow,</em> today.</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>IHC Development Limited is a Pan-African enterprise headquartered in Nigeria, founded on a simple conviction: that African progress is not a project to be managed from afar, but a future to be authored from within.</p>
+      <p>We work at the intersection of vision and execution — partnering with institutions, governments, and communities to turn ambitious ideas into durable infrastructure, and to invest in the people whose talent and tenacity make that infrastructure matter.</p>
+      <p>From our base in Nigeria, we extend our work across the continent, guided by the belief that meaningful development is local in character and continental in ambition.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">i.</div>
+        <h3>Ideas</h3>
+        <p>We promote and develop the strategic concepts that shape sectors, from policy frameworks to enterprise innovation.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">ii.</div>
+        <h3>Infrastructure</h3>
+        <p>We execute the physical and institutional structures that anchor economic and social progress across communities.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">iii.</div>
+        <h3>Human Capital</h3>
+        <p>We nurture the talent — the leaders, technicians, and thinkers — whose capability defines what societies become.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head">
+    <span class="section-num">— 02 / Services</span>
+    <h2 class="section-title">Four practices, <em>one purpose:</em> societal development.</h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2 L12 22 M2 12 L22 12 M5 5 L19 19 M19 5 L5 19" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="4" fill="currentColor"/>
+        </svg>
+      </div>
+      <h3>Idea Promotion &amp; Strategy</h3>
+      <p>From concept to credibility — we help refine, position, and champion the ideas that shape industries and policies across Africa.</p>
+      <ul class="service-list">
+        <li>Strategic advisory</li>
+        <li>Business development</li>
+        <li>Market entry &amp; positioning</li>
+        <li>Policy development support</li>
+        <li>Stakeholder engagement</li>
+      </ul>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="10" width="4" height="11" stroke-linejoin="round"/>
+          <rect x="10" y="6" width="4" height="15" stroke-linejoin="round"/>
+          <rect x="17" y="2" width="4" height="19" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Infrastructure Development</h3>
+      <p>We plan, partner on, and execute infrastructure projects that lay durable foundations for economic and community growth.</p>
+      <ul class="service-list">
+        <li>Project conceptualization</li>
+        <li>Partnership structuring</li>
+        <li>Execution oversight</li>
+        <li>Public-private collaboration</li>
+      </ul>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21 C 4 16, 8 14, 12 14 C 16 14, 20 16, 20 21" stroke-linecap="round"/>
+          <circle cx="12" cy="8" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <h3>Human Capital Nurture</h3>
+      <p>People are the multiplier. We design and deliver programs that grow leadership, technical skill, and institutional capability.</p>
+      <ul class="service-list">
+        <li>Healthcare delivery</li>
+        <li>Finance</li>
+        <li>Leadership development</li>
+        <li>Technical skills training</li>
+        <li>Mentorship programs</li>
+        <li>Institutional capacity building</li>
+      </ul>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12 H 21 M12 3 C 7 8, 7 16, 12 21 M12 3 C 17 8, 17 16, 12 21" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Pan-African Partnerships</h3>
+      <p>We connect ideas, capital and capability across borders — building the cross-continental relationships that scale impact.</p>
+      <ul class="service-list">
+        <li>Cross-border collaboration</li>
+        <li>Investment facilitation</li>
+        <li>Continental network building</li>
+        <li>Multilateral engagement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-num">— 03 / Contact</span>
+      <h2>Let's build <em>something</em> that lasts.</h2>
+      <p>Whether you're shaping an idea, planning infrastructure, or investing in people — we'd be glad to hear from you. Reach us through any of the channels below.</p>
+
+      <div class="contact-detail">
+        <div class="contact-label">Headquarters</div>
+        <div class="contact-value">Lagos, Nigeria</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-label">Email</div>
+        <a href="mailto:hello@ihcdevelopment.com" class="contact-value">hello@ihcdevelopment.com</a>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-label">Telephone</div>
+        <a href="tel:+234" class="contact-value">+234 (0) — — —</a>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-label">Hours</div>
+        <div class="contact-value">Mon — Fri · 09:00 to 17:00 WAT</div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Adeyemi" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="interest">I'm interested in</label>
+        <select id="interest">
+          <option>Idea Promotion &amp; Strategy</option>
+          <option>Infrastructure Development</option>
+          <option>Human Capital Programs</option>
+          <option>Pan-African Partnerships</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" placeholder="Tell us a little about your project or enquiry…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit(event)">
+        Send Enquiry →
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <p>© 2026 IHC Development Limited · All rights reserved.</p>
+    <p class="footer-tag">Promoting · Developing · Executing · Nurturing</p>
+  </div>
+</footer>
+
+<script>
+  // Service card mouse glow
+  document.querySelectorAll('.service').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+
+  // Form submission
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    if (!name || !email) {
+      alert('Please share your name and email so we can reach you.');
+      return;
+    }
+    alert('Thank you, ' + name.split(' ')[0] + '. We have received your enquiry and will be in touch shortly.');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+  }
+
+  // Subtle nav background change on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.padding = '1rem 3rem';
+    } else {
+      nav.style.padding = '1.5rem 3rem';
+    }
+  });
+
+  // Reveal sections on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section:not(#home)').forEach(section => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(40px)';
+    section.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+    observer.observe(section);
+  });
+</script>
+
+</body>
+</html>

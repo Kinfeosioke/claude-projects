@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 200" width="812" height="200" fill="none">
+  <g transform="translate(6,37) scale(0.63)">
+    <circle cx="95" cy="100" r="62" stroke="#0E9C82" stroke-width="24"></circle>
+    <circle cx="185" cy="100" r="62" stroke="#FF6A45" stroke-width="24"></circle>
+    <path d="M154.2,118.5 A62,62 0 0 1 116.8,158" stroke="#0E9C82" stroke-width="24"></path>
+  </g>
+  <text x="198" y="137" font-family="Inter, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="116" letter-spacing="-3.5">
+    <tspan font-weight="700" fill="#0E9C82">Twinny</tspan><tspan font-weight="300" fill="#FF6A45">Duo</tspan>
+  </text>
+</svg>

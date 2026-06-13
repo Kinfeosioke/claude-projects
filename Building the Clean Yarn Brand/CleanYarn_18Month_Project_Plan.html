@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Yarn — 18-Month Project Execution Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#F4EFE6; --bone-dark:#EAE3D5; --paper:#FBF8F2;
+  --ink:#1A2326; --ink-soft:#2D3A3D; --ink-mid:#4A5559;
+  --teal:#4A7A7C; --teal-deep:#2F5557; --sage:#B8D4D2; --sage-soft:#DCE8E6;
+  --rule:rgba(26,35,38,0.18); --rule-soft:rgba(26,35,38,0.08); --rust:#B85A3E;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter Tight',-apple-system,sans-serif;
+  background:var(--bone); color:var(--ink); line-height:1.65; font-weight:400; font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 12%, rgba(184,212,210,0.18), transparent 38%),
+    radial-gradient(circle at 88% 88%, rgba(74,122,124,0.08), transparent 42%);
+  background-attachment:fixed;
+}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.wrap{max-width:1000px; margin:0 auto; padding:0 32px;}
+
+.topbar{
+  position:sticky; top:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 32px; background:rgba(244,239,230,0.92);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule-soft);
+}
+.brandmark{font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:var(--teal-deep); letter-spacing:-0.01em;}
+.brandmark span{font-style:italic; font-weight:400;}
+.topbar-meta{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--teal-deep);}
+
+.hero{padding:72px 0 48px;}
+.eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.32em; text-transform:uppercase; color:var(--teal-deep); margin-bottom:30px; display:flex; align-items:center; gap:16px;}
+.eyebrow::before{content:''; height:1px; width:28px; background:var(--teal);}
+h1.title{font-family:'Cormorant Garamond',serif; font-size:clamp(40px,6vw,66px); line-height:1.05; font-weight:500; letter-spacing:-0.015em; color:var(--ink); margin-bottom:22px;}
+h1.title em{font-style:italic; font-weight:400; color:var(--teal-deep);}
+.lede{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:23px; line-height:1.45; color:var(--ink-soft); max-width:680px; margin-bottom:36px;}
+.hero-meta{display:flex; flex-wrap:wrap; gap:30px 44px; padding-top:26px; border-top:1px solid var(--rule);}
+.meta-label{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--teal-deep); margin-bottom:6px;}
+.meta-value{font-size:15px; color:var(--ink); font-weight:500;}
+
+.part-head{display:flex; align-items:baseline; gap:20px; margin:54px 0 8px; padding-top:34px; border-top:2px solid var(--teal);}
+.part-num{font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.2em; color:var(--teal); font-weight:500; white-space:nowrap;}
+h2.part-title{font-family:'Cormorant Garamond',serif; font-size:clamp(28px,4vw,42px); line-height:1.08; font-weight:500; color:var(--ink); letter-spacing:-0.01em;}
+.part-sub{font-size:16px; color:var(--ink-mid); margin:6px 0 16px; max-width:760px;}
+
+h3.sec{font-size:13px; font-family:'JetBrains Mono',monospace; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal-deep); margin:34px 0 12px; font-weight:500;}
+p{margin-bottom:16px; color:var(--ink-soft);}
+p strong{color:var(--ink); font-weight:600;}
+
+ul.clean{list-style:none; margin:6px 0 18px;}
+ul.clean li{padding:9px 0 9px 30px; position:relative; font-size:15.5px; line-height:1.55; color:var(--ink); border-bottom:1px solid var(--rule-soft);}
+ul.clean li:last-child{border-bottom:none;}
+ul.clean li::before{content:''; position:absolute; left:0; top:15px; width:16px; height:1px; background:var(--teal);}
+ul.clean li strong{color:var(--teal-deep); font-weight:600;}
+
+.box{margin:26px 0; padding:24px 28px; background:var(--paper); border-left:3px solid var(--teal);}
+.box-label{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--teal-deep); margin-bottom:12px; font-weight:500;}
+.box.rust{border-left-color:var(--rust);}
+.box.rust .box-label{color:var(--rust);}
+.box p:last-child{margin-bottom:0;}
+
+table{width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px;}
+th,td{text-align:left; padding:10px 11px; vertical-align:top; border-bottom:1px solid var(--rule-soft);}
+th{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal-deep); border-bottom:1px solid var(--rule); background:var(--paper);}
+td{color:var(--ink-soft);}
+td strong{color:var(--ink);}
+tr:hover td{background:rgba(184,212,210,0.10);}
+.tid{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--teal); font-weight:500; white-space:nowrap;}
+
+.phase-banner{margin:46px 0 4px; padding:20px 26px; background:linear-gradient(110deg, var(--teal-deep), var(--teal)); color:var(--bone); border-radius:2px;}
+.phase-banner .h-label{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.24em; text-transform:uppercase; opacity:0.85; margin-bottom:6px;}
+.phase-banner .h-title{font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:500; line-height:1.1;}
+.phase-banner .h-sub{font-size:14.5px; opacity:0.9; margin-top:6px; font-style:italic; font-family:'Cormorant Garamond',serif;}
+
+.mile{margin:18px 0 30px; padding:18px 24px; background:var(--sage-soft); border-left:3px solid var(--rust);}
+.mile .box-label{color:var(--rust);}
+.mile p{color:var(--ink); margin-bottom:0; font-size:15px;}
+
+.foot{margin:64px 0 40px; padding-top:28px; border-top:2px solid var(--teal); font-size:13px; color:var(--ink-mid); font-family:'JetBrains Mono',monospace; letter-spacing:0.04em;}
+
+@media(max-width:720px){
+  table{font-size:12px;} th,td{padding:7px 6px;}
+  .hero-meta{gap:20px 28px;}
+}
+@media print{
+  body{background:#fff; font-size:12px;}
+  .topbar{position:static;}
+  table{font-size:10.5px;}
+  .phase-banner{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brandmark">Clean <span>Yarn</span></div>
+  <div class="topbar-meta">Project Plan · 18 Months</div>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="eyebrow">Programme Execution Plan · Confidential</div>
+  <h1 class="title">Actualising <em>Clean Yarn</em><br>A step-by-step 18-month plan</h1>
+  <p class="lede">From strategy on paper to a living garment-care brand — the complete sequence of tasks, owners, dependencies and milestones needed to build Clean Yarn over the next eighteen months.</p>
+  <div class="hero-meta">
+    <div><div class="meta-label">Prepared for</div><div class="meta-value">Clean Yarn Limited</div></div>
+    <div><div class="meta-label">Horizon</div><div class="meta-value">Jun 2026 → Dec 2027 (18 mo)</div></div>
+    <div><div class="meta-label">Basis</div><div class="meta-value">Brand &amp; Technology Playbook + Market Analysis</div></div>
+    <div><div class="meta-label">Status</div><div class="meta-value">Strategy complete · build not yet started</div></div>
+  </div>
+</div>
+
+<!-- ============ OVERVIEW ============ -->
+<div class="part-head"><span class="part-num">PART 0</span><h2 class="part-title">How to read this plan</h2></div>
+<p class="part-sub">A short orientation before the task lists, so every line below has a clear home.</p>
+
+<p>The strategy is settled; nothing has been built. This document converts the playbook's six phases and the 0–3 / 3–9 / 9–18 month roadmap into an executable programme: <strong>six workstreams</strong> running in parallel, sequenced across <strong>three delivery horizons</strong>, with each task carrying an owner, its dependencies, a duration and a definition of done.</p>
+
+<h3 class="sec">The six workstreams</h3>
+<ul class="clean">
+  <li><strong>WS-A · Strategy &amp; Positioning</strong> — the decisions everything downstream inherits. Front-loaded into Horizon 1.</li>
+  <li><strong>WS-B · Brand Identity &amp; Voice</strong> — making every surface look and sound like the promise.</li>
+  <li><strong>WS-C · Proof &amp; Trust</strong> — productising twenty years of craft into things a customer can point at.</li>
+  <li><strong>WS-D · Technology &amp; Operations</strong> — the transparent operating spine, sequenced ops-first, app-later.</li>
+  <li><strong>WS-E · Go-to-Market &amp; Growth</strong> — earning the first thousand loyal customers from warm ground.</li>
+  <li><strong>WS-F · Measurement &amp; Governance</strong> — protecting consistency and watching the right numbers.</li>
+</ul>
+
+<h3 class="sec">The three horizons</h3>
+<ul class="clean">
+  <li><strong>Horizon 1 — Foundation (Months 0–3):</strong> decide what Clean Yarn stands for, document the brand, switch on the basics — WhatsApp + booking web app, published pricing, QR tagging, bus livery.</li>
+  <li><strong>Horizon 2 — Proof &amp; Traction (Months 3–9):</strong> make credibility visible, launch subscriptions and Care Reports, stand up corporate dashboards, dominate one corridor.</li>
+  <li><strong>Horizon 3 — Scale &amp; Compound (Months 9–18):</strong> native app and loyalty, route expansion and a third bus, an Island drop-off point, the data moat, and the first brand-tracking survey.</li>
+</ul>
+
+<div class="box rust">
+  <div class="box-label">The one thing to get right</div>
+  <p>Transparency is the wedge; craft is the moat. Sequence the build <strong>ops-first</strong> — tagging and a real status pipeline before the pretty app. A beautiful app over a chaotic back room destroys trust faster than no app at all.</p>
+</div>
+
+<!-- ============ GOVERNANCE ============ -->
+<div class="part-head"><span class="part-num">PART 1</span><h2 class="part-title">Governance, team &amp; roles</h2></div>
+<p class="part-sub">Who decides, who delivers, and how the programme is steered. Roles can be held by one person wearing several hats in a small business — what matters is that each responsibility has a name against it.</p>
+
+<table>
+<thead><tr><th style="width:22%">Role</th><th style="width:14%">Code</th><th>Owns</th></tr></thead>
+<tbody>
+<tr><td><strong>Owner / Managing Director</strong></td><td class="tid">MD</td><td>Project sponsor. Final sign-off on positioning, pricing approach, brand architecture and budget. Unblocks decisions.</td></tr>
+<tr><td><strong>Project / Brand Lead</strong></td><td class="tid">PL</td><td>Day-to-day programme manager. Owns the schedule, the brand book, governance cadence and the KPI dashboard. Single throat to choke.</td></tr>
+<tr><td><strong>Operations Manager</strong></td><td class="tid">OPS</td><td>Facility, fleet, route &amp; slot management, fabric-care programmes, turnaround and the garment-incident KPI.</td></tr>
+<tr><td><strong>Technology Lead / Vendor</strong></td><td class="tid">TECH</td><td>WhatsApp Business, booking web app, QR pipeline, payments, CRM, dashboards, and later the native app.</td></tr>
+<tr><td><strong>Marketing &amp; Content Lead</strong></td><td class="tid">MKT</td><td>Content engine, channels, referral, B2C migration, partnerships, brand campaigns.</td></tr>
+<tr><td><strong>Corporate / B2B Account Manager</strong></td><td class="tid">B2B</td><td>Institutional pipeline, SLAs, reference accounts, compliance documentation, contract retention.</td></tr>
+<tr><td><strong>Customer Care &amp; QA Lead</strong></td><td class="tid">QA</td><td>Care Reports, guarantees, review capture, garment-incident tracking, complaint resolution.</td></tr>
+<tr><td><strong>Finance &amp; Admin</strong></td><td class="tid">FIN</td><td>Pricing model and unit economics, corporate invoicing, subscription billing, budget control.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">Governance cadence</h3>
+<ul class="clean">
+  <li><strong>Weekly</strong> — 30-minute delivery stand-up (PL + workstream owners): progress, blockers, next week.</li>
+  <li><strong>Monthly</strong> — steering review (MD + PL): milestone status, KPI dashboard, budget, decisions to escalate.</li>
+  <li><strong>Quarterly</strong> — horizon gate: formal review of milestone completion before releasing the next horizon's scope.</li>
+  <li><strong>Living documents</strong> — brand book, operating standards and the staff module series kept current; the dashboard is the single source of truth on progress.</li>
+</ul>
+
+<!-- ============ HORIZON 1 ============ -->
+<div class="phase-banner">
+  <div class="h-label">Horizon 1 · Months 0–3 · Jun–Aug 2026</div>
+  <div class="h-title">Foundation</div>
+  <div class="h-sub">Decide what Clean Yarn stands for, document it, and switch on the basics.</div>
+</div>
+<p class="part-sub">Everything downstream inherits the decisions made here. Nothing visible to customers should ship before the strategy is locked and the operating spine is real.</p>
+
+<h3 class="sec">WS-A · Strategy &amp; Positioning</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">A1</td><td><strong>Confirm segment priority</strong> — B2B-led (institutional linen first) vs consumer-led.</td><td class="tid">MD·PL</td><td>—</td><td>Week 1</td><td>Signed decision memo naming the priority order: institutional → affluent households → Mainland professionals.</td></tr>
+<tr><td class="tid">A2</td><td><strong>Sign off brand architecture</strong> — one house, two doors: Clean Yarn Home + Clean Yarn Pro / Linen.</td><td class="tid">MD</td><td>A1</td><td>Week 1–2</td><td>Architecture approved in writing; no fourth name for corporate.</td></tr>
+<tr><td class="tid">A3</td><td><strong>Confirm published-pricing approach</strong> — the transparency wedge. Agree what is shown and how.</td><td class="tid">MD·FIN·OPS</td><td>A1</td><td>Week 2</td><td>Approved, costed price list logic that protects margin against fuel/water/labour drivers.</td></tr>
+<tr><td class="tid">A4</td><td><strong>Identify reference corporate accounts</strong> — 3–5 existing clients to anchor launch.</td><td class="tid">B2B·MD</td><td>A1</td><td>Week 2–3</td><td>Named shortlist with consent secured to be cited as reference accounts.</td></tr>
+<tr><td class="tid">A5</td><td><strong>Write the heritage &amp; positioning canon</strong> — origin story ("three ateliers, one house"), positioning statement, one-line brand idea. Name is final.</td><td class="tid">PL</td><td>A1,A2</td><td>Week 2–4</td><td>Approved copy block reused everywhere; explicit "last rename" commitment recorded.</td></tr>
+<tr><td class="tid">A6</td><td><strong>Define the promise &amp; four proof pillars</strong> — Craft, Convenience, Transparency, Care — each with provable evidence, not assertion.</td><td class="tid">PL·OPS</td><td>A5</td><td>Week 3–4</td><td>Each pillar mapped to a concrete, demonstrable proof point.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-B · Brand Identity &amp; Voice</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">B1</td><td><strong>Codify the brand book</strong> — wordmark, teal/ink/bone palette, Cormorant Garamond / Inter Tight pairing, logo usage, photography rules.</td><td class="tid">PL+designer</td><td>A5</td><td>Week 3–8</td><td>Brand book v1 published as a living document.</td></tr>
+<tr><td class="tid">B2</td><td><strong>Set the tone-of-voice guide</strong> — expert, warm, never stuffy; the teaching voice from staff training, reaching customers.</td><td class="tid">PL</td><td>A5</td><td>Week 4–6</td><td>Voice guide with do/don't examples for app, social, tags and invoices.</td></tr>
+<tr><td class="tid">B3</td><td><strong>Commission real photography</strong> — hands, fabric texture, the actual facility. Never stock.</td><td class="tid">PL·OPS</td><td>B1</td><td>Week 5–9</td><td>Owned image library shot at Osolo Way, cleared for all surfaces.</td></tr>
+<tr><td class="tid">B4</td><td><strong>Design core collateral</strong> — garment bags, care tags, invoices, facility signage, app UI kit.</td><td class="tid">designer·PL</td><td>B1</td><td>Week 6–11</td><td>Print-ready and digital assets in brand; first run ordered.</td></tr>
+<tr><td class="tid">B5</td><td><strong>Wrap the two buses in livery</strong> — wordmark + one line ("Fabric care, twenty years in the making"). Mobile billboards across three regions.</td><td class="tid">OPS·designer</td><td>B1</td><td>Week 8–12</td><td>Both buses wrapped and back on their routes.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-D · Technology &amp; Operations (foundation)</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">D1</td><td><strong>Stand up WhatsApp Business</strong> — catalogue, quick replies, booking flow. Meet customers where they already are.</td><td class="tid">TECH·MKT</td><td>A3</td><td>Week 3–6</td><td>Live WhatsApp channel taking real pickup bookings.</td></tr>
+<tr><td class="tid">D2</td><td><strong>Publish the transparent price list</strong> — visible before the customer commits.</td><td class="tid">FIN·OPS</td><td>A3</td><td>Week 4–6</td><td>Itemised price list live on web + WhatsApp catalogue.</td></tr>
+<tr><td class="tid">D3</td><td><strong>Build the lightweight booking web app</strong> — schedule pickup tied to route day, live status, itemised digital receipt, garment history.</td><td class="tid">TECH</td><td>A3,D2</td><td>Week 4–12</td><td>Mobile web app live; book → status → receipt works end to end.</td></tr>
+<tr><td class="tid">D4</td><td><strong>Implement QR / barcode garment tagging + status pipeline</strong> — received → sorted → cleaned → pressed → QC → bagged → on-bus → delivered. The customer sees the live operational truth.</td><td class="tid">OPS·TECH</td><td>—</td><td>Week 5–12</td><td>Every item scanned at each stage; status visible to staff and customer.</td></tr>
+<tr><td class="tid">D5</td><td><strong>Define route &amp; slot management</strong> — fixed zones and days for Island, Lekki, Mainland with bookable capacity per route.</td><td class="tid">OPS</td><td>—</td><td>Week 4–8</td><td>Published route calendar; slots bookable and capacity-capped.</td></tr>
+<tr><td class="tid">D6</td><td><strong>Integrate consumer payments</strong> — Paystack / Flutterwave in the booking flow.</td><td class="tid">TECH·FIN</td><td>D3</td><td>Week 8–12</td><td>In-app payment confirmed live with reconciliation.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-F · Measurement &amp; Governance (set-up)</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">F1</td><td><strong>Stand up programme governance</strong> — RACI, weekly stand-up, monthly steering, living standards docs.</td><td class="tid">PL</td><td>—</td><td>Week 1–2</td><td>Cadence running; RACI agreed; dashboard skeleton built.</td></tr>
+<tr><td class="tid">F2</td><td><strong>Baseline brand-equity KPIs &amp; targets</strong> — awareness, advocacy, loyalty, trust (garment-incident rate).</td><td class="tid">PL·FIN</td><td>F1</td><td>Week 6–10</td><td>KPI definitions, baselines and 18-month targets agreed.</td></tr>
+</tbody>
+</table>
+
+<div class="mile">
+  <div class="box-label">Milestone M1 · End of Month 3</div>
+  <p><strong>Foundation locked.</strong> Positioning, architecture and pricing approach signed off · brand book v1 + tone-of-voice · WhatsApp + booking web app live with published pricing and in-app payment · QR status pipeline running end to end · both buses wrapped · governance and KPI baseline in place.</p>
+</div>
+
+<!-- ============ HORIZON 2 ============ -->
+<div class="phase-banner">
+  <div class="h-label">Horizon 2 · Months 3–9 · Sep 2026–Feb 2027</div>
+  <div class="h-title">Proof &amp; Traction</div>
+  <div class="h-sub">Make credibility visible, productise the craft, and dominate one corridor.</div>
+</div>
+<p class="part-sub">Heritage is invisible until productised. This horizon turns expertise into named, provable services and wins the first concentrated base of loyal customers from warm ground.</p>
+
+<h3 class="sec">WS-C · Proof &amp; Trust</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">C1</td><td><strong>Productise the expertise</strong> — documented care routes for suiting, silk, agbada &amp; traditional wear, delicates, household linen.</td><td class="tid">OPS·PL</td><td>A6</td><td>Mo 3–5</td><td>Fabric-specific programmes named, documented and trainable.</td></tr>
+<tr><td class="tid">C2</td><td><strong>Launch Couture &amp; Traditional-Wear Care</strong> — the high-value, high-anxiety garments where expertise earns a premium.</td><td class="tid">OPS·MKT</td><td>C1</td><td>Mo 4–6</td><td>Named premium service live and bookable.</td></tr>
+<tr><td class="tid">C3</td><td><strong>Launch Stain Rescue &amp; Restoration</strong> — a named service for garments other cleaners give up on.</td><td class="tid">OPS</td><td>C1</td><td>Mo 4–6</td><td>Service live with intake and pricing path.</td></tr>
+<tr><td class="tid">C4</td><td><strong>Launch the Care Report</strong> — every order returns with a short note: what was done, what to watch, how to make the garment last.</td><td class="tid">QA·TECH</td><td>D4</td><td>Mo 3–5</td><td>Care Report attached to every completed order, in-app and on the bag.</td></tr>
+<tr><td class="tid">C5</td><td><strong>Publish guarantees</strong> — turnaround commitment, re-clean policy, loss-and-damage policy, in writing and in public.</td><td class="tid">MD·OPS·QA</td><td>A6</td><td>Mo 3–4</td><td>Guarantees published on web/app and honoured operationally.</td></tr>
+<tr><td class="tid">C6</td><td><strong>Name the specialists</strong> — faces to the craft; accountability as a feature.</td><td class="tid">PL·MKT</td><td>B3</td><td>Mo 4–5</td><td>Specialist profiles live across brand surfaces.</td></tr>
+<tr><td class="tid">C7</td><td><strong>Build in-app verified review capture</strong> — collected at delivery, when satisfaction is highest.</td><td class="tid">TECH·QA</td><td>D3</td><td>Mo 4–6</td><td>Reviews captured at delivery and displayed publicly.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-D · Technology &amp; Operations (deepen)</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">D7</td><td><strong>Launch subscriptions / monthly plans</strong> — consumer recurring revenue, billed in-app.</td><td class="tid">TECH·FIN</td><td>D6</td><td>Mo 4–7</td><td>At least one subscription tier live with auto-billing.</td></tr>
+<tr><td class="tid">D8</td><td><strong>Set up CRM with automation</strong> — "your order is ready," seasonal nudges, automatic re-order prompts for corporate linen cycles.</td><td class="tid">TECH·MKT</td><td>D3,D4</td><td>Mo 4–7</td><td>Automated lifecycle messages firing on real triggers.</td></tr>
+<tr><td class="tid">D9</td><td><strong>Build corporate invoicing &amp; accounts</strong> — monthly invoicing and credit terms for institutions.</td><td class="tid">FIN·TECH</td><td>D4</td><td>Mo 4–6</td><td>Corporate accounts billed monthly with statements.</td></tr>
+<tr><td class="tid">D10</td><td><strong>Build corporate consumption dashboards</strong> — linen throughput, turnaround times per client. Once a clinic runs its reporting on your system, leaving becomes painful.</td><td class="tid">TECH·B2B</td><td>D4,D9</td><td>Mo 5–8</td><td>Live per-client dashboard rolled out to reference accounts.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-E · Go-to-Market &amp; Growth</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">E1</td><td><strong>Convert existing corporate clients to reference accounts</strong> — short case studies from the hospitals, clinics and aparthotels already served.</td><td class="tid">B2B·MKT</td><td>A4</td><td>Mo 3–5</td><td>2–3 published case studies + testimonials.</td></tr>
+<tr><td class="tid">E2</td><td><strong>Migrate the warm B2C base</strong> — "we've evolved into Clean Yarn." Reassurance, not a cold start.</td><td class="tid">MKT</td><td>A5,D3</td><td>Mo 3–5</td><td>Prior-brand customers contacted and onboarded to the app.</td></tr>
+<tr><td class="tid">E3</td><td><strong>Launch the content engine</strong> — fabric-care education on Instagram, TikTok, WhatsApp (agbada, silk, suiting in Lagos humidity). Teaching is the marketing.</td><td class="tid">MKT</td><td>B2</td><td>Mo 3 → ongoing</td><td>Consistent publishing calendar live and sustained.</td></tr>
+<tr><td class="tid">E4</td><td><strong>Dominate one corridor</strong> — concentrate ops + marketing on Lekki Phase 1 / VI before spreading thin.</td><td class="tid">MD·OPS·MKT</td><td>D5,E3</td><td>Mo 4–9</td><td>Target corridor reaches defined density / share targets.</td></tr>
+<tr><td class="tid">E5</td><td><strong>Build partnerships</strong> — serviced/short-stay apartments, fashion designers &amp; boutiques, estate managers, gyms and spas.</td><td class="tid">B2B·MKT</td><td>E1</td><td>Mo 5–9</td><td>First cohort of named partner referrers signed.</td></tr>
+<tr><td class="tid">E6</td><td><strong>Launch in-app referral</strong> — the cheapest acquisition in a trust-driven category.</td><td class="tid">TECH·MKT</td><td>D3</td><td>Mo 6–8</td><td>Referral mechanic live and tracked in CRM.</td></tr>
+<tr><td class="tid">E7</td><td><strong>Win &amp; defend institutional business</strong> — SLAs, dedicated account management, hygiene &amp; compliance documentation for healthcare.</td><td class="tid">B2B·OPS</td><td>D10</td><td>Mo 4–9</td><td>New institutional contracts signed under formal SLAs.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-F · Measurement &amp; Governance</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">F3</td><td><strong>First operational KPI review</strong> — repeat rate, subscription conversion, and the garment-incident rate as a headline KPI.</td><td class="tid">PL·QA</td><td>F2</td><td>Mo 6</td><td>KPI review presented to steering; corrective actions logged.</td></tr>
+<tr><td class="tid">F4</td><td><strong>Refine pricing &amp; unit economics</strong> — re-test margin against fuel, water, labour and packaging cost drivers.</td><td class="tid">FIN·OPS</td><td>D2</td><td>Mo 6–8</td><td>Updated pricing model approved; margin protected.</td></tr>
+</tbody>
+</table>
+
+<div class="mile">
+  <div class="box-label">Milestone M2 · End of Month 9</div>
+  <p><strong>Credibility made visible.</strong> Fabric-specific programmes, Couture/Traditional care, Stain Rescue, Care Reports and published guarantees all live · subscriptions and corporate invoicing running · consumption dashboards in reference accounts · content engine sustained · one corridor dominated · first case studies and verified reviews published.</p>
+</div>
+
+<!-- ============ HORIZON 3 ============ -->
+<div class="phase-banner">
+  <div class="h-label">Horizon 3 · Months 9–18 · Mar–Dec 2027</div>
+  <div class="h-title">Scale &amp; Compound</div>
+  <div class="h-sub">Scale the proven model, build the data moat, and measure brand equity.</div>
+</div>
+<p class="part-sub">Only now — with order volume proven — does the native app earn its cost. This horizon expands the operation, deepens switching costs, and takes the first formal read on brand equity.</p>
+
+<h3 class="sec">WS-D · Technology &amp; Operations (scale)</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">D11</td><td><strong>Build &amp; launch the native app</strong> — graduate from web app once volume justifies the cost, not before.</td><td class="tid">TECH</td><td>D7,M2</td><td>Mo 9–15</td><td>Native iOS/Android app live with feature parity + status tracking.</td></tr>
+<tr><td class="tid">D12</td><td><strong>Deepen the data moat</strong> — proactive care reminders, loyalty signals, churn alerts; richer corporate consumption reporting.</td><td class="tid">TECH·B2B</td><td>D8,D10</td><td>Mo 10–16</td><td>Personalisation + churn-alert logic live for B2C and B2B.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-E · Go-to-Market &amp; Growth (scale)</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">E8</td><td><strong>Launch the loyalty programme</strong> — reward repeat and subscription customers; built into the app.</td><td class="tid">MKT·TECH</td><td>D11</td><td>Mo 12–15</td><td>Loyalty programme live with measurable enrolment.</td></tr>
+<tr><td class="tid">E9</td><td><strong>Expand to second and third corridors</strong> — replicate the dominated-corridor playbook outward.</td><td class="tid">MD·OPS·MKT</td><td>E4</td><td>Mo 10–18</td><td>Two further corridors served at target density.</td></tr>
+<tr><td class="tid">E10</td><td><strong>Scale institutional contracts</strong> — renew and expand SLAs; pursue the durable, defensible segment deliberately.</td><td class="tid">B2B</td><td>E7</td><td>Mo 9–18</td><td>Contract value and retention growing against target.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-D/OPS · Capacity expansion</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">D13</td><td><strong>Expand routes / add a third bus</strong> — capacity to serve the new corridors.</td><td class="tid">OPS·FIN</td><td>E4</td><td>Mo 10–15</td><td>Third vehicle on the road, wrapped, on a published route.</td></tr>
+<tr><td class="tid">D14</td><td><strong>Open a micro drop-off point on the Island</strong> — convenience anchor for the prestige segment.</td><td class="tid">OPS</td><td>E4</td><td>Mo 12–16</td><td>Drop-off point open, staffed and integrated into the pipeline.</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">WS-F · Measurement &amp; Governance</h3>
+<table>
+<thead><tr><th style="width:7%">ID</th><th style="width:27%">Task</th><th style="width:8%">Owner</th><th style="width:10%">Depends</th><th style="width:11%">Duration</th><th>Definition of done</th></tr></thead>
+<tbody>
+<tr><td class="tid">F5</td><td><strong>Run the first brand-tracking survey</strong> — aided/unaided awareness and NPS within target corridors.</td><td class="tid">PL+agency</td><td>F2,E4</td><td>Mo 15–17</td><td>Survey fielded; baseline equity read delivered to steering.</td></tr>
+<tr><td class="tid">F6</td><td><strong>18-month retrospective &amp; next-phase roadmap</strong> — brand-equity review, lessons, and the Months 18–36 plan.</td><td class="tid">MD·PL</td><td>F5</td><td>Mo 17–18</td><td>Retrospective + approved next-horizon roadmap.</td></tr>
+</tbody>
+</table>
+
+<div class="mile">
+  <div class="box-label">Milestone M3 · End of Month 18</div>
+  <p><strong>Proven model, scaling.</strong> Native app + loyalty live · three corridors served · third bus + Island drop-off operating · data moat (personalisation, churn alerts, corporate reporting) in place · institutional contracts scaled · first brand-tracking survey complete · next-phase roadmap approved.</p>
+</div>
+
+<!-- ============ MILESTONE SUMMARY ============ -->
+<div class="part-head"><span class="part-num">PART 2</span><h2 class="part-title">Master milestone schedule</h2></div>
+<p class="part-sub">The critical path at a glance — the dates the programme is steered against.</p>
+<table>
+<thead><tr><th style="width:14%">Milestone</th><th style="width:16%">Target</th><th>Gate criteria</th></tr></thead>
+<tbody>
+<tr><td><strong>M0 · Kick-off</strong></td><td>Month 0 · Jun 2026</td><td>Governance live, RACI agreed, A1–A4 decisions tabled.</td></tr>
+<tr><td><strong>M1 · Foundation</strong></td><td>Month 3 · Aug 2026</td><td>Positioning + pricing locked · brand book v1 · WhatsApp + web app + payments live · QR pipeline running · buses wrapped.</td></tr>
+<tr><td><strong>M2 · Proof &amp; Traction</strong></td><td>Month 9 · Feb 2027</td><td>Care Reports + guarantees + named services live · subscriptions + corporate dashboards · one corridor dominated.</td></tr>
+<tr><td><strong>M3 · Scale &amp; Compound</strong></td><td>Month 18 · Dec 2027</td><td>Native app + loyalty · three corridors · third bus + Island drop-off · data moat · first brand survey.</td></tr>
+</tbody>
+</table>
+
+<!-- ============ KPI ============ -->
+<div class="part-head"><span class="part-num">PART 3</span><h2 class="part-title">KPI &amp; brand-equity dashboard</h2></div>
+<p class="part-sub">Track brand equity, not just revenue. These are the numbers reviewed monthly.</p>
+<table>
+<thead><tr><th style="width:18%">Dimension</th><th style="width:34%">Metric</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><strong>Awareness</strong></td><td>Aided &amp; unaided recall within target corridors</td><td>Is the name landing where the buses and content run?</td></tr>
+<tr><td><strong>Advocacy</strong></td><td>Net Promoter Score; review ratings (captured at delivery)</td><td>Are satisfied customers becoming the cheapest acquisition channel?</td></tr>
+<tr><td><strong>Loyalty &amp; value</strong></td><td>Repeat rate · subscription conversion · customer lifetime value · corporate contract retention</td><td>Is the model compounding rather than churning?</td></tr>
+<tr><td><strong>Trust</strong></td><td><strong>Garment-incident rate</strong> (loss or damage) — headline KPI, driven down over time</td><td>The single biggest anxiety in Lagos dry cleaning; the moat made measurable.</td></tr>
+<tr><td><strong>Unit economics</strong></td><td>Contribution margin vs fuel, water, labour, packaging</td><td>Headline price doesn't decide survival — unit economics do.</td></tr>
+</tbody>
+</table>
+
+<!-- ============ RISK ============ -->
+<div class="part-head"><span class="part-num">PART 4</span><h2 class="part-title">Risk register</h2></div>
+<p class="part-sub">The risks most likely to derail the programme, and how each is held.</p>
+<table>
+<thead><tr><th style="width:26%">Risk</th><th style="width:10%">Severity</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td><strong>App over a chaotic back room</strong> — shipping customer tracking before the operation is real.</td><td>High</td><td>Sequence ops-first (D4 before D11). Status pipeline must reflect live operational truth before it is exposed to customers.</td></tr>
+<tr><td><strong>Consumer-subscription economics</strong> — the model the best-funded player (Eden Life) retreated from in early 2026.</td><td>High</td><td>Anchor revenue on recurring institutional contracts (A1, E7, E10). Treat B2C as the brand's public face, B2B as the financial backbone.</td></tr>
+<tr><td><strong>Cost shocks</strong> — fuel, FX, water, logistics squeezing margin.</td><td>High</td><td>Continuous unit-economics review (F4); transparent pricing built on real cost drivers, not headline rates.</td></tr>
+<tr><td><strong>Brand inconsistency</strong> — the "fourth name" temptation or drift across surfaces.</td><td>Medium</td><td>One house, two doors (A2). Name is final. Brand book governs every surface; PL owns consistency.</td></tr>
+<tr><td><strong>Spreading thin</strong> — chasing all three regions at once.</td><td>Medium</td><td>Dominate one corridor first (E4) before E9 expansion.</td></tr>
+<tr><td><strong>Garment incidents</strong> — loss or damage eroding trust.</td><td>High</td><td>Published guarantees (C5), named specialists (C6), QR accountability (D4), incident rate as headline KPI.</td></tr>
+<tr><td><strong>Key-person dependency</strong> — craft knowledge held in too few heads.</td><td>Medium</td><td>Productise and document expertise (C1); keep the staff module series current.</td></tr>
+</tbody>
+</table>
+
+<!-- ============ BUDGET ============ -->
+<div class="part-head"><span class="part-num">PART 5</span><h2 class="part-title">Investment envelope &amp; sequencing logic</h2></div>
+<p class="part-sub">Indicative cost categories by horizon — to be costed with Finance against the approved pricing model. The discipline is spending in step with proven volume.</p>
+<table>
+<thead><tr><th style="width:18%">Horizon</th><th style="width:30%">Where the money goes</th><th>Spend discipline</th></tr></thead>
+<tbody>
+<tr><td><strong>H1 · Foundation</strong></td><td>Brand book &amp; photography · WhatsApp + booking web app · QR tagging hardware · bus livery · price-list set-up</td><td>Low-capital, high-leverage. Lean tech (no native app). Buses already owned — livery is cheap reach.</td></tr>
+<tr><td><strong>H2 · Proof</strong></td><td>CRM &amp; automation · subscription + invoicing build · consumption dashboards · content production · corridor marketing</td><td>Spend follows traction. Concentrate marketing on one corridor, not three.</td></tr>
+<tr><td><strong>H3 · Scale</strong></td><td>Native app build · third bus · Island drop-off · loyalty programme · brand-tracking survey</td><td>Capital released only after M2 proves volume. Native app earns its cost here, not before.</td></tr>
+</tbody>
+</table>
+
+<div class="box">
+  <div class="box-label">The execution principle</div>
+  <p>A rival can copy an app in months — but cannot fake twenty years of fabric knowledge, and has shown no will to open its back room to the customer. Clean Yarn wins by doing both at once, under a name that finally stays still. This plan exists to make sure the back room is real before the front door is opened.</p>
+</div>
+
+<div class="foot">
+  CLEAN YARN LIMITED · 18-MONTH PROJECT EXECUTION PLAN · CONFIDENTIAL<br>
+  Companion to the Brand &amp; Technology Playbook and the Engagement Handover &amp; Market Analysis · Prepared June 2026
+</div>
+
+</div>
+</body>
+</html>
